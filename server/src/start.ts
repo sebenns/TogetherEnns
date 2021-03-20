@@ -29,9 +29,9 @@ catch (e)
 }
 
 /*              Application Init                */
-const httpsServer: Http2Server = https.createServer({key, cert}, app).listen(CFG.SERVER.PORT,
-    () => console.info(`TogetherEnns Server has been started and is running on port ${CFG.SERVER.PORT}.`));
+const httpsServer: Http2Server = https.createServer({key, cert}, app);
 export const io: Server = require("socket.io")(httpsServer);
+console.info(`TogetherEnns Server has been started and is running on port ${CFG.SERVER.PORT}.`);
 
 /*              Session Init                */
 export const session: RequestHandler = express_session({

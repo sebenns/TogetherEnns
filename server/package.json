@@ -6,7 +6,7 @@
   "scripts": {
     "start": "npm run compile && node ./src/start.js",
     "compile": "tsc -p ./",
-    "test": "npm run compile && jest --testTimeout=10000",
+    "test": "npm run compile && jest --testTimeout=10000 --forceExit",
     "lint": "eslint ./ --ext .ts"
   },
   "repository": {
