@@ -1,82 +1,78 @@
+import {app} from '../src/start';
+import {RoomHandler} from '../src/sockets/rooms/RoomHandler';
+import {RoomData} from '../src/interfaces/requestTypes/RoomData';
+import {Client} from '../src/sockets/clients/Client';
 
+const request = require('supertest');
 
-const io = require('socket.io-client');
-const http = require('http');
-const ioBack = require('socket.io');
+describe('Tis all about the Rooms', () =>
+{
+    describe('Room Creation', () =>
+    {
+        it('should create a new room', () =>
+        {
+            const name: string = 'love', owner: Client = new Client('id');
+            const data: RoomData = {name, owner};
 
-let socket;
-let httpServer;
-let httpServerAddr;
-let ioServer;
+            expect(RoomHandler.rooms.length).toEqual(0);
+            RoomHandler.createRoom(data);
 
-/**
- * Setup WS & HTTP servers
- */
-beforeAll((done) => {
-    httpServer = http.createServer().listen();
-    httpServerAddr = httpServer.listen().address();
-    ioServer = ioBack(httpServer);
-    done();
-});
-
-/**
- *  Cleanup WS & HTTP servers
- */
-afterAll((done) => {
-    ioServer.close();
-    httpServer.close();
-    done();
-});
-
-/**
- * Run before each test
- */
-beforeEach((done) => {
-    // Setup
-    // Do not hardcode server port and address, square brackets are used for IPv6
-    socket = io.connect(`http://[${httpServerAddr.address}]:${httpServerAddr.port}`, {
-        'reconnection delay': 0,
-        'reopen delay': 0,
-        'force new connection': true,
-        transports: ['websocket'],
-    });
-    socket.on('connect', () => {
-        done();
-    });
-});
-
-/**
- * Run after each test
- */
-afterEach((done) => {
-    // Cleanup
-    if (socket.connected) {
-        socket.disconnect();
-    }
-    done();
-});
-
-
-describe('basic socket.io example', () => {
-    test('should communicate', (done) => {
-        // once connected, emit Hello World
-        ioServer.emit('echo', 'Hello World');
-        socket.once('echo', (message) => {
-            // Check that the message matches
-            expect(message).toBe('Hello World');
-            done();
+            expect(RoomHandler.rooms.length).toBeGreaterThan(0);
+            expect(RoomHandler.rooms[0].name).toEqual(name);
+            expect(typeof RoomHandler.rooms[0].id).toEqual('string');
+            expect(RoomHandler.rooms[0].owner).toEqual(owner);
+            expect(RoomHandler.rooms[0].clients.length).toBeGreaterThan(0);
         });
-        ioServer.on('connection', (mySocket) => {
-            expect(mySocket).toBeDefined();
+
+        it('should delete a created room', () =>
+        {
+            expect(RoomHandler.rooms.length).toBeGreaterThan(0);
+            RoomHandler.deleteRoom(RoomHandler.rooms[0]);
+            expect(RoomHandler.rooms.length).toEqual(0);
         });
     });
-    test('should communicate with waiting for socket.io handshakes', (done) => {
-        // Emit sth from Client do Server
-        socket.emit('examlpe', 'some messages');
-        // Use timeout to wait for socket.io server handshakes
-        setTimeout(() => {
-            // Put your server side expect() here
-            done();
-        }, 50);
+
+    describe('Room Creation Endpoint', () =>
+    {
+        it('should create a new room', async () =>
+        {
+            const res = await request(app)
+                .post('/api/room/')
+                .send({
+                    room: {
+                        name: "MyLovelyRoom"
+                    }
+                });
+            expect(res.statusCode).toEqual(201);
+            expect(res.body).toHaveProperty('room');
+            expect(res.body.room.name).toBe('MyLovelyRoom');
+            expect(typeof res.body.room.id === 'string').toBeTruthy();
+        });
+
+        it('should fail to create a new room', async () =>
+        {
+            const res = await request(app)
+                .post('/api/room/')
+                .send({
+                    room: null
+                });
+            expect(res.statusCode).toEqual(400);
+            expect(res.body.error).toBeTruthy();
+        });
+
+        it('should fail to create a new room with special characters', async () =>
+        {
+            const res = await request(app)
+                .post('/api/room/')
+                .send({
+                    room: {
+                        name: '<script>'
+                    }
+                });
+            expect(res.statusCode).toEqual(201);
+            expect(res.body).toHaveProperty('room');
+            expect((res.body.room.name as string).includes('<')).toBeFalsy();
+            expect((res.body.room.name as string).includes('>')).toBeFalsy();
+        });
     });
 });

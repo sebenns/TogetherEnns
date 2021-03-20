@@ -1,9 +1,5 @@
 # See http://help.github.com/ignore-files/ for more about ignoring files.
 
-# config files
-config.json
-commands.json
-
 # ignore docs due to autogen
 /docs
 
@@ -11,6 +7,8 @@ commands.json
 *.js
 *.js.map
 !.eslintrc.js
+!babel.config.js
+!global-setup.js
 
 # dependencies
 /node_modules

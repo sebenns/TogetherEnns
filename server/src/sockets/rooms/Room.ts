@@ -1,14 +1,18 @@
-import {Namespace} from 'socket.io';
+import {Client} from '../clients/Client';
 
 export class Room
 {
-    public id: string;
-    public nsp: Namespace;
+    public readonly id: string;
+    public name: string;
+    public owner: Client;
 
-    public clients;
+    public clients: Client[] = [];
 
-
-    constructor()
-
-
+    constructor(id: string, name: string, owner: Client)
+    {
+        this.id = id;
+        this.name = name;
+        this.owner = owner;
+        this.clients.push(owner);
+    }
 }

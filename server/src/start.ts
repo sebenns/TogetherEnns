@@ -1,18 +1,18 @@
 import * as express from 'express';
+import {Express, RequestHandler} from 'express';
 import * as express_session from 'express-session';
 import * as io_session from 'express-socket.io-session';
+import {SocketIoSharedSessionMiddleware} from 'express-socket.io-session';
 import * as fs from 'fs';
 import * as path from 'path';
 import * as https from 'https';
-import * as socket from 'socket.io';
-import {Express, RequestHandler} from 'express';
 import {Http2Server} from 'http2';
 import {Server} from 'socket.io';
-import {SocketIoSharedSessionMiddleware} from 'express-socket.io-session';
 import * as CFG from './config.json';
 import {loadRoutes} from './routes/routes';
 
-const app: Express = express();
+export const app: Express = express();
+app.use(express.json());
 
 let key: Buffer;
 let cert: Buffer;
@@ -31,7 +31,7 @@ catch (e)
 /*              Application Init                */
 const httpsServer: Http2Server = https.createServer({key, cert}, app).listen(CFG.SERVER.PORT,
     () => console.info(`TogetherEnns Server has been started and is running on port ${CFG.SERVER.PORT}.`));
-const io: Server = socket(httpsServer);
+export const io: Server = require("socket.io")(httpsServer);
 
 /*              Session Init                */
 export const session: RequestHandler = express_session({
