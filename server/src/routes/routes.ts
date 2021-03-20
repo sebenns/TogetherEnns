@@ -14,7 +14,7 @@ const routes = {
 
 const api = express.Router();
 
-export const loadRoutes = (app: Express) =>
+export const loadRoutes = (app: Express): void =>
 {
     /**
      * Provides the client application on request.
