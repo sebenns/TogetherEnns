@@ -1,0 +1,13 @@
+{
+  "SERVER": {
+    "PORT": 3000
+  },
+  "SESSION": {
+    "NAME": "Creative Cookie",
+    "SECRET": "C44-4D74-W3gQ38S",
+    "SAVE_UNINITIALIZED": true,
+    "SECURED_COOKIE": true,
+    "RESAVE": true,
+    "ROLLING": true
+  }
+}
