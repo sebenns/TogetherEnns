@@ -1,8 +1,6 @@
 import * as express from 'express';
 import {Express, RequestHandler} from 'express';
-import * as express_session from 'express-session';
-import * as io_session from 'express-socket.io-session';
-import {SocketIoSharedSessionMiddleware} from 'express-socket.io-session';
+import * as session from 'express-session';
 import * as fs from 'fs';
 import * as path from 'path';
 import * as https from 'https';
@@ -34,21 +32,23 @@ export const io: Server = require("socket.io")(httpsServer);
 console.info(`TogetherEnns Server has been started and is running on port ${CFG.SERVER.PORT}.`);
 
 /*              Session Init                */
-export const session: RequestHandler = express_session({
+export const sessionMiddleware: RequestHandler = session({
     name             : CFG.SESSION.NAME,
     secret           : CFG.SESSION.SECRET,
     saveUninitialized: CFG.SESSION.SAVE_UNINITIALIZED,
     cookie           : {
-        secure: CFG.SESSION.SECURED_COOKIE
+        secure: CFG.SESSION.SECURED_COOKIE,
+        maxAge: CFG.SESSION.MAG_AGE,
     },
     resave           : CFG.SESSION.RESAVE,
     rolling          : CFG.SESSION.ROLLING
 });
-app.use(session);
+app.use(sessionMiddleware);
 
-const ioSession: SocketIoSharedSessionMiddleware = io_session(session, {autoSave: true});
-io.use(ioSession);
+const wrap = middleware => (socket, next) => middleware(socket.request, {}, next);
+io.use(wrap(sessionMiddleware))
 
+/*              Load Routes             */
 try
 {
     loadRoutes(app);

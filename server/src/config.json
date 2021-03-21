@@ -7,6 +7,7 @@
     "SECRET": "C44-4D74-W3gQ38S",
     "SAVE_UNINITIALIZED": true,
     "SECURED_COOKIE": true,
+    "MAG_AGE": 86400000,
     "RESAVE": true,
     "ROLLING": true
   }

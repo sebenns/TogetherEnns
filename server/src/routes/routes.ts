@@ -1,40 +1,51 @@
 import * as express from 'express';
 import {Express, Request, Response} from 'express';
 import * as path from "path";
-import {RoomHandler} from '../sockets/rooms/RoomHandler';
-import {RoomData} from '../interfaces/requestTypes/RoomData';
+import {RoomCreateData, RoomHandler} from '../sockets/rooms/RoomHandler';
 import {Room} from '../sockets/rooms/Room';
 import {Client} from '../sockets/clients/Client';
+import {SpecialChar, Util} from '../utils/Utils';
+
+const appPath: string = path.resolve(__dirname, '..', 'client', 'dist', 'te-app');
 
 const routes = {
-    home: "/",
     api : "/api/",
-    room: "/room/"
+    room: {
+        default: "/room/",
+        create : "/create/"
+    },
+    user: {
+        default : "/user/",
+        nickname: "/nickname/"
+    },
+    app : {
+        static: "*.*",
+        all   : '*',
+    }
 };
 
 const api = express.Router();
+const user = express.Router();
+const room = express.Router();
 
 export const loadRoutes = (app: Express): void =>
 {
-    /**
-     * Provides the client application on request.
-     */
-    app.get(routes.home, express.static(path.resolve(__dirname, '..', 'client')));
-
     // Mounting following routes on api
     app.use(routes.api, api);
+    api.use(routes.room.default, room);
+    api.use(routes.user.default, user);
 
     /**
      * @api {post} Creates a room and generates an id for provided room name.
      * @apiName CreateRoom
      * @apiGroup Room
      *
-     * @apiParam {String} room Name of the room to create.
-     * @apiError RoomNotProvided Missing room name in request
+     * @apiParam {RoomCreateData} room Containing attribute name with the name of the room.
+     * @apiError RoomNotProvided Missing room name in request.
      */
-    api.post(routes.room, async (req: Request, res: Response) =>
+    room.post(routes.room.create, (req: Request, res: Response) =>
     {
-        const room: RoomData = req.body?.room ?? {};
+        const room: RoomCreateData = req.body?.room ?? {};
         if (!room?.name) return res.status(400).json({error: 'Invalid Parameters.'});
 
         room.owner = new Client(req.session.id);
@@ -48,4 +59,26 @@ export const loadRoutes = (app: Express): void =>
                 }
         });
     });
+
+    /**
+     * @api {post} Adds a nickname to current session.
+     * @apiName Nickname
+     * @apiGroup User
+     *
+     * @apiParam {String} nickname Nickname of the user to set.
+     * @apiError NicknameNotProvided Missing nickname in request.
+     */
+    user.post(routes.user.nickname, (req: Request, res: Response) =>
+    {
+        const nickname: string = req.body?.nickname ?? '';
+        if (!nickname) return res.status(400).json({error: 'Invalid Parameters.'});
+
+        req.session["nickname"] = Util.replaceSpecialChars(nickname, SpecialChar.HTML);
+
+        res.status(200).json({nickname})
+    });
+
+    // Serve application files of angular app after checking all other routes for match
+    app.get(routes.app.static, (req: Request, res: Response) => res.status(200).sendFile(appPath, {maxAge: '1y'}));
+    app.get(routes.app.all, express.static(appPath));
 };

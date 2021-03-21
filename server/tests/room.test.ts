@@ -1,78 +1,83 @@
-import {app} from '../src/start';
-import {RoomHandler} from '../src/sockets/rooms/RoomHandler';
-import {RoomData} from '../src/interfaces/requestTypes/RoomData';
+import {Room, RoomSettings} from '../src/sockets/rooms/Room';
 import {Client} from '../src/sockets/clients/Client';
 
 const request = require('supertest');
 
-describe('Tis all about the Rooms', () =>
+describe('Room', () =>
 {
-    describe('Room Creation', () =>
+    describe('Room Functionality', () =>
     {
-        it('should create a new room', () =>
+        it('should change owner of room', () =>
         {
-            const name: string = 'love', owner: Client = new Client('id');
-            const data: RoomData = {name, owner};
+            const owner: Client = new Client('0');
+            const newOwner: Client = new Client('1');
+            const room: Room = new Room('id', 'name', owner);
 
-            expect(RoomHandler.rooms.length).toEqual(0);
-            RoomHandler.createRoom(data);
+            room.changeOwner(newOwner);
 
-            expect(RoomHandler.rooms.length).toBeGreaterThan(0);
-            expect(RoomHandler.rooms[0].name).toEqual(name);
-            expect(typeof RoomHandler.rooms[0].id).toEqual('string');
-            expect(RoomHandler.rooms[0].owner).toEqual(owner);
-            expect(RoomHandler.rooms[0].clients.length).toBeGreaterThan(0);
+            expect(room.owner === owner).toBeFalsy();
+            expect(room.owner).toEqual(newOwner);
         });
 
-        it('should delete a created room', () =>
+        it('should change settings of room', () =>
         {
-            expect(RoomHandler.rooms.length).toBeGreaterThan(0);
-            RoomHandler.deleteRoom(RoomHandler.rooms[0]);
-            expect(RoomHandler.rooms.length).toEqual(0);
-        });
-    });
+            const settings: RoomSettings = {onlyHost: false};
+            const newSettings: RoomSettings = {onlyHost: true, requestHost: true};
+            const advancedSettings: RoomSettings = {onlyHost: false, customSetting: true}
+            const room: Room = new Room('id', 'name', null);
 
-    describe('Room Creation Endpoint', () =>
-    {
-        it('should create a new room', async () =>
-        {
-            const res = await request(app)
-                .post('/api/room/')
-                .send({
-                    room: {
-                        name: "MyLovelyRoom"
-                    }
-                });
-            expect(res.statusCode).toEqual(201);
-            expect(res.body).toHaveProperty('room');
-            expect(res.body.room.name).toBe('MyLovelyRoom');
-            expect(typeof res.body.room.id === 'string').toBeTruthy();
+            room.changeSettings(settings);
+            expect(room.settings).toEqual(settings);
+
+            room.changeSettings(newSettings);
+            expect(room.settings).toEqual(newSettings);
+            expect(room.settings.onlyHost).toBeTruthy();
+
+            room.changeSettings(advancedSettings);
+            expect(room.settings.onlyHost).toBeFalsy();
+            expect(room.settings.customSetting).toBeTruthy();
+            expect(room.settings.requestHost).toBeTruthy();
         });
 
-        it('should fail to create a new room', async () =>
+        it('should check if client is owner of room', () =>
         {
-            const res = await request(app)
-                .post('/api/room/')
-                .send({
-                    room: null
-                });
-            expect(res.statusCode).toEqual(400);
-            expect(res.body.error).toBeTruthy();
+            const owner: Client = new Client('0');
+            const room: Room = new Room('id', 'name', owner);
+
+            expect(room.clientIsOwner(owner)).toBeTruthy();
         });
 
-        it('should fail to create a new room with special characters', async () =>
+        it('should get client by sessionId', () =>
         {
-            const res = await request(app)
-                .post('/api/room/')
-                .send({
-                    room: {
-                        name: '<script>'
-                    }
-                });
-            expect(res.statusCode).toEqual(201);
-            expect(res.body).toHaveProperty('room');
-            expect((res.body.room.name as string).includes('<')).toBeFalsy();
-            expect((res.body.room.name as string).includes('>')).toBeFalsy();
+            const room: Room = new Room('id', 'name', null);
+
+            for (let i = 0; i <= 10; i++)
+            {
+                room.clients.push(new Client(`${i}`));
+            }
+
+            const foundClient: Client = room.getClientBy(null, '5');
+            expect(foundClient).toBeTruthy();
+        });
+
+        it('should get client by socketId', () =>
+        {
+            const room: Room = new Room('id', 'name', null);
+
+            for (let i = 0; i <= 10; i++)
+            {
+                room.clients.push(new Client(`${i}`).setSocket(`${i}`));
+            }
+
+            const foundClient: Client = room.getClientBy('5');
+            expect(foundClient).toBeTruthy();
+        });
+
+        it('should have create a namespace for listener', () =>
+        {
+            const room: Room = new Room('id', 'name', null);
+            expect(room.namespace !== undefined).toBeTruthy();
+            expect(room.namespace.name).toEqual(`/${room.id}`);
         });
     });
 });

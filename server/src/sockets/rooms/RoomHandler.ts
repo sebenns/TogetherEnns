@@ -1,14 +1,20 @@
 import {Room} from './Room';
-import {RoomData} from '../../interfaces/requestTypes/RoomData';
 import {adjectives, animals, colors, names, uniqueNamesGenerator} from 'unique-names-generator';
 import {SpecialChar, Util} from '../../utils/Utils';
+import {Client} from '../clients/Client';
+
+export type RoomCreateData = {
+    id?: string;
+    name: string;
+    owner?: Client;
+}
 
 export class RoomHandler
 {
     public static readonly rooms: Room[] = [];
 
     // Creates a room with provided roomData.
-    public static createRoom(room: RoomData): Room
+    public static createRoom(room: RoomCreateData): Room
     {
         const createdRoom: Room = new Room(
             this.generateUName(),
