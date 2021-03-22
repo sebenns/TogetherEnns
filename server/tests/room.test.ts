@@ -1,7 +1,6 @@
 import {Room, RoomSettings} from '../src/sockets/rooms/Room';
 import {Client} from '../src/sockets/clients/Client';
-
-const request = require('supertest');
+import {Socket} from 'socket.io';
 
 describe('Room', () =>
 {
@@ -63,13 +62,14 @@ describe('Room', () =>
         it('should get client by socketId', () =>
         {
             const room: Room = new Room('id', 'name', null);
+            const socket: Socket = {id: '5'} as Socket;
 
             for (let i = 0; i <= 10; i++)
             {
-                room.clients.push(new Client(`${i}`).setSocket(`${i}`));
+                room.clients.push(new Client(`${i}`).setSocket(socket));
             }
 
-            const foundClient: Client = room.getClientBy('5');
+            const foundClient: Client = room.getClientBy(socket.id);
             expect(foundClient).toBeTruthy();
         });
 
