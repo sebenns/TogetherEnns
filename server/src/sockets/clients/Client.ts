@@ -1,8 +1,10 @@
+import {Socket} from 'socket.io';
+
 export class Client
 {
-    public readonly id: string;
+    public id: string;
     public name: string;
-    public socket: string;
+    public socket: Socket;
 
     constructor(id: string)
     {
@@ -15,7 +17,7 @@ export class Client
         return this;
     }
 
-    public setSocket(socket: string): this
+    public setSocket(socket: Socket): this
     {
         this.socket = socket;
         return this;

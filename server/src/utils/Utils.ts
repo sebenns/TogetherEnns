@@ -44,4 +44,14 @@ export class Util
 
         return stringToClean;
     }
+
+    /**
+     * Creates a deep copy of an provided element without type binding
+     * @param {T} obj The object to clone
+     * @returns {T} Copy without references to old obj
+     */
+    public static deepClone<T>(obj: T): T
+    {
+        return JSON.parse(JSON.stringify(obj));
+    }
 }

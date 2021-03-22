@@ -1,7 +1,8 @@
 import {Client} from '../clients/Client';
-import {listener, middleware} from './listener';
 import {io} from '../../start';
-import {Namespace, Socket} from 'socket.io';
+import {Namespace} from 'socket.io';
+import {Util} from '../../utils/Utils';
+import {RoomListener} from './RoomListener';
 
 export interface RoomSettings
 {
@@ -15,6 +16,8 @@ export class Room
     public owner: Client;
 
     public namespace: Namespace;
+    public listener: RoomListener;
+
     public clients: Client[] = [];
     public settings: RoomSettings = {};
 
@@ -23,19 +26,16 @@ export class Room
         this.id = id;
         this.name = name;
         this.owner = owner;
-        this.listen();
+        this.initEvents();
     }
 
     // Initialize socket listener & emitter
-    public listen(): void
+    private initEvents(): void
     {
         this.namespace = io.of(this.id);
-        this.namespace.use(middleware);
-
-        this.namespace.on('connection', (socket: Socket) =>
-        {
-            listener(socket, this);
-        });
+        this.listener = new RoomListener(this);
+        this.namespace.use(this.listener.middleware);
+        this.namespace.on('connection', this.listener.listen);
     }
 
     // Change owner of this room by providing a new one
@@ -63,9 +63,21 @@ export class Room
     {
         return this.clients.find((c) =>
         {
-            if (socketId && sessionId) return c.socket === socketId && c.id === sessionId;
-            if (socketId) return c.socket === socketId;
+            if (socketId && sessionId) return c.socket.id === socketId && c.id === sessionId;
+            if (socketId) return c.socket.id === socketId;
             if (sessionId) return c.id === sessionId;
         });
+    }
+
+    // Returns a list of clients without sessionIds and socket objects
+    public getClientList(): Client[]
+    {
+        const clientList = Util.deepClone(this.clients);
+        clientList.map((c) =>
+        {
+            c.id = null;
+            c.socket = null;
+        })
+        return clientList;
     }
 }
