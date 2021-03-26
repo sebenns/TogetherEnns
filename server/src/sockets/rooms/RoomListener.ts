@@ -6,8 +6,9 @@ import {NextFunction} from 'express';
 
 interface RoomEvent
 {
-    clientList: Client[],
-    owner: Client,
+    clientList?: Client[],
+    owner?: Client,
+    client?: Client,
 }
 
 export class RoomListener
@@ -104,8 +105,8 @@ export class RoomListener
             return;
         }
 
-        this.room.namespace.to(this.room.owner.socket.id)
-            .emit(EVENTS.ROOM.CLIENT_REQUESTS_OWNER, {client: requestingClient});
+        const payload: RoomEvent = {client: requestingClient};
+        this.room.namespace.to(this.room.owner.socket.id).emit(EVENTS.ROOM.CLIENT_REQUESTS_OWNER, payload);
     }
 
     /**
