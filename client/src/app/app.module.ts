@@ -1,18 +1,36 @@
-import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
+import {BrowserModule} from '@angular/platform-browser';
+import {NgModule} from '@angular/core';
+import player from 'lottie-web';
 
-import { AppRoutingModule } from './app-routing.module';
-import { AppComponent } from './app.component';
+import {AppRoutingModule} from './app-routing.module';
+import {AppComponent} from './app.component';
+import {HomeComponent} from './pages/home/home.component';
+import {RoomComponent} from './pages/room/room.component';
+import {VideoPlayerComponent} from './components/video-player/video-player.component';
+import {ChatComponent} from './components/chat/chat.component';
+import {LottieModule} from 'ngx-lottie';
+import {HttpClientModule} from '@angular/common/http';
+
+export function playerFactory()
+{
+  return player;
+}
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    HomeComponent,
+    RoomComponent,
+    VideoPlayerComponent,
+    ChatComponent,
   ],
-  imports: [
+  imports     : [
     BrowserModule,
-    AppRoutingModule
+    HttpClientModule,
+    AppRoutingModule,
+    LottieModule.forRoot({player: playerFactory})
   ],
-  providers: [],
-  bootstrap: [AppComponent]
+  providers   : [],
+  bootstrap   : [AppComponent]
 })
-export class AppModule { }
+export class AppModule {}

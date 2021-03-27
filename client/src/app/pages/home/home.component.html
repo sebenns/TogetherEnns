@@ -1,0 +1,19 @@
+<div class="container page-centered">
+  <div class="row justify-content-center">
+    <div class="col-auto title-box">
+      <div class="title-icon" lottie [options]="playAnim"
+           (animationCreated)="playBtnCreated($event)"></div>
+      <div class="title fade-in-medium">
+        <h1 class="display-2 montserrat d-inline-block text-primary">TogetherEnns</h1>
+        <h3 class="display-6 text-end montserrat">Give your time sense</h3>
+      </div>
+    </div>
+  </div>
+  <div class="row justify-content-center mt-5 fade-in-slow">
+    <div class="col-4">
+      <div class="d-grid">
+        <button class="btn btn-lg btn-primary" type="button" (click)="createRoom()">let's watch together</button>
+      </div>
+    </div>
+  </div>
+</div>

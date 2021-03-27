@@ -47,6 +47,9 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
+      - name: Chrome Browser 📦
+        run: sudo apt-get install google-chrome-stable
+
       - name: Dependencies 📦
         run: npm ci
         working-directory: ./client
