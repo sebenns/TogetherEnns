@@ -46,7 +46,6 @@ export const loadRoutes = (app: Express): void =>
     room.post(routes.room.create, (req: Request, res: Response) =>
     {
         const room: RoomCreateData = req.body?.room ?? {};
-        if (!room?.name) return res.status(400).json({error: 'Invalid Parameters.'});
 
         room.owner = new Client(req.session.id);
         const createdRoom: Room = RoomHandler.createRoom(room);
@@ -54,8 +53,7 @@ export const loadRoutes = (app: Express): void =>
         res.status(201).json({
             room:
                 {
-                    id  : createdRoom.id,
-                    name: createdRoom.name
+                    id: createdRoom.id,
                 }
         });
     });

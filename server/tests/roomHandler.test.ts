@@ -10,15 +10,14 @@ describe('RoomHandler', () =>
     {
         it('should create a new room', () =>
         {
-            const name: string = 'love', owner: Client = new Client('id');
-            const data: RoomCreateData = {name, owner};
+            const roomId: string = 'love', owner: Client = new Client('id');
+            const data: RoomCreateData = {id: roomId, owner};
 
             expect(RoomHandler.rooms.length).toEqual(0);
             RoomHandler.createRoom(data);
 
             expect(RoomHandler.rooms.length).toBeGreaterThan(0);
-            expect(RoomHandler.rooms[0].name).toEqual(name);
-            expect(typeof RoomHandler.rooms[0].id).toEqual('string');
+            expect(RoomHandler.rooms[0].id).toEqual(roomId);
             expect(RoomHandler.rooms[0].owner).toEqual(owner);
         });
 
@@ -38,24 +37,24 @@ describe('RoomHandler', () =>
                 .post('/api/room/create')
                 .send({
                     room: {
-                        name: "MyLovelyRoom"
+                        id: "MyLovelyRoom"
                     }
                 });
             expect(res.statusCode).toEqual(201);
             expect(res.body).toHaveProperty('room');
-            expect(res.body.room.name).toBe('MyLovelyRoom');
+            expect(res.body.room.id).toBe('MyLovelyRoom');
             expect(typeof res.body.room.id === 'string').toBeTruthy();
         });
 
-        it('should fail to create a new room', async () =>
+        it('should create a new room without room in request', async () =>
         {
             const res = await request(app)
                 .post('/api/room/create')
                 .send({
                     room: null
                 });
-            expect(res.statusCode).toEqual(400);
-            expect(res.body.error).toBeTruthy();
+            expect(res.statusCode).toEqual(201);
+            expect(typeof res.body.room.id === 'string').toBeTruthy();
         });
 
         it('should fail to create a new room with special characters', async () =>
@@ -69,8 +68,8 @@ describe('RoomHandler', () =>
                 });
             expect(res.statusCode).toEqual(201);
             expect(res.body).toHaveProperty('room');
-            expect((res.body.room.name as string).includes('<')).toBeFalsy();
-            expect((res.body.room.name as string).includes('>')).toBeFalsy();
+            expect((res.body.room.id as string).includes('<')).toBeFalsy();
+            expect((res.body.room.id as string).includes('>')).toBeFalsy();
         });
     });
 });

@@ -12,7 +12,6 @@ export interface RoomSettings
 export class Room
 {
     public readonly id: string;
-    public name: string;
     public owner: Client;
 
     public namespace: Namespace;
@@ -21,10 +20,9 @@ export class Room
     public clients: Client[] = [];
     public settings: RoomSettings = {};
 
-    constructor(id: string, name: string, owner: Client)
+    constructor(id: string, owner: Client)
     {
         this.id = id;
-        this.name = name;
         this.owner = owner;
         this.initEvents();
     }
