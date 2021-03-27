@@ -28,7 +28,7 @@ export class Client
     // Sets a name for the client returning current object
     public setName(name: string): this
     {
-        this.name = Util.replaceSpecialChars(name, SpecialChar.HTML);
+        this.name = Util.replaceSpecialChars(name, SpecialChar.html);
         return this;
     }
 

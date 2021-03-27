@@ -23,10 +23,10 @@ export class Room
     constructor(id: string, owner: Client)
     {
         this.id = Util.replaceSpecialChars(id,
-            SpecialChar.HTML |
-            SpecialChar.SharpS |
-            SpecialChar.Umlauts |
-            SpecialChar.Whitespace);
+            SpecialChar.html |
+            SpecialChar.sharpS |
+            SpecialChar.umlauts |
+            SpecialChar.whitespace);
         this.owner = owner;
         this.initEvents();
     }

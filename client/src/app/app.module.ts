@@ -11,10 +11,7 @@ import {ChatComponent} from './components/chat/chat.component';
 import {LottieModule} from 'ngx-lottie';
 import {HttpClientModule} from '@angular/common/http';
 
-export function playerFactory()
-{
-  return player;
-}
+export const playerFactory = () => player;
 
 @NgModule({
   declarations: [

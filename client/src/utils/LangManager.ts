@@ -16,6 +16,7 @@ export class LangManager
   /**
    * Setter method to set current language to provided RFC 3066 code
    * Fallback language code: english
+   *
    * @param {Languages} langCode Language code RFC 3066
    */
   public static setLanguage(langCode: Languages): void
@@ -30,6 +31,7 @@ export class LangManager
 
   /**
    * Get current language as string or as RFC 3066
+   *
    * @param {boolean} asString If true returns current language as language string
    * @return {string} RFC 3066 or translated language key
    */
@@ -52,6 +54,7 @@ export class LangManager
   /**
    * Returns translation for a specific language key. If it does not exist, the key itself will be returned.
    * It is possible to provide arguments which can get interpolated into the translation.
+   *
    * @param {string} key Language key
    * @param args Arguments for interpolation
    * @returns {string} Translation or key itself
@@ -63,8 +66,7 @@ export class LangManager
       return '';
     }
 
-    let language = this.availLang[this.language]['default'];
-
+    const language = this.availLang[this.language]['default'];
     const translation: string = language[key];
 
     if (translation === undefined)

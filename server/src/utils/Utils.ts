@@ -1,11 +1,11 @@
 export enum SpecialChar
 {
-    Umlauts         = 1 << 0,
-    SharpS          = 1 << 1,
-    NonAlphaNumeric = 1 << 2,
-    Whitespace      = 1 << 3,
-    HTML            = 1 << 4,
-    All             = (1 << 16) - 1
+    umlauts         = 1 << 0,
+    sharpS          = 1 << 1,
+    nonAlphaNumeric = 1 << 2,
+    whitespace      = 1 << 3,
+    html            = 1 << 4,
+    all             = (1 << 16) - 1
 }
 
 export class Util
@@ -18,35 +18,40 @@ export class Util
      */
     public static replaceSpecialChars(stringToClean: string, flag: SpecialChar): string
     {
-        if (flag & SpecialChar.Umlauts)
-            stringToClean = stringToClean.replace(/ä/g, "ae")
-                .replace(/ö/g, "oe")
-                .replace(/ü/g, "ue")
-                .replace(/Ä/g, "AE")
-                .replace(/Ü/g, "UE")
-                .replace(/Ö/g, "OE");
+        if (flag & SpecialChar.umlauts)
+        {
+            stringToClean = stringToClean.replace(/ä/g, 'ae')
+                .replace(/ö/g, 'oe')
+                .replace(/ü/g, 'ue')
+                .replace(/Ä/g, 'AE')
+                .replace(/Ü/g, 'UE')
+                .replace(/Ö/g, 'OE');
+        }
 
-        if (flag & SpecialChar.SharpS)
-            stringToClean = stringToClean.replace(/ß/g, "ss");
+        if (flag & SpecialChar.sharpS)
+        {stringToClean = stringToClean.replace(/ß/g, 'ss');}
 
-        if (flag & SpecialChar.NonAlphaNumeric)
-            stringToClean = stringToClean.replace(/[^0-9a-zA-Zä-üÄ-Ü ]/g, "");
+        if (flag & SpecialChar.nonAlphaNumeric)
+        {stringToClean = stringToClean.replace(/[^0-9a-zA-Zä-üÄ-Ü ]/g, '');}
 
-        if (flag & SpecialChar.Whitespace)
-            stringToClean = stringToClean.replace(/[ ]/g, "-");
+        if (flag & SpecialChar.whitespace)
+        {stringToClean = stringToClean.replace(/[ ]/g, '-');}
 
-        if (flag & SpecialChar.HTML)
-            stringToClean = stringToClean.replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#039;");
+        if (flag & SpecialChar.html)
+        {
+            stringToClean = stringToClean.replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
 
         return stringToClean;
     }
 
     /**
      * Creates a deep copy of an provided element without type binding
+     *
      * @param {T} obj The object to clone
      * @returns {T} Copy without references to old obj
      */

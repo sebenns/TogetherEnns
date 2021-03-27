@@ -5,6 +5,7 @@ export class LocalStorage
 
     /**
      * Returns items for a specified key as javascript object
+     *
      * @returns {Object} items as javascript object or null if its empty
      */
     public getItems(): any
@@ -19,6 +20,7 @@ export class LocalStorage
 
     /**
      * Accepts a generic array and stores it in localStorage as JSON Object
+     *
      * @param items : T[] which have to been stored
      */
     public setItems<T>(items: T[] | T): void

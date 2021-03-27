@@ -11,8 +11,8 @@ export class AppComponent implements OnInit
 {
   ngOnInit()
   {
-    let langStorage: LocalStorage = new LocalStorage('language');
-    let langStorageCode: Languages = langStorage.getItems() as Languages;
+    const langStorage: LocalStorage = new LocalStorage('language');
+    const langStorageCode: Languages = langStorage.getItems() as Languages;
 
     if (window.navigator.language.slice(0, 2) === 'de' && !langStorageCode || langStorageCode === Languages.german)
     {

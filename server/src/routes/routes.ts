@@ -73,7 +73,7 @@ export const loadRoutes = (app: Express): void =>
         const nickname: string = req.body?.nickname ?? '';
         if (!nickname) return res.status(400).json({error: 'Invalid Parameters.'});
 
-        req.session["nickname"] = Util.replaceSpecialChars(nickname, SpecialChar.HTML);
+        req.session["nickname"] = Util.replaceSpecialChars(nickname, SpecialChar.html);
 
         res.status(200).json({nickname})
     });
