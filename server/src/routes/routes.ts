@@ -45,13 +45,11 @@ export const loadRoutes = (app: Express): void =>
     room.post(routes.room.create, (req: Request, res: Response) =>
     {
         const room: RoomCreateData = req.body?.room ?? {};
-        const owner = new Client(req.session.id);
-
+        const owner = new Client(req.session.id).setUName();
         if (room.owner?.name) owner.setName(room.owner.name);
-        else owner.setUName();
 
         room.owner = owner;
-        req.session["nickname"] = room.owner.name;
+        req.session["client"] = room.owner;
         const createdRoom: Room = RoomHandler.createRoom(room);
 
         res.status(201).json({

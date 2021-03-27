@@ -43,9 +43,7 @@ export class RoomListener
      */
     public listen(socket: Socket): void
     {
-        const sessionId: string = socket.request['session'].id;
-        const sessionName: string = socket.request['session'].name;
-        const client: Client = new Client(sessionId).setName(sessionName).setSocket(socket);
+        const client: Client = socket.request['session'].setSocket(socket);
 
         this.room.namespace.on('connect', () => this.handleJoin(client))
         socket.on(EVENTS.ROOM.CLIENT_REQUESTS_OWNER, () => this.handleRequestOwner(client));
