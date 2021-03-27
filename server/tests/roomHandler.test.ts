@@ -90,7 +90,7 @@ describe('RoomHandler', () =>
                 .post('/api/room/create')
                 .send({
                     room: {
-                        name: '<script>'
+                        id: '<script>'
                     }
                 });
             expect(res.statusCode).toEqual(201);
@@ -98,6 +98,24 @@ describe('RoomHandler', () =>
             expect((res.body.room.id as string).includes('<')).toBeFalsy();
             expect((res.body.room.id as string).includes('>')).toBeFalsy();
             expect(RoomHandler.rooms.length).toBeGreaterThan(0);
+        });
+
+        it('should fail to create a new room with owner name containing special characters', async () =>
+        {
+            const res = await request(app)
+                .post('/api/room/create')
+                .send({
+                    room: {
+                        owner: {
+                            name: '<script>'
+                        }
+                    }
+                });
+            expect(res.statusCode).toEqual(201);
+            expect(res.body).toHaveProperty('room');
+            expect(RoomHandler.rooms.length).toBeGreaterThan(0);
+            expect((RoomHandler.rooms[0].owner?.name as string).includes('<')).toBeFalsy();
+            expect((RoomHandler.rooms[0].owner?.name as string).includes('>')).toBeFalsy();
         });
     });
 });

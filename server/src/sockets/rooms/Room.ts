@@ -1,7 +1,7 @@
 import {Client} from '../clients/Client';
 import {io} from '../../start';
 import {Namespace} from 'socket.io';
-import {Util} from '../../utils/Utils';
+import {SpecialChar, Util} from '../../utils/Utils';
 import {RoomListener} from './RoomListener';
 
 export interface RoomSettings
@@ -22,7 +22,11 @@ export class Room
 
     constructor(id: string, owner: Client)
     {
-        this.id = id;
+        this.id = Util.replaceSpecialChars(id,
+            SpecialChar.HTML |
+            SpecialChar.SharpS |
+            SpecialChar.Umlauts |
+            SpecialChar.Whitespace);
         this.owner = owner;
         this.initEvents();
     }

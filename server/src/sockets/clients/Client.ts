@@ -1,5 +1,6 @@
 import {Socket} from 'socket.io';
 import {animals, colors, uniqueNamesGenerator} from 'unique-names-generator';
+import {SpecialChar, Util} from '../../utils/Utils';
 
 export class Client
 {
@@ -27,7 +28,7 @@ export class Client
     // Sets a name for the client returning current object
     public setName(name: string): this
     {
-        this.name = name;
+        this.name = Util.replaceSpecialChars(name, SpecialChar.HTML);
         return this;
     }
 
