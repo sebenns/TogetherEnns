@@ -40,14 +40,18 @@ export const loadRoutes = (app: Express): void =>
      * @apiName CreateRoom
      * @apiGroup Room
      *
-     * @apiParam {RoomCreateData} room Containing attribute name with the name of the room.
-     * @apiError RoomNotProvided Missing room name in request.
+     * @apiParam {RoomCreateData} room Containing attribute owner.name or id for owner name or room id.
      */
     room.post(routes.room.create, (req: Request, res: Response) =>
     {
         const room: RoomCreateData = req.body?.room ?? {};
+        const owner = new Client(req.session.id);
 
-        room.owner = new Client(req.session.id);
+        if (room.owner?.name) owner.setName(room.owner.name);
+        else owner.setUName();
+
+        room.owner = owner;
+        req.session["nickname"] = room.owner.name;
         const createdRoom: Room = RoomHandler.createRoom(room);
 
         res.status(201).json({

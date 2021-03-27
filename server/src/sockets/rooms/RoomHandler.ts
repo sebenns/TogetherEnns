@@ -28,7 +28,7 @@ export class RoomHandler
     }
 
     // Generates an unique name and returning it
-    public static generateUName(): string
+    private static generateUName(): string
     {
         return uniqueNamesGenerator({
             dictionaries: [colors, adjectives, names, animals],

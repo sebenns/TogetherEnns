@@ -1,4 +1,5 @@
 import {Socket} from 'socket.io';
+import {animals, colors, uniqueNamesGenerator} from 'unique-names-generator';
 
 export class Client
 {
@@ -11,12 +12,26 @@ export class Client
         this.id = id;
     }
 
+    // Sets a random name for the client returning current object
+    public setUName(): this
+    {
+        this.name = uniqueNamesGenerator({
+            dictionaries: [colors, animals],
+            separator   : '',
+            length      : 2,
+            style       : 'capital'
+        });
+        return this;
+    }
+
+    // Sets a name for the client returning current object
     public setName(name: string): this
     {
         this.name = name;
         return this;
     }
 
+    // Sets the socket for the client returning current object
     public setSocket(socket: Socket): this
     {
         this.socket = socket;
