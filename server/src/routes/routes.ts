@@ -6,7 +6,7 @@ import {Room} from '../sockets/rooms/Room';
 import {Client} from '../sockets/clients/Client';
 import {SpecialChar, Util} from '../utils/Utils';
 
-const appPath: string = path.resolve(__dirname, '..', 'client', 'dist', 'te-app');
+const appPath: string = path.resolve(__dirname, '..', '..', '..', 'client', 'dist', 'tg-app');
 
 const routes = {
     api : "/api/",
@@ -20,7 +20,7 @@ const routes = {
     },
     app : {
         static: "*.*",
-        all   : '*',
+        all   : "*",
     }
 };
 

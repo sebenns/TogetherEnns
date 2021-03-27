@@ -17,8 +17,8 @@ let cert: Buffer;
 
 try
 {
-    key = fs.readFileSync(path.resolve('cert', 'privatekey.key'));
-    cert = fs.readFileSync(path.resolve('cert', 'certificate.crt'));
+    key = fs.readFileSync(path.resolve('cert', 'key.pem'));
+    cert = fs.readFileSync(path.resolve('cert', 'cert.pem'));
 }
 catch (e)
 {
@@ -27,7 +27,7 @@ catch (e)
 }
 
 /*              Application Init                */
-const httpsServer: Http2Server = https.createServer({key, cert}, app);
+export const httpsServer: Http2Server = https.createServer({key, cert}, app);
 export const io: Server = require("socket.io")(httpsServer);
 
 /*              Session Init                */

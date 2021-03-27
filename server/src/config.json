@@ -1,6 +1,6 @@
 {
   "SERVER": {
-    "PORT": 3000
+    "PORT": 8443
   },
   "SESSION": {
     "NAME": "Creative Cookie",
