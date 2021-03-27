@@ -10,7 +10,7 @@ describe('Room', () =>
         {
             const owner: Client = new Client('0');
             const newOwner: Client = new Client('1');
-            const room: Room = new Room('id', 'name', owner);
+            const room: Room = new Room('id', owner);
 
             room.changeOwner(newOwner);
 
@@ -23,7 +23,7 @@ describe('Room', () =>
             const settings: RoomSettings = {onlyHost: false};
             const newSettings: RoomSettings = {onlyHost: true, requestHost: true};
             const advancedSettings: RoomSettings = {onlyHost: false, customSetting: true}
-            const room: Room = new Room('id', 'name', null);
+            const room: Room = new Room('id', null);
 
             room.changeSettings(settings);
             expect(room.settings).toEqual(settings);
@@ -41,14 +41,14 @@ describe('Room', () =>
         it('should check if client is owner of room', () =>
         {
             const owner: Client = new Client('0');
-            const room: Room = new Room('id', 'name', owner);
+            const room: Room = new Room('id', owner);
 
             expect(room.clientIsOwner(owner)).toBeTruthy();
         });
 
         it('should get client by sessionId', () =>
         {
-            const room: Room = new Room('id', 'name', null);
+            const room: Room = new Room('id', null);
 
             for (let i = 0; i <= 10; i++)
             {
@@ -61,7 +61,7 @@ describe('Room', () =>
 
         it('should get client by socketId', () =>
         {
-            const room: Room = new Room('id', 'name', null);
+            const room: Room = new Room('id', null);
             const socket: Socket = {id: '5'} as Socket;
 
             for (let i = 0; i <= 10; i++)
@@ -75,7 +75,7 @@ describe('Room', () =>
 
         it('should have create a namespace for listener', () =>
         {
-            const room: Room = new Room('id', 'name', null);
+            const room: Room = new Room('id', null);
             expect(room.namespace !== undefined).toBeTruthy();
             expect(room.namespace.name).toEqual(`/${room.id}`);
         });
