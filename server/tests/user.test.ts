@@ -1,4 +1,4 @@
-import {app} from '../src/start';
+import {app} from '../src/app';
 
 const session = require('supertest-session');
 

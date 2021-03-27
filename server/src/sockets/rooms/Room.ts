@@ -1,5 +1,5 @@
 import {Client} from '../clients/Client';
-import {io} from '../../start';
+import {io} from '../../app';
 import {Namespace} from 'socket.io';
 import {SpecialChar, Util} from '../../utils/Utils';
 import {RoomListener} from './RoomListener';

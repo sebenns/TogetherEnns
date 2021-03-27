@@ -1,4 +1,4 @@
-import {app} from '../src/start';
+import {app} from '../src/app';
 import {RoomCreateData, RoomHandler} from '../src/sockets/rooms/RoomHandler';
 import {Client} from '../src/sockets/clients/Client';
 import {Room} from '../src/sockets/rooms/Room';
