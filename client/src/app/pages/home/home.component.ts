@@ -2,6 +2,7 @@ import {Component} from '@angular/core';
 import {AnimationOptions} from 'ngx-lottie';
 import {AnimationItem} from 'lottie-web';
 import {RoomService} from '../../../services/room/room.service';
+import {LangManager} from '../../../utils/LangManager';
 
 @Component({
   selector   : 'app-home',
@@ -10,6 +11,7 @@ import {RoomService} from '../../../services/room/room.service';
 })
 export class HomeComponent
 {
+  public lang = LangManager;
   public playAnim: AnimationOptions = {
     path: '/assets/animations/play_button.json'
   };
@@ -24,7 +26,8 @@ export class HomeComponent
     this.playAnimItem.loop = false;
   }
 
-  public createRoom(): void {
+  public createRoom(): void
+  {
 
   }
 }

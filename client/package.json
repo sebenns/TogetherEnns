@@ -24,6 +24,7 @@
     "ngx-lottie": "^6.4.0",
     "ngx-socket-io": "^3.3.0",
     "rxjs": "~6.5.4",
+    "sprintf-js": "^1.1.2",
     "tslib": "^2.0.0",
     "zone.js": "~0.10.2"
   },
