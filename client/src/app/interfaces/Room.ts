@@ -1,4 +1,4 @@
-import {SpecialChar, Util} from '../utils/Utils';
+import {SpecialChar, Util} from '../../utils/Utils';
 import {Client} from './Client';
 
 export interface RoomSettings
@@ -14,13 +14,12 @@ export class Room
   public clients: Client[] = [];
   public settings: RoomSettings = {};
 
-  constructor(id: string, owner: Client)
+  constructor(id: string)
   {
     this.id = Util.replaceSpecialChars(id,
       SpecialChar.html |
       SpecialChar.sharpS |
       SpecialChar.umlauts |
       SpecialChar.whitespace);
-    this.owner = owner;
   }
 }

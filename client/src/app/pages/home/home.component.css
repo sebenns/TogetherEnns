@@ -1,19 +1,28 @@
 .page-centered {
   position: absolute;
-  top: 50%;
+  top: 45%;
   left: 50%;
   transform: translate(-50%, -50%);
+}
+@media (min-width: 768px) {
+  .page-centered {
+    top: 50%;
+  }
 }
 
 .title-box {
   position: relative;
 }
 .title-box .title-icon {
-  position: absolute;
   width: 200px;
-  right: -140px;
-  top: -90px;
-  z-index: -1;
+}
+@media (min-width: 768px) {
+  .title-box .title-icon {
+    position: absolute;
+    right: -140px;
+    top: -90px;
+    z-index: -1;
+  }
 }
 
 /*# sourceMappingURL=home.component.css.map */

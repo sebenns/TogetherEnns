@@ -23,6 +23,7 @@
 .fade-in-slow {
   -webkit-animation: fade-in 1.2s cubic-bezier(0.39, 0.575, 0.565, 1) both;
   animation: fade-in 1.2s cubic-bezier(0.39, 0.575, 0.565, 1) both;
+  animation-delay: 0.15s;
 }
 
 .fade-in-medium {
@@ -164,8 +165,8 @@
   0% {
     -webkit-transform: translateY(-1000px) scaleY(2.5) scaleX(0.2);
     transform: translateY(-1000px) scaleY(2.5) scaleX(0.2);
-    -webkit-transform-origin: 50% 0%;
-    transform-origin: 50% 0%;
+    -webkit-transform-origin: 50% 0;
+    transform-origin: 50% 0;
     -webkit-filter: blur(40px);
     filter: blur(40px);
     opacity: 0;

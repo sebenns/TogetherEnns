@@ -2,7 +2,6 @@ import * as express from 'express';
 import {Express, Request, Response} from 'express';
 import * as path from "path";
 import {RoomCreateData, RoomHandler} from '../sockets/rooms/RoomHandler';
-import {Room} from '../sockets/rooms/Room';
 import {Client} from '../sockets/clients/Client';
 import {SpecialChar, Util} from '../utils/Utils';
 
@@ -36,46 +35,24 @@ export const loadRoutes = (app: Express): void =>
     api.use(routes.user.default, user);
 
     /**
-     * @api {post} Creates a room and generates an id for provided room name.
+     * @api {post} Accepts a room object with id, owner data and creates it - if it doesn't already exist.
      * @apiName CreateRoom
      * @apiGroup Room
      *
-     * @apiParam {RoomCreateData} room Containing attribute owner.name or id for owner name or room id.
+     * @apiParam {RoomCreateData} room object containing owner and id of the room to create.
+     * @apiError RoomDataNotProvided Missing necessary information in room object.
      */
     room.post(routes.room.create, (req: Request, res: Response) =>
     {
-        const room: RoomCreateData = req.body?.room ?? {};
-        const owner = new Client(req.session.id).setUName();
-        if (room.owner?.name) owner.setName(room.owner.name);
+        const room: RoomCreateData = req.body.room ?? {};
+        if (!room.owner?.name || !room.id || Util.checkSpecialChars(room.id, SpecialChar.all))
+            return res.status(400).json({error: 'Invalid Parameters.'});
 
-        room.owner = owner;
+        room.owner = new Client(req.session.id).setName(room.owner.name);
+        if (!RoomHandler.roomIdAlreadyExists(room.id)) room.id = RoomHandler.createRoom(room).id;
+
         req.session["client"] = room.owner;
-        const createdRoom: Room = RoomHandler.createRoom(room);
-
-        res.status(201).json({
-            room:
-                {
-                    id: createdRoom.id,
-                }
-        });
-    });
-
-    /**
-     * @api {post} Adds a nickname to current session.
-     * @apiName Nickname
-     * @apiGroup User
-     *
-     * @apiParam {String} nickname Nickname of the user to set.
-     * @apiError NicknameNotProvided Missing nickname in request.
-     */
-    user.post(routes.user.nickname, (req: Request, res: Response) =>
-    {
-        const nickname: string = req.body?.nickname ?? '';
-        if (!nickname) return res.status(400).json({error: 'Invalid Parameters.'});
-
-        req.session["nickname"] = Util.replaceSpecialChars(nickname, SpecialChar.html);
-
-        res.status(200).json({nickname})
+        res.status(201).json({id: room.id});
     });
 
     // Serve application files of angular app after checking all other routes for match

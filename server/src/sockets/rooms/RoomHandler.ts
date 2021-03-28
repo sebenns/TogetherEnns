@@ -1,10 +1,9 @@
 import {Room} from './Room';
-import {adjectives, animals, colors, names, uniqueNamesGenerator} from 'unique-names-generator';
 import {Client} from '../clients/Client';
 
 export type RoomCreateData = {
-    id?: string;
-    owner?: Client;
+    id: string;
+    owner: Client;
 }
 
 export class RoomHandler
@@ -14,9 +13,7 @@ export class RoomHandler
     // Creates a room with provided roomData.
     public static createRoom(room: RoomCreateData): Room
     {
-        const createdRoom: Room = new Room(
-            room.id ?? this.generateUName(),
-            room.owner);
+        const createdRoom: Room = new Room(room.id, room.owner);
         this.rooms.push(createdRoom);
         return createdRoom;
     }
@@ -27,14 +24,9 @@ export class RoomHandler
         this.rooms.splice(this.rooms.indexOf(room), 1);
     }
 
-    // Generates an unique name and returning it
-    private static generateUName(): string
+    // Checks if roomId already exists in the list of available rooms
+    public static roomIdAlreadyExists(roomId: string): boolean
     {
-        return uniqueNamesGenerator({
-            dictionaries: [colors, adjectives, names, animals],
-            separator   : '',
-            length      : 4,
-            style       : 'capital'
-        });
+        return !!this.rooms.find((r: Room) => r.id === roomId);
     }
 }

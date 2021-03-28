@@ -1,5 +1,9 @@
 {
   "LANGUAGE_MANAGER_GERMAN" : "Deutsch",
   "LANGUAGE_MANAGER_ENGLISH" : "Englisch",
-  "HOME_BTN_CREATE_ROOM": "let's watch together!"
+  "HOME_BTN_CREATE_ROOM": "let's watch together!",
+  "ERROR_INVALID_ROOM_PARAMS_TITLE" : "Ungültiger Raum",
+  "ERROR_INVALID_ROOM_PARAMS_MESSAGE" : "Der angegebene Raum ist leider ungültig. Erstelle einen neuen Raum oder versuche einen anderen Link.",
+  "ERROR_INTERNAL_SERVER_ERROR_TITLE" : "Server Fehler",
+  "ERROR_INTERNAL_SERVER_ERROR_MESSAGE" : "Die Verbindung zum Server ist fehlgeschlagen. Versuche es später erneut oder kontaktiere einen Administrator."
 }

@@ -1,0 +1,28 @@
+.toast {
+  background-color: #3a4146;
+}
+.toast .material-icons {
+  font-size: 14pt;
+}
+
+.error .toast-header {
+  background-color: #8e0031;
+  color: #ffffff;
+}
+
+.success .toast-header {
+  background-color: #419241;
+  color: #ffffff;
+}
+
+.info .toast-header {
+  background-color: #3a66a7;
+  color: #ffffff;
+}
+
+.warning .toast-header {
+  background-color: #d7a200;
+  color: #ffffff;
+}
+
+/*# sourceMappingURL=toasts.component.css.map */

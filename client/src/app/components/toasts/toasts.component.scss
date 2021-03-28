@@ -1,0 +1,37 @@
+@import '../../../styles/dark-theme';
+
+.toast {
+  .material-icons {
+    font-size: 14pt;
+  }
+
+  background-color: map_get(map_get($root, 'tints'), 30);
+}
+
+.error {
+  .toast-header {
+    background-color: map_get(map_get($root, 'accent'), 20);
+    color: map_get(map_get($root, 'tints'), 100);
+  }
+}
+
+.success {
+  .toast-header {
+    background-color: map_get(map_get($root, 'success'), 20);
+    color: map_get(map_get($root, 'tints'), 100);
+  }
+}
+
+.info {
+  .toast-header {
+    background-color: map_get(map_get($root, 'info'), 20);
+    color: map_get(map_get($root, 'tints'), 100);
+  }
+}
+
+.warning {
+  .toast-header {
+    background-color: map_get(map_get($root, 'warning'), 20);
+    color: map_get(map_get($root, 'tints'), 100);
+  }
+}

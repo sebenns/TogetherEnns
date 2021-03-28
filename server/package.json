@@ -23,8 +23,7 @@
     "express": "^4.17.1",
     "express-session": "^1.17.1",
     "socket.io": "^4.0.0",
-    "typescript": "^3.9.9",
-    "unique-names-generator": "^4.4.0"
+    "typescript": "^3.9.9"
   },
   "devDependencies": {
     "@babel/core": "^7.13.10",

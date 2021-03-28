@@ -1,15 +1,24 @@
 import {Component, OnInit} from '@angular/core';
+import {Room} from '../../interfaces/Room';
+import {LangManager} from '../../../utils/LangManager';
 
 @Component({
-  selector: 'app-room',
-  templateUrl: './room.component.html',
-  styleUrls: ['./room.component.scss']
+    selector   : 'app-room',
+    templateUrl: './room.component.html',
+    styleUrls  : ['./room.component.scss']
 })
-export class RoomComponent implements OnInit {
+export class RoomComponent implements OnInit
+{
+    public lang = LangManager;
 
-  constructor() { }
+    private room: Room;
 
-  ngOnInit(): void {
-  }
+    public roomVerification: boolean = true;
+
+    constructor() {}
+
+    ngOnInit(): void
+    {
+    }
 
 }

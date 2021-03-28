@@ -50,6 +50,29 @@ export class Util
     }
 
     /**
+     * Checks on special characters in the given string specified by which flags have been set.
+     *
+     * @param {string} stringToCheck the string which should be cleaned
+     * @param {SpecialChar} flag the flags which to check the string with
+     */
+    public static checkSpecialChars(stringToCheck: string, flag: SpecialChar): boolean
+    {
+        if (flag & SpecialChar.umlauts && /[ä-üÄ-Ü]/g.test(stringToCheck))
+        { return true; }
+
+        if (flag & SpecialChar.sharpS && /ß/g.test(stringToCheck))
+        { return true; }
+
+        if (flag & SpecialChar.whitespace && /[ ]/g.test(stringToCheck))
+        { return true; }
+
+        if (flag & SpecialChar.nonAlphaNumeric && /[^0-9a-zA-Zä-üÄ-Ü ]/g.test(stringToCheck))
+        { return true; }
+
+        return flag & SpecialChar.html && /[<>"'&]/g.test(stringToCheck);
+    }
+
+    /**
      * Creates a deep copy of an provided element without type binding
      *
      * @param {T} obj The object to clone

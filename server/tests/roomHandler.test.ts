@@ -4,6 +4,7 @@ import {Client} from '../src/sockets/clients/Client';
 import {Room} from '../src/sockets/rooms/Room';
 
 const request = require('supertest');
+const apiPath = '/api/room/create';
 
 describe('RoomHandler', () =>
 {
@@ -40,82 +41,75 @@ describe('RoomHandler', () =>
         it('should create a new room', async () =>
         {
             const res = await request(app)
-                .post('/api/room/create')
+                .post(apiPath)
                 .send({
                     room: {
-                        id: "MyLovelyRoom"
+                        id   : "MyLovelyRoom",
+                        owner: {name: 'Banana'}
                     }
                 });
             expect(res.statusCode).toEqual(201);
-            expect(res.body).toHaveProperty('room');
-            expect(res.body.room.id).toBe('MyLovelyRoom');
-            expect(typeof res.body.room.id === 'string').toBeTruthy();
             expect(RoomHandler.rooms.length).toBeGreaterThan(0);
             expect(RoomHandler.rooms.find((r: Room) => r.id === 'MyLovelyRoom')).toBeTruthy();
         });
 
-        it('should create a new room without room in request', async () =>
+        it('should fail to create a new room without room in request', async () =>
         {
             const res = await request(app)
-                .post('/api/room/create')
+                .post(apiPath)
                 .send({
                     room: null
                 });
-            expect(res.statusCode).toEqual(201);
-            expect(typeof res.body.room.id === 'string').toBeTruthy();
-            expect(RoomHandler.rooms.length).toBeGreaterThan(0);
+            expect(res.statusCode).toEqual(400);
+            expect(typeof res.body.error === 'string').toBeTruthy();
+            expect(RoomHandler.rooms.length).toEqual(0);
         });
 
-        it('should create a room with provided owner name', async () =>
+        it('should fail to create a room without owner name', async () =>
         {
             const res = await request(app)
-                .post('/api/room/create')
+                .post(apiPath)
                 .send({
                     room: {
-                        id   : 'Love',
-                        owner: {
-                            name: 'BananaKing'
-                        }
+                        id: 'Love',
                     }
                 });
-            expect(res.statusCode).toEqual(201);
-            expect(typeof res.body.room.id === 'string').toBeTruthy();
-            expect(RoomHandler.rooms.length).toBeGreaterThan(0);
-            expect(RoomHandler.rooms.find((r: Room) => r.id === 'Love').owner?.name).toEqual('BananaKing');
+            expect(res.statusCode).toEqual(400);
+            expect(RoomHandler.rooms.length).toEqual(0);
         });
 
         it('should fail to create a new room with special characters', async () =>
         {
             const res = await request(app)
-                .post('/api/room/create')
+                .post(apiPath)
                 .send({
                     room: {
-                        id: '<script>'
+                        id   : '<script>',
+                        owner: {
+                            name: '<script>'
+                        }
                     }
                 });
-            expect(res.statusCode).toEqual(201);
-            expect(res.body).toHaveProperty('room');
-            expect((res.body.room.id as string).includes('<')).toBeFalsy();
-            expect((res.body.room.id as string).includes('>')).toBeFalsy();
-            expect(RoomHandler.rooms.length).toBeGreaterThan(0);
+            expect(res.statusCode).toEqual(400);
+            expect(RoomHandler.rooms.length).toEqual(0);
         });
 
-        it('should fail to create a new room with owner name containing special characters', async () =>
+        it('should rename the owner with special characters', async () =>
         {
             const res = await request(app)
-                .post('/api/room/create')
+                .post(apiPath)
                 .send({
                     room: {
+                        id   : 'love',
                         owner: {
                             name: '<script>'
                         }
                     }
                 });
             expect(res.statusCode).toEqual(201);
-            expect(res.body).toHaveProperty('room');
+            expect(RoomHandler.rooms[0].owner.name.includes('>')).toBeFalsy();
+            expect(RoomHandler.rooms[0].owner.name.includes('<')).toBeFalsy();
             expect(RoomHandler.rooms.length).toBeGreaterThan(0);
-            expect((RoomHandler.rooms[0].owner?.name as string).includes('<')).toBeFalsy();
-            expect((RoomHandler.rooms[0].owner?.name as string).includes('>')).toBeFalsy();
         });
     });
 });
