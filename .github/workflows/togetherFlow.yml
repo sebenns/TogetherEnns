@@ -57,7 +57,3 @@ jobs:
       - name: Linting 🔍
         run: npm run lint
         working-directory: ./client
-
-      - name: Testing 🔨
-        run: npm test
-        working-directory: ./client

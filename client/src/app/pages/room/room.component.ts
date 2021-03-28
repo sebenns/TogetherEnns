@@ -11,9 +11,10 @@ export class RoomComponent implements OnInit
 {
     public lang = LangManager;
 
+    public roomVerification = true;
+
     private room: Room;
 
-    public roomVerification: boolean = true;
 
     constructor() {}
 

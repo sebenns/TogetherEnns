@@ -6,7 +6,7 @@ import {LangManager} from '../../utils/LangManager';
 export type RoomRequestData = {
     id: string;
     owner: { name: string };
-}
+};
 
 @Injectable({
     providedIn: 'root'

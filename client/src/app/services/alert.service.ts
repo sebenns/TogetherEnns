@@ -13,6 +13,7 @@ export class AlertService
 
     /**
      * Creates an error message with a given string
+     *
      * @param {string} title - which should be displayed as an error title
      * @param {string} msg - which should be displayed as an error message
      * @param {number} timeOut - if a message should be closed after certain time | time in s
@@ -26,6 +27,7 @@ export class AlertService
 
     /**
      * Creates a success message with a given string
+     *
      * @param {string} title - which should be displayed as a success title
      * @param {string} msg - which should be displayed as a success message
      * @param {number} timeOut - if a message should be closed after certain time | time in s
@@ -39,6 +41,7 @@ export class AlertService
 
     /**
      * Creates an info message with a given string
+     *
      * @param {string} title - which should be displayed as an info title
      * @param {string} msg - which should be displayed as an info message
      * @param {number} timeOut - if a message should be closed after certain time | time in s
@@ -52,6 +55,7 @@ export class AlertService
 
     /**
      * Creates a warning message with a given string
+     *
      * @param {string} title - which should be displayed as an warning title
      * @param {string} msg - which should be displayed as an warning message
      * @param {number} timeOut - if a message should be closed after certain time | time in s
@@ -65,6 +69,7 @@ export class AlertService
 
     /**
      * Creates an alert with prepared alert object and provided timeOut time
+     *
      * @param {Toast} toast - prepared alert object, u can customize your own alert
      * @param {number} timeOut - timeOut time in s
      */
@@ -89,11 +94,13 @@ export class AlertService
             this.timeOut(toast, timeOut);
         }
 
-        this.simple ? this.toasts[0] = toast : this.toasts.push(toast);
+        if (this.simple) this.toasts[0] = toast;
+        else this.toasts.push(toast);
     }
 
     /**
      * Closes an alert and removes it from the alert array
+     *
      * @param {Toast} toast - which should be removed from the array | time in s
      */
     close(toast: Toast): void
@@ -107,6 +114,7 @@ export class AlertService
 
     /**
      * Invokes a close method after a provided number of time
+     *
      * @param {Toast} toast which have to been close
      * @param {number} timeOut which have to be in s and determines the time until close
      */
