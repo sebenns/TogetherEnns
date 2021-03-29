@@ -1,5 +1,5 @@
 import {Client} from '../clients/Client';
-import {io} from '../../app';
+import {io, sessionMiddleware, sessionWrapper} from '../../app';
 import {Namespace} from 'socket.io';
 import {Util} from '../../utils/Utils';
 import {RoomListener} from './RoomListener';
@@ -32,8 +32,9 @@ export class Room
     {
         this.namespace = io.of(this.id);
         this.listener = new RoomListener(this);
-        this.namespace.use(this.listener.middleware);
-        this.namespace.on('connection', this.listener.listen);
+
+        this.namespace.use(sessionWrapper(sessionMiddleware));
+        this.namespace.on('connection', (socket) => this.listener.listen(socket));
     }
 
     // Change owner of this room by providing a new one

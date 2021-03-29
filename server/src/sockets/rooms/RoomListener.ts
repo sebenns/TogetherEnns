@@ -2,7 +2,6 @@ import {Room} from './Room';
 import {EVENTS} from '../events';
 import {Socket} from 'socket.io';
 import {Client} from '../clients/Client';
-import {NextFunction} from 'express';
 
 interface RoomEvent
 {
@@ -22,32 +21,17 @@ export class RoomListener
     }
 
     /**
-     * Middleware which will resolve before a proper socket connection will be available
-     * @param {Socket} socket Socket, which starts an initial request
-     * @param {NextFunction} next Callback for continuation
-     */
-    public middleware(socket: Socket, next: NextFunction): void
-    {
-        // Check if client already has set up a name for current session
-        if (!socket.request['session'].nickname)
-        {
-            socket.broadcast.to(socket.id).emit(EVENTS.ROOM.CLIENT_JOINED_ROOM);
-            return;
-        }
-        next();
-    }
-
-    /**
      * Sets up listener after a socket connection has been initialized
      * @param {Socket} socket Socket, which has connected to this room
      */
     public listen(socket: Socket): void
     {
-        const client: Client = socket.request['session'].setSocket(socket);
+        const client = new Client(socket.request['session'].id).setSocket(socket);
+        client.setName(socket.request['session'].client?.name);
 
         this.room.namespace.on('connect', () => this.handleJoin(client))
         socket.on(EVENTS.ROOM.CLIENT_REQUESTS_OWNER, () => this.handleRequestOwner(client));
-        socket.on(EVENTS.ROOM.CLIENT_GRANTS_OWNER, this.handleGrantOwner);
+        socket.on(EVENTS.ROOM.CLIENT_GRANTS_OWNER, (client: Client) => this.handleGrantOwner(client));
         socket.on('disconnect', () => this.handleLeave(client));
     }
 

@@ -51,7 +51,7 @@ export const loadRoutes = (app: Express): void =>
         room.owner = new Client(req.session.id).setName(room.owner.name);
         if (!RoomHandler.roomIdAlreadyExists(room.id)) room.id = RoomHandler.createRoom(room).id;
 
-        req.session["client"] = room.owner;
+        req.session["client"] = {name: room.owner.name};
         res.status(201).json({id: room.id});
     });
 

@@ -43,9 +43,7 @@ export const sessionMiddleware: RequestHandler = session({
     rolling          : CFG.SESSION.ROLLING
 });
 app.use(sessionMiddleware);
-
-const wrap = middleware => (socket, next) => middleware(socket.request, {}, next);
-io.use(wrap(sessionMiddleware))
+export const sessionWrapper = middleware => (socket, next) => middleware(socket.request, {}, next);
 
 /*              Load Routes             */
 try

@@ -80,6 +80,7 @@ export class Util
      */
     public static deepClone<T>(obj: T): T
     {
-        return JSON.parse(JSON.stringify(obj));
+        const safeStringify = require('fast-safe-stringify');
+        return JSON.parse(safeStringify(obj));
     }
 }
