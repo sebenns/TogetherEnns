@@ -8,9 +8,9 @@ import {AlertService} from '../../services/alert.service';
 
 interface RoomEvent
 {
-    clientList?: ClientData[],
-    owner?: ClientData,
-    client?: ClientData,
+    clientList?: ClientData[];
+    owner?: ClientData;
+    client?: ClientData;
 }
 
 interface ClientData
@@ -46,7 +46,7 @@ export class RoomComponent implements OnInit, OnDestroy
             );
             this.router.navigate(['']);
             console.error(error);
-        }
+        };
 
         try
         {
@@ -58,16 +58,28 @@ export class RoomComponent implements OnInit, OnDestroy
         {
             handleError(e);
         }
+        ;
 
         this.namespace.on('connect_error', (e) =>
         {
-            handleError(e)
+            handleError(e);
         });
     }
 
     public ngOnDestroy(): void
     {
         if (this.namespace) this.namespace.disconnect();
+    }
+
+    // EventHandler for an OwnerChangeEvent
+    public onOwnerChangeEvent(owner: Client): void
+    {
+        this.owner = owner;
+        this.alertService.info(
+            this.lang.get('ROOM_OWNER_HAS_CHANGED_TITLE'),
+            this.lang.get('ROOM_OWNER_HAS_CHANGED_MESSAGE'),
+            10
+        );
     }
 
     // EventListener for this component
@@ -90,18 +102,7 @@ export class RoomComponent implements OnInit, OnDestroy
     private setClientList(clientList: ClientData[]): void
     {
         const clients: Client[] = [];
-        clientList.forEach((c) => clients.push(new Client(c.name).setSocket(c.socketId)))
+        clientList.forEach((c) => clients.push(new Client(c.name).setSocket(c.socketId)));
         this.clientList = clients;
-    }
-
-    // EventHandler for an OwnerChangeEvent
-    public onOwnerChangeEvent(owner: Client): void
-    {
-        this.owner = owner;
-        this.alertService.info(
-            this.lang.get('ROOM_OWNER_HAS_CHANGED_TITLE'),
-            this.lang.get('ROOM_OWNER_HAS_CHANGED_MESSAGE'),
-            10
-        );
     }
 }
