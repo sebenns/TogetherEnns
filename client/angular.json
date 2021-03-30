@@ -20,7 +20,8 @@
             "allowedCommonJsDependencies": [
               "lottie-web",
               "sprintf-js",
-              "@popperjs"
+              "@popperjs",
+              "socket.io-client"
             ],
             "outputPath": "dist/tg-app",
             "index": "src/index.html",
@@ -39,7 +40,7 @@
             ],
             "scripts": [
               "node_modules/bootstrap/dist/js/bootstrap.min.js",
-              "node_modules/@popperjs/core/dist/cjs/popper.js"
+              "node_modules/@popperjs/core/dist/umd/popper.js"
             ]
           },
           "configurations": {

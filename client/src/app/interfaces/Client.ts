@@ -1,10 +1,9 @@
-import {Socket} from 'ngx-socket-io';
 import {SpecialChar, Util} from '../../utils/Utils';
 
 export class Client
 {
     public name: string;
-    public socket: Socket;
+    public socketId: string;
 
     constructor(name: string)
     {
@@ -19,9 +18,9 @@ export class Client
     }
 
     // Sets the socket for the client returning current object
-    public setSocket(socket: Socket): this
+    public setSocket(socketId: string): this
     {
-        this.socket = socket;
+        this.socketId = socketId;
         return this;
     }
 }

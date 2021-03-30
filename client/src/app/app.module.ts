@@ -15,21 +15,21 @@ import {ToastsComponent} from './components/toasts/toasts.component';
 export const playerFactory = () => player;
 
 @NgModule({
-  declarations: [
-    AppComponent,
-    HomeComponent,
-    RoomComponent,
-    VideoPlayerComponent,
-    ChatComponent,
-    ToastsComponent,
-  ],
-  imports     : [
-    BrowserModule,
-    HttpClientModule,
-    AppRoutingModule,
-    LottieModule.forRoot({player: playerFactory})
-  ],
-  providers   : [],
-  bootstrap   : [AppComponent]
+    declarations: [
+        AppComponent,
+        HomeComponent,
+        RoomComponent,
+        VideoPlayerComponent,
+        ChatComponent,
+        ToastsComponent,
+    ],
+    imports     : [
+        BrowserModule,
+        HttpClientModule,
+        AppRoutingModule,
+        LottieModule.forRoot({player: playerFactory})
+    ],
+    providers   : [],
+    bootstrap   : [AppComponent]
 })
 export class AppModule {}

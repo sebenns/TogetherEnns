@@ -7,7 +7,7 @@
     "build": "ng build",
     "test": "ng test",
     "lint": "ng lint",
-    "proxy": "ng serve --proxy-config proxy.conf.json"
+    "proxy": "ng serve --proxy-config proxy.conf.json --ssl true --ssl-cert cert/cert.pem --ssl-key cert/key.pem"
   },
   "private": true,
   "dependencies": {
@@ -24,8 +24,8 @@
     "lottie-web": "^5.7.7",
     "material-icons": "^0.5.4",
     "ngx-lottie": "^6.4.0",
-    "ngx-socket-io": "^3.3.0",
     "rxjs": "~6.5.4",
+    "socket.io-client": "^4.0.0",
     "sprintf-js": "^1.1.2",
     "tslib": "^2.0.0",
     "unique-names-generator": "^4.4.0",
@@ -43,7 +43,7 @@
     "@types/bootstrap": "^5.0.12",
     "@types/jasmine": "~3.6.0",
     "@types/jasminewd2": "~2.0.3",
-    "@types/node": "^12.11.1",
+    "@types/node": "^12.20.7",
     "@typescript-eslint/eslint-plugin": "4.16.1",
     "@typescript-eslint/parser": "4.16.1",
     "eslint": "^7.6.0",

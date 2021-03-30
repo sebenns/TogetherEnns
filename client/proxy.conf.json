@@ -1,12 +1,17 @@
 {
   "/api": {
-     "target":  {
-       "host": "localhost",
-       "protocol": "https:",
-       "port": 8443
-     },
-     "secure": false,
-     "changeOrigin": true,
-     "logLevel": "info"
+    "target": {
+      "host": "localhost",
+      "protocol": "https:",
+      "port": 8443
+    },
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "info"
+  },
+  "/sock/*": {
+    "target": "https://localhost:8443/",
+    "secure": false,
+    "logLevel": "info"
   }
 }

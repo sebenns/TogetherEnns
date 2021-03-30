@@ -21,6 +21,7 @@ export class RoomHandler
     // Removes a room from the list of available rooms, deleting it due to that
     public static deleteRoom(room: Room): void
     {
+        room.namespace.removeAllListeners();
         this.rooms.splice(this.rooms.indexOf(room), 1);
     }
 

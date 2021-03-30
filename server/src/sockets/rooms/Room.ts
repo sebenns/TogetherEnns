@@ -1,7 +1,6 @@
-import {Client} from '../clients/Client';
+import {Client, ClientData} from '../clients/Client';
 import {io, sessionMiddleware, sessionWrapper} from '../../app';
 import {Namespace} from 'socket.io';
-import {Util} from '../../utils/Utils';
 import {RoomListener} from './RoomListener';
 
 export interface RoomSettings
@@ -35,6 +34,7 @@ export class Room
 
         this.namespace.use(sessionWrapper(sessionMiddleware));
         this.namespace.on('connection', (socket) => this.listener.listen(socket));
+        this.namespace.on('connect', (socket) => this.listener.connect(socket));
     }
 
     // Change owner of this room by providing a new one
@@ -68,15 +68,16 @@ export class Room
         });
     }
 
-    // Returns a list of clients without sessionIds and socket objects
-    public getClientList(): Client[]
+    // Returns a list of clients with clientData
+    public getClientList(): ClientData[]
     {
-        const clientList = Util.deepClone(this.clients);
-        clientList.map((c) =>
+        const clientList: ClientData[] = [];
+
+        for (const client of this.clients)
         {
-            c.id = null;
-            c.socket = null;
-        })
+            clientList.push(client.getClientData());
+        }
+
         return clientList;
     }
 }

@@ -1,9 +1,13 @@
 {
-  "LANGUAGE_MANAGER_GERMAN" : "German",
-  "LANGUAGE_MANAGER_ENGLISH" : "English",
+  "LANGUAGE_MANAGER_GERMAN": "German",
+  "LANGUAGE_MANAGER_ENGLISH": "English",
   "HOME_BTN_CREATE_ROOM": "let's watch together!",
-  "ERROR_INVALID_ROOM_PARAMS_TITLE" : "Invalid room",
-  "ERROR_INVALID_ROOM_PARAMS_MESSAGE" : "Sorry, the specified room is invalid. Create a new room or try another link.",
-  "ERROR_INTERNAL_SERVER_ERROR_TITLE" : "Internal Server Error",
-  "ERROR_INTERNAL_SERVER_ERROR_MESSAGE" : "The connection to the server failed. Try again later or contact an administrator."
+  "ERROR_INVALID_ROOM_PARAMS_TITLE": "Invalid room",
+  "ERROR_INVALID_ROOM_PARAMS_MESSAGE": "Sorry, the specified room is invalid. Create a new room or try another link.",
+  "ERROR_INTERNAL_SERVER_ERROR_TITLE": "Internal Server Error",
+  "ERROR_INTERNAL_SERVER_ERROR_MESSAGE": "The connection to the server failed. Try again later or contact an administrator.",
+  "ERROR_IN_SOCKET_CONNECTION_TITLE": "Connection Error",
+  "ERROR_IN_SOCKET_CONNECTION_MESSAGE": "Connection to the server could not be established. Perhaps the server is not responding.",
+  "ROOM_OWNER_HAS_CHANGED_TITLE": "Owner has changed!",
+  "ROOM_OWNER_HAS_CHANGED_MESSAGE": "The owner of this room has changed. Your new host now is %s, be careful!"
 }

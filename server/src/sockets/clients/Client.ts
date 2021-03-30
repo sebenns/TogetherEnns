@@ -1,6 +1,12 @@
 import {Socket} from 'socket.io';
 import {SpecialChar, Util} from '../../utils/Utils';
 
+export interface ClientData
+{
+    name: string;
+    socketId: string;
+}
+
 export class Client
 {
     public id: string;
@@ -24,5 +30,11 @@ export class Client
     {
         this.socket = socket;
         return this;
+    }
+
+    // Returns simplified client data for current object
+    public getClientData(): ClientData
+    {
+        return {name: this.name, socketId: this.socket?.id};
     }
 }

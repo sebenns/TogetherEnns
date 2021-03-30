@@ -9,7 +9,7 @@ import {LangManager, Languages} from '../utils/LangManager';
 })
 export class AppComponent implements OnInit
 {
-  ngOnInit()
+  public ngOnInit()
   {
     const langStorage: LocalStorage = new LocalStorage('language');
     const langStorageCode: Languages = langStorage.getItems() as Languages;

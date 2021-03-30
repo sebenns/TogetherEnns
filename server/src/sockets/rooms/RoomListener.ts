@@ -1,23 +1,34 @@
 import {Room} from './Room';
 import {EVENTS} from '../events';
 import {Socket} from 'socket.io';
-import {Client} from '../clients/Client';
+import {Client, ClientData} from '../clients/Client';
+import {RoomHandler} from './RoomHandler';
 
 interface RoomEvent
 {
-    clientList?: Client[],
-    owner?: Client,
-    client?: Client,
+    clientList?: ClientData[],
+    owner?: ClientData,
+    client?: ClientData,
 }
 
 export class RoomListener
 {
-
     private readonly room: Room;
 
     constructor(room: Room)
     {
         this.room = room;
+    }
+
+    /**
+     * Handles a connection of a socket to the namespace
+     * @param {Socket} socket Socket, which has connected to this room
+     */
+    public connect(socket: Socket): void
+    {
+        const client = new Client(socket.request['session'].id).setSocket(socket);
+        client.setName(socket.request['session'].client?.name);
+        this.handleJoin(client);
     }
 
     /**
@@ -29,7 +40,6 @@ export class RoomListener
         const client = new Client(socket.request['session'].id).setSocket(socket);
         client.setName(socket.request['session'].client?.name);
 
-        this.room.namespace.on('connect', () => this.handleJoin(client))
         socket.on(EVENTS.ROOM.CLIENT_REQUESTS_OWNER, () => this.handleRequestOwner(client));
         socket.on(EVENTS.ROOM.CLIENT_GRANTS_OWNER, (client: Client) => this.handleGrantOwner(client));
         socket.on('disconnect', () => this.handleLeave(client));
@@ -39,9 +49,9 @@ export class RoomListener
      * EventHandler for JoinEvents
      * @param {Client} client Client who invoked this event
      * @emits CLIENT_JOINED_ROOM Emits to all clients
-     * @payload {clientList, owner} A List of all clients and the owner
+     * @payload {clientList, owner} A List of all clients, the owner and the current client
      */
-    private handleJoin(client: Client): void
+    public handleJoin(client: Client): void
     {
         const clientInRoom: Client = this.room.getClientBy(null, client.id);
 
@@ -54,8 +64,17 @@ export class RoomListener
             clientInRoom.setSocket(client.socket);
         }
 
-        const payload: RoomEvent = {clientList: this.room.getClientList(), owner: this.room.owner}
-        this.room.namespace.emit(EVENTS.ROOM.CLIENT_GRANTS_OWNER, payload);
+        if (this.room.owner.id === client.id)
+        {
+            this.room.owner.setSocket(client.socket);
+            this.room.owner.setName(client.name);
+        }
+
+        const payload: RoomEvent = {
+            clientList: this.room.getClientList(),
+            owner     : this.room.owner.getClientData(),
+        }
+        this.room.namespace.emit(EVENTS.ROOM.CLIENT_JOINED_ROOM, payload);
     }
 
     /**
@@ -68,9 +87,13 @@ export class RoomListener
     {
         this.room.clients.splice(this.room.clients.findIndex((c) =>
             c.id === client.id || c.socket === client.socket), 1);
+        if (this.room.clients.length === 0) RoomHandler.deleteRoom(this.room);
 
-        const payload: RoomEvent = {clientList: this.room.getClientList(), owner: this.room.owner}
-        this.room.namespace.emit(EVENTS.ROOM.CLIENT_GRANTS_OWNER, payload);
+        const payload: RoomEvent = {
+            clientList: this.room.getClientList(),
+            owner     : this.room.owner.getClientData(),
+        }
+        this.room.namespace.emit(EVENTS.ROOM.CLIENT_LEFT_ROOM, payload);
     }
 
     /**
@@ -87,7 +110,7 @@ export class RoomListener
             return;
         }
 
-        const payload: RoomEvent = {client: requestingClient};
+        const payload: RoomEvent = {client: requestingClient.getClientData()};
         this.room.namespace.to(this.room.owner.socket.id).emit(EVENTS.ROOM.CLIENT_REQUESTS_OWNER, payload);
     }
 
@@ -102,7 +125,7 @@ export class RoomListener
         if (!this.room.getClientBy(newOwner.socket.id)) return;
         this.room.changeOwner(newOwner);
 
-        const payload: RoomEvent = {clientList: this.room.getClientList(), owner: this.room.owner}
+        const payload: RoomEvent = {clientList: this.room.getClientList(), owner: this.room.owner.getClientData()}
         this.room.namespace.emit(EVENTS.ROOM.CLIENT_GRANTS_OWNER, payload);
     }
 }
