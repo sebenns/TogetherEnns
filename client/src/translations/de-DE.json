@@ -9,5 +9,14 @@
   "ERROR_IN_SOCKET_CONNECTION_TITLE": "Verbindungsfehler",
   "ERROR_IN_SOCKET_CONNECTION_MESSAGE": "Es konnte keine Verbindung zum Server aufgebaut werden. Wahrscheinlich antwortet der Server nicht.",
   "ROOM_OWNER_HAS_CHANGED_TITLE": "Raumbesitzer hat gewecheselt!",
-  "ROOM_OWNER_HAS_CHANGED_MESSAGE": "Der Besitzer des Raumes hat sich geändert. Dein neuer Host ist nun %s, sei gewarnt!"
+  "ROOM_OWNER_HAS_CHANGED_MESSAGE": "Der Besitzer des Raumes hat sich geändert. Dein neuer Host ist nun %s, sei gewarnt!",
+  "ROOM_SETTINGS_CATEGORY_TITLE": "Raumeinstellungen",
+  "ROOM_SETTINGS_REQUEST_OWNER": "Übernahme anfordern",
+  "ROOM_SETTINGS_CHANGE_NICKNAME": "Profil bearbeiten",
+  "ROOM_SETTINGS_CHANGE_LANGUAGE": "Sprache ändern",
+  "ROOM_SETTINGS_OWNER_ONLY": "Only Host",
+  "ROOM_SETTINGS_DISABLE_REQUESTS": "Übernahmen blocken",
+  "ROOM_SETTINGS_DISABLE_NOTIFICATIONS" : "Benachrichtigungen",
+  "ROOM_SETTINGS_ERROR_MISSING_PERMISSIONS_TITLE": "Keine Berechtigung",
+  "ROOM_SETTINGS_ERROR_MISSING_PERMISSIONS_MESSAGE": "Du hast nicht die Berechtigung um \"%s\" zu konfigurieren."
 }

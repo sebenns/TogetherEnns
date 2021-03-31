@@ -1,6 +1,7 @@
-import {Room, RoomSettings} from '../src/sockets/rooms/Room';
+import {Room} from '../src/sockets/rooms/Room';
 import {Client} from '../src/sockets/clients/Client';
 import {Socket} from 'socket.io';
+import {Permission, Setting} from '../src/sockets/settings/Setting';
 
 describe('Room', () =>
 {
@@ -20,22 +21,11 @@ describe('Room', () =>
 
         it('should change settings of room', () =>
         {
-            const settings: RoomSettings = {onlyHost: false};
-            const newSettings: RoomSettings = {onlyHost: true, requestHost: true};
-            const advancedSettings: RoomSettings = {onlyHost: false, customSetting: true}
+            const setting: Setting = new Setting(Permission.OnlyOwner, true);
             const room: Room = new Room('id', null);
 
-            room.changeSettings(settings);
-            expect(room.settings).toEqual(settings);
-
-            room.changeSettings(newSettings);
-            expect(room.settings).toEqual(newSettings);
-            expect(room.settings.onlyHost).toBeTruthy();
-
-            room.changeSettings(advancedSettings);
-            expect(room.settings.onlyHost).toBeFalsy();
-            expect(room.settings.customSetting).toBeTruthy();
-            expect(room.settings.requestHost).toBeTruthy();
+            room.changeSetting(setting);
+            expect(room.settings.find(s => s.id === setting.id)).toEqual(setting);
         });
 
         it('should check if client is owner of room', () =>

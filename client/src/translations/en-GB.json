@@ -9,5 +9,14 @@
   "ERROR_IN_SOCKET_CONNECTION_TITLE": "Connection Error",
   "ERROR_IN_SOCKET_CONNECTION_MESSAGE": "Connection to the server could not be established. Perhaps the server is not responding.",
   "ROOM_OWNER_HAS_CHANGED_TITLE": "Owner has changed!",
-  "ROOM_OWNER_HAS_CHANGED_MESSAGE": "The owner of this room has changed. Your new host now is %s, be careful!"
+  "ROOM_OWNER_HAS_CHANGED_MESSAGE": "The owner of this room has changed. Your new host now is %s, be careful!",
+  "ROOM_SETTINGS_CATEGORY_TITLE": "Room Settings",
+  "ROOM_SETTINGS_REQUEST_OWNER": "Request Owner",
+  "ROOM_SETTINGS_CHANGE_NICKNAME": "Change Profile",
+  "ROOM_SETTINGS_CHANGE_LANGUAGE": "Change Language",
+  "ROOM_SETTINGS_OWNER_ONLY": "Only Host",
+  "ROOM_SETTINGS_DISABLE_REQUESTS": "Block Requests",
+  "ROOM_SETTINGS_DISABLE_NOTIFICATIONS" : "Notifications",
+  "ROOM_SETTINGS_ERROR_MISSING_PERMISSIONS_TITLE": "Missing Permissions",
+  "ROOM_SETTINGS_ERROR_MISSING_PERMISSIONS_MESSAGE": "You are not permitted to configure \"%s\"."
 }

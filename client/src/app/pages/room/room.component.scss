@@ -1,0 +1,62 @@
+@import '../../../styles/dark-theme';
+@import "../../../../node_modules/bootstrap/scss/functions";
+@import "../../../../node_modules/bootstrap/scss/variables";
+@import "../../../../node_modules/bootstrap/scss/mixins/_breakpoints";
+
+.settings {
+  width: 100%;
+
+  &.show {
+    transition: max-width .1s ease-in-out;
+    max-width: 250px;
+  }
+
+  &.hide {
+    transition: max-width .1s ease-in-out;
+    max-width: 60px;
+  }
+
+  .bg-dark {
+    background: map_get(map_get($root, tints), 20) !important;
+  }
+
+  .position-fixed {
+    padding-top: 10px;
+    max-width: inherit;
+    width: inherit;
+  }
+}
+
+.navbar-brand {
+  position: relative;
+  height: 40px;
+
+  .play-button {
+    position: absolute;
+    top: 50%;
+    transform: translate(0, -50%);
+    left: -10px;
+    width: 60px;
+  }
+}
+
+.list-group-item {
+  background: none;
+  color: map_get(map_get($root, tints), 100) !important;
+  border: none !important;
+
+  span {
+    white-space: nowrap;
+  }
+
+  .settings-toggle {
+    cursor: pointer;
+    opacity: 0.5;
+    transition: all 0.25s ease-in-out;
+
+    &:hover {
+      opacity: 1;
+      transition: all 0.25s ease-in-out;
+    }
+  }
+}

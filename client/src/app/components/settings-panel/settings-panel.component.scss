@@ -1,0 +1,36 @@
+@import '../../../styles/dark-theme';
+
+.list-group-item {
+  background: none;
+  color: map_get(map_get($root, tints), 100) !important;
+  border: none !important;
+  height: 60px;
+  opacity: 0.5;
+  transition: all 0.25s ease-in-out;
+
+  &:hover {
+    opacity: 1;
+    transition: all 0.25s ease-in-out;
+  }
+
+  &.enabled {
+    color: map_get(map_get($root, accent), 50) !important;
+    opacity: 1;
+  }
+
+  .text-primary {
+    &:hover {
+      color: map_get(map_get($root, accent), 70) !important;
+    }
+  }
+}
+
+.settings-text {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+::ng-deep .tooltip {
+  left: 5px !important;
+  top: -10px !important;
+}

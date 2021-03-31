@@ -1,2 +1,46 @@
-<app-chat></app-chat>
-<app-video-player></app-video-player>
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand montserrat text-primary" [routerLink]="'/'"
+           (mouseenter)="playItem.loop = true; playItem.play();" (mouseleave)="playItem.loop = false;">
+            <div class="play-button d-inline-block" lottie [options]="playAnim"
+                 (animationCreated)="playItem = $event; $event.loop = false;"></div>
+        </a>
+    </div>
+</nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col ps-0 pe-0 settings {{isSettingsOpen ? 'show' : 'hide' }}">
+            <div class="bg-dark position-fixed min-vh-100">
+                <div class="list-group mb-3">
+                    <div class="list-group-item list-group-category">
+                        <div class="row flex-nowrap">
+                            <div *ngIf="isSettingsOpen" class="col-9">
+                                <span class="fade-in-slow">{{lang.get('ROOM_SETTINGS_CATEGORY_TITLE')}}</span>
+                            </div>
+                            <div class="col text-end settings-toggle" (click)="isSettingsOpen= !isSettingsOpen">
+                                <span *ngIf="isSettingsOpen" class="material-icons">
+                                    first_page
+                                </span>
+                                <span *ngIf="!isSettingsOpen" class="material-icons">
+                                    last_page
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <app-settings-panel
+                        [isSettingsOpen]="isSettingsOpen"
+                        [namespace]="namespace"
+                        [owner]="owner">
+                </app-settings-panel>
+            </div>
+        </div>
+        <div class="col video-manager">
+            <app-video-manager></app-video-manager>
+        </div>
+        <div class="col-2 bg-dark">
+            <app-chat></app-chat>
+        </div>
+    </div>
+</div>

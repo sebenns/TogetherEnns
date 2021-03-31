@@ -16,27 +16,41 @@ body {
 }
 
 .btn-primary {
-  padding: 15px 0;
-  border-radius: 12px;
-  box-shadow: 1px 1px 1px 0 rgba(0,0,0,0.25),
-  -1px -1px 5px 0 rgb(0, 0, 0, 0.4);
   background-color: map_get(map_get($root, accent), 30);
-  border: map_get(map_get($root, accent), 0) 2px solid;
-  color: #dedede;
-  margin-left: 30px;
-  letter-spacing: 2px;
+  color: map_get(map_get($root, tints), 100);
+  border: 1px solid map_get(map_get($root, accent), 20);
 
   &:hover {
     background-color: map_get(map_get($root, accent), 20);
-    border: map_get(map_get($root, accent), 0) 2px solid;
-    box-shadow: 0 0 0 0 rgba(0,0,0,0.25),
-    0 0 0 0 rgb(0, 0, 0, 0.4);
+    border: 1px solid map_get(map_get($root, accent), 20);
   }
 
   &:focus, :active {
     background-color: map_get(map_get($root, accent), 20);
-    border: map_get(map_get($root, accent), 0) 2px solid;
-    box-shadow: 0 0 0 0 rgba(0,0,0,0.25),
-    0 0 0 0 rgb(0, 0, 0, 0.4);
+    border: 1px solid map_get(map_get($root, accent), 20);
+  }
+}
+
+.bg-dark {
+  background: map_get(map_get($root, tints), 40) !important;
+}
+
+.navbar-dark {
+  color: map_get(map_get($root, tints), 100) !important;
+}
+
+.pointer {
+  cursor: pointer;
+}
+
+.modal-content {
+  background: map_get(map_get($root, tints), 30);
+
+  .modal-header {
+    border: 0;
+  }
+
+  .modal-footer {
+    border: 0;
   }
 }

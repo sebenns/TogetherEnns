@@ -25,4 +25,21 @@
   }
 }
 
+.btn-primary {
+  padding: 15px 0;
+  border-radius: 12px;
+  box-shadow: 1px 1px 1px 0 rgba(0, 0, 0, 0.25), -1px -1px 5px 0 rgba(0, 0, 0, 0.4);
+  margin-left: 30px;
+  border: #28000e 2px solid;
+  letter-spacing: 2px;
+}
+.btn-primary:hover {
+  border: #28000e 2px solid;
+  box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.25), 0 0 0 0 rgba(0, 0, 0, 0.4);
+}
+.btn-primary:active, .btn-primary:focus {
+  border: #28000e 2px solid;
+  box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.25), 0 0 0 0 rgba(0, 0, 0, 0.4);
+}
+
 /*# sourceMappingURL=home.component.css.map */

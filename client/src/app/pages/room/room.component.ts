@@ -2,22 +2,12 @@ import {Component, OnDestroy, OnInit} from '@angular/core';
 import {LangManager} from '../../../utils/LangManager';
 import {ActivatedRoute, Router} from '@angular/router';
 import {Client} from '../../interfaces/Client';
-import {EVENTS} from '../../interfaces/events';
 import {io, Socket} from 'socket.io-client';
 import {AlertService} from '../../services/alert.service';
-
-interface RoomEvent
-{
-    clientList?: ClientData[];
-    owner?: ClientData;
-    client?: ClientData;
-}
-
-interface ClientData
-{
-    name: string;
-    socketId: string;
-}
+import {AnimationOptions} from 'ngx-lottie';
+import {AnimationItem} from 'lottie-web';
+import {ClientData, RoomEvent} from './room.interfaces';
+import {EVENTS} from '../../app.events';
 
 @Component({
     selector   : 'app-room',
@@ -28,12 +18,18 @@ export class RoomComponent implements OnInit, OnDestroy
 {
     public lang = LangManager;
 
+    public namespace: Socket;
     public owner: Client = new Client(null);
     public clientList: Client[] = [];
 
-    private namespace: Socket;
+    public playAnim: AnimationOptions = {path: '/assets/animations/play_button.json'};
+    public playItem: AnimationItem;
 
-    constructor(private route: ActivatedRoute, private router: Router, private alertService: AlertService) {}
+    public isSettingsOpen = false;
+
+    constructor(private route: ActivatedRoute, private router: Router, private alertService: AlertService)
+    {
+    }
 
     public ngOnInit(): void
     {
@@ -58,7 +54,6 @@ export class RoomComponent implements OnInit, OnDestroy
         {
             handleError(e);
         }
-        ;
 
         this.namespace.on('connect_error', (e) =>
         {

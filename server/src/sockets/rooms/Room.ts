@@ -1,40 +1,28 @@
 import {Client, ClientData} from '../clients/Client';
 import {io, sessionMiddleware, sessionWrapper} from '../../app';
 import {Namespace} from 'socket.io';
-import {RoomListener} from './RoomListener';
-
-export interface RoomSettings
-{
-    [key: string]: boolean
-}
+import {EventInitializer} from '../EventInitializer';
+import {Permission, Setting} from '../settings/Setting';
 
 export class Room
 {
     public readonly id: string;
     public owner: Client;
-
     public namespace: Namespace;
-    public listener: RoomListener;
 
     public clients: Client[] = [];
-    public settings: RoomSettings = {};
+    public settings: Setting[] = [
+        new Setting(Permission.OnlyOwner, false),
+        new Setting(Permission.BlockRequestOwner, false),
+    ];
 
     constructor(id: string, owner: Client)
     {
         this.id = id;
         this.owner = owner;
-        this.initEvents();
-    }
-
-    // Initialize socket listener & emitter
-    private initEvents(): void
-    {
         this.namespace = io.of(this.id);
-        this.listener = new RoomListener(this);
 
-        this.namespace.use(sessionWrapper(sessionMiddleware));
-        this.namespace.on('connection', (socket) => this.listener.listen(socket));
-        this.namespace.on('connect', (socket) => this.listener.connect(socket));
+        this.initListener();
     }
 
     // Change owner of this room by providing a new one
@@ -45,10 +33,10 @@ export class Room
     }
 
     // Change settings of this room by providing a new settings object
-    public changeSettings(newSettings: RoomSettings): RoomSettings
+    public changeSetting(setting: Setting): Setting
     {
-        this.settings = {...this.settings, ...newSettings};
-        return this.settings;
+        this.settings.find((s: Setting) => s.id === setting.id).setPermission(setting.value);
+        return setting
     }
 
     // Check if provided client is current owner
@@ -79,5 +67,15 @@ export class Room
         }
 
         return clientList;
+    }
+
+    // Initialize socket listener & emitter
+    private initListener(): void
+    {
+        const initializer: EventInitializer = new EventInitializer(this);
+
+        this.namespace.use(sessionWrapper(sessionMiddleware));
+        this.namespace.on('connection', (socket) => initializer.mount(socket));
+        this.namespace.on('connect', (socket) => initializer.connect(socket));
     }
 }

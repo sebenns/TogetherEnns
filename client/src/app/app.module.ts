@@ -11,6 +11,10 @@ import {ChatComponent} from './components/chat/chat.component';
 import {LottieModule} from 'ngx-lottie';
 import {HttpClientModule} from '@angular/common/http';
 import {ToastsComponent} from './components/toasts/toasts.component';
+import {SettingsPanelComponent} from './components/settings-panel/settings-panel.component';
+import {ClientSettingsComponent} from './components/client-settings/client-settings.component';
+import {VideoManagerComponent} from './components/video-manager/video-manager.component';
+import {ClientListComponent} from './components/client-list/client-list.component';
 
 export const playerFactory = () => player;
 
@@ -22,6 +26,10 @@ export const playerFactory = () => player;
         VideoPlayerComponent,
         ChatComponent,
         ToastsComponent,
+        SettingsPanelComponent,
+        ClientSettingsComponent,
+        VideoManagerComponent,
+        ClientListComponent,
     ],
     imports     : [
         BrowserModule,

@@ -3,6 +3,7 @@ import {EVENTS} from '../events';
 import {Socket} from 'socket.io';
 import {Client, ClientData} from '../clients/Client';
 import {RoomHandler} from './RoomHandler';
+import {Listener} from '../EventInitializer';
 
 interface RoomEvent
 {
@@ -11,9 +12,9 @@ interface RoomEvent
     client?: ClientData,
 }
 
-export class RoomListener
+export class RoomListener implements Listener
 {
-    private readonly room: Room;
+    public readonly room: Room;
 
     constructor(room: Room)
     {
@@ -51,7 +52,7 @@ export class RoomListener
      * @emits CLIENT_JOINED_ROOM Emits to all clients
      * @payload {clientList, owner} A List of all clients, the owner and the current client
      */
-    public handleJoin(client: Client): void
+    private handleJoin(client: Client): void
     {
         const clientInRoom: Client = this.room.getClientBy(null, client.id);
 

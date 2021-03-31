@@ -1,0 +1,31 @@
+.list-group-item {
+  background: none;
+  color: #ffffff !important;
+  border: none !important;
+  height: 60px;
+  opacity: 0.5;
+  transition: all 0.25s ease-in-out;
+}
+.list-group-item:hover {
+  opacity: 1;
+  transition: all 0.25s ease-in-out;
+}
+.list-group-item.enabled {
+  color: #f40054 !important;
+  opacity: 1;
+}
+.list-group-item .text-primary:hover {
+  color: #ff5b93 !important;
+}
+
+.settings-text {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+::ng-deep .tooltip {
+  left: 5px !important;
+  top: -10px !important;
+}
+
+/*# sourceMappingURL=settings-panel.component.css.map */

@@ -1,21 +1,21 @@
 <div class="container page-centered">
-  <div class="row justify-content-center">
-    <div class="col-auto title-box">
-      <div class="title-icon m-auto m-md-0" lottie [options]="playAnim"
-           (animationCreated)="playBtnCreated($event)"></div>
-      <div class="title text-center">
-        <h1 class="display-2 montserrat d-inline-block text-primary">TogetherEnns</h1>
-        <h3 class="display-6 text-md-end montserrat">Give your time sense</h3>
-      </div>
+    <div class="row justify-content-center">
+        <div class="col-auto title-box">
+            <div class="title-icon m-auto m-md-0" lottie [options]="playAnim"
+                 (animationCreated)="$event.loop = false;"></div>
+            <div class="title text-center">
+                <h1 class="display-2 montserrat d-inline-block text-primary">TogetherEnns</h1>
+                <h3 class="display-6 text-md-end montserrat">Give your time sense</h3>
+            </div>
+        </div>
     </div>
-  </div>
-  <div class="row justify-content-center mt-5 fade-in-slow">
-    <div class="col-10 col-md-7 col-lg-6 col-xl-4">
-      <div class="d-grid">
-        <button class="btn btn-lg btn-primary m-0" type="button" (click)="handleJoinRoom()">
-          {{lang.get('HOME_BTN_CREATE_ROOM')}}
-        </button>
-      </div>
+    <div class="row justify-content-center mt-5 fade-in-slow">
+        <div class="col-10 col-md-7 col-lg-6 col-xl-4">
+            <div class="d-grid">
+                <button class="btn btn-lg btn-primary m-0" type="button" (click)="handleJoinRoom()">
+                    {{lang.get('HOME_BTN_CREATE_ROOM')}}
+                </button>
+            </div>
+        </div>
     </div>
-  </div>
 </div>

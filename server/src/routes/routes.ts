@@ -18,8 +18,8 @@ const routes = {
         nickname: "/nickname/"
     },
     app : {
-        static: "*.*",
-        all   : "*",
+        static: "*",
+        all   : "/",
     }
 };
 
@@ -56,6 +56,6 @@ export const loadRoutes = (app: Express): void =>
     });
 
     // Serve application files of angular app after checking all other routes for match
-    app.get(routes.app.static, (req: Request, res: Response) => res.status(200).sendFile(appPath, {maxAge: '1y'}));
-    app.get(routes.app.all, express.static(appPath));
+    app.use(routes.app.all, express.static(appPath));
+    app.get(routes.app.static, (req: Request, res: Response) => res.status(200).sendFile(`${appPath}/index.html`, {maxAge: '1y'}));
 };
