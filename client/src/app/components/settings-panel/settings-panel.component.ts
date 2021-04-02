@@ -178,7 +178,7 @@ export class SettingsPanelComponent implements OnInit, AfterViewInit, OnChanges
             this.lang.get('ROOM_SETTINGS_ERROR_MISSING_PERMISSIONS_TITLE'),
             this.lang.get('ROOM_SETTINGS_ERROR_MISSING_PERMISSIONS_MESSAGE', this.lang.get(title)),
             5
-        )
+        );
     }
 
     // EventListener for incoming events regarding settings

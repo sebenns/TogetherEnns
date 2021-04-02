@@ -25,17 +25,17 @@ export type DialogCallbacks =
         success: {
             fn: () => void;
             title: string;
-        },
+        };
         error: {
             fn: () => void;
             title: string;
-        }
+        };
     };
 
 export class DialogToast extends Toast
 {
-    public success: { fn: () => void, title: string };
-    public error: { fn: () => void, title: string };
+    public success: { fn: () => void; title: string };
+    public error: { fn: () => void; title: string };
 
     constructor(alert: Alert, title: string, msg: string, callbacks: DialogCallbacks)
     {
