@@ -14,6 +14,7 @@ export class Room
     public settings: Setting[] = [
         new Setting(Permission.OnlyOwner, false),
         new Setting(Permission.BlockRequestOwner, false),
+        new Setting(Permission.LoopVideo, false)
     ];
 
     constructor(id: string, owner: Client)
@@ -35,8 +36,14 @@ export class Room
     // Change settings of this room by providing a new settings object
     public changeSetting(setting: Setting): Setting
     {
-        this.settings.find((s: Setting) => s.id === setting.id).setPermission(setting.value);
+        this.settings.find((s: Setting) => s.id === setting.id)?.setPermission(setting.value);
         return setting
+    }
+
+    // Returns the current setting value for provided permission id
+    public checkSetting(id: Permission): boolean
+    {
+        return this.settings.find((s: Setting) => s.id === id).value;
     }
 
     // Check if provided client is current owner
@@ -76,6 +83,5 @@ export class Room
 
         this.namespace.use(sessionWrapper(sessionMiddleware));
         this.namespace.on('connection', (socket) => initializer.mount(socket));
-        this.namespace.on('connect', (socket) => initializer.connect(socket));
     }
 }

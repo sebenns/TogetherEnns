@@ -8,6 +8,7 @@ import {AnimationOptions} from 'ngx-lottie';
 import {AnimationItem} from 'lottie-web';
 import {ClientData, RoomEvent} from './room.interfaces';
 import {EVENTS} from '../../app.events';
+import {DialogCallbacks} from '../../interfaces/Toast';
 
 @Component({
     selector   : 'app-room',
@@ -24,8 +25,6 @@ export class RoomComponent implements OnInit, OnDestroy
 
     public playAnim: AnimationOptions = {path: '/assets/animations/play_button.json'};
     public playItem: AnimationItem;
-
-    public isSettingsOpen = false;
 
     constructor(private route: ActivatedRoute, private router: Router, private alertService: AlertService)
     {
@@ -72,25 +71,81 @@ export class RoomComponent implements OnInit, OnDestroy
         this.owner = owner;
         this.alertService.info(
             this.lang.get('ROOM_OWNER_HAS_CHANGED_TITLE'),
-            this.lang.get('ROOM_OWNER_HAS_CHANGED_MESSAGE'),
-            10
+            this.lang.get('ROOM_OWNER_HAS_CHANGED_MESSAGE', this.owner.name),
+            5
         );
     }
 
     // EventListener for this component
     private listenOnEvents(): void
     {
-        this.namespace.on(EVENTS.ROOM.CLIENT_JOINED_ROOM, (payload: RoomEvent) =>
-        {
-            this.setClientList(payload.clientList);
-            this.owner = new Client(payload.owner?.name).setSocket(payload.owner?.socketId);
-        });
+        this.namespace.on(EVENTS.ROOM.CLIENT_JOINED_ROOM, this.handleClientChange.bind(this));
+        this.namespace.on(EVENTS.ROOM.CLIENT_LEFT_ROOM, this.handleClientChange.bind(this));
+        this.namespace.on(EVENTS.ROOM.CLIENT_REQUESTS_OWNER, this.handleRequestOwner.bind(this));
+        this.namespace.on(EVENTS.ROOM.CLIENT_GRANTS_OWNER, this.handleGrantOwner.bind(this));
+        this.namespace.on(EVENTS.ROOM.CLIENT_REFUSES_REQUEST, this.handleRefusesRequest.bind(this));
+        this.namespace.on('disconnect', this.handleDisconnected.bind(this));
+    }
 
-        this.namespace.on(EVENTS.ROOM.CLIENT_LEFT_ROOM, (payload: RoomEvent) =>
-        {
-            this.setClientList(payload.clientList);
-            this.owner = new Client(payload.owner?.name).setSocket(payload.owner?.socketId);
-        });
+    // EventHandler for clientChanges during RoomEvents
+    private handleClientChange(payload: RoomEvent): void
+    {
+        this.setClientList(payload.clientList);
+        this.owner = new Client(payload.owner?.name).setSocket(payload.owner?.socketId);
+    }
+
+    // EventHandler for requesting owner
+    private handleRequestOwner(payload: RoomEvent): void
+    {
+        const clientData = payload.client;
+        if (!clientData) return;
+
+        const callbacks: DialogCallbacks = {
+            success: {
+                title: this.lang.get('ROOM_OWNER_DIALOG_REQUEST_ACCEPT'),
+                fn   : () => this.namespace.emit(EVENTS.ROOM.CLIENT_GRANTS_OWNER, clientData),
+            },
+            error  : {
+                title: this.lang.get('ROOM_OWNER_DIALOG_REQUEST_DECLINE'),
+                fn   : () => this.namespace.emit(EVENTS.ROOM.CLIENT_REFUSES_REQUEST, clientData)
+            },
+        };
+
+        this.alertService.dialog(
+            this.lang.get('ROOM_OWNER_DIALOG_REQUEST_TITLE', clientData.name),
+            this.lang.get('ROOM_OWNER_DIALOG_REQUEST_MESSAGE', clientData.name, clientData.name),
+            callbacks, 20
+        );
+    }
+
+    // EventHandler for granting owner rights
+    private handleGrantOwner(payload: RoomEvent): void
+    {
+        if (!payload?.clientList || !payload?.owner) return;
+        const newOwner: Client = new Client(payload.owner?.name).setSocket(payload.owner?.socketId);
+        this.onOwnerChangeEvent(newOwner);
+        this.setClientList(payload.clientList);
+    }
+
+    // EventHandler for refusing owner requests
+    private handleRefusesRequest(): void
+    {
+        this.alertService.error(
+            this.lang.get('ROOM_OWNER_REFUSES_REQUEST_TITLE'),
+            this.lang.get('ROOM_OWNER_REFUSES_REQUEST_MESSAGE'),
+            10
+        );
+    }
+
+    // EventHandler for disconnected event
+    private handleDisconnected(): void
+    {
+        this.alertService.error(
+            this.lang.get('ERROR_SOCKET_DISCONNECTED_TITLE'),
+            this.lang.get('ERROR_SOCKET_DISCONNECTED_MESSAGE'),
+            10
+        );
+        this.router.navigate(['']);
     }
 
     // Generates a clientList of type Client from ClientData and sets it into attribute of this component

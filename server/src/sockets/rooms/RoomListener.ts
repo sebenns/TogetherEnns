@@ -4,6 +4,7 @@ import {Socket} from 'socket.io';
 import {Client, ClientData} from '../clients/Client';
 import {RoomHandler} from './RoomHandler';
 import {Listener} from '../EventInitializer';
+import {Permission} from '../settings/Setting';
 
 interface RoomEvent
 {
@@ -22,27 +23,22 @@ export class RoomListener implements Listener
     }
 
     /**
-     * Handles a connection of a socket to the namespace
-     * @param {Socket} socket Socket, which has connected to this room
-     */
-    public connect(socket: Socket): void
-    {
-        const client = new Client(socket.request['session'].id).setSocket(socket);
-        client.setName(socket.request['session'].client?.name);
-        this.handleJoin(client);
-    }
-
-    /**
      * Sets up listener after a socket connection has been initialized
      * @param {Socket} socket Socket, which has connected to this room
      */
     public listen(socket: Socket): void
     {
         const client = new Client(socket.request['session'].id).setSocket(socket);
-        client.setName(socket.request['session'].client?.name);
+        client.setName(socket.request['session'].client?.name ?? '');
 
+        this.handleJoin(client);
         socket.on(EVENTS.ROOM.CLIENT_REQUESTS_OWNER, () => this.handleRequestOwner(client));
-        socket.on(EVENTS.ROOM.CLIENT_GRANTS_OWNER, (client: Client) => this.handleGrantOwner(client));
+
+        socket.on(EVENTS.ROOM.CLIENT_GRANTS_OWNER, (clientData: ClientData) =>
+            this.handleGrantOwner(this.room.getClientBy(clientData.socketId, null), client));
+        socket.on(EVENTS.ROOM.CLIENT_REFUSES_REQUEST, (clientData: ClientData) =>
+            this.handleRefuseOwner(this.room.getClientBy(clientData.socketId, null)));
+
         socket.on('disconnect', () => this.handleLeave(client));
     }
 
@@ -62,7 +58,8 @@ export class RoomListener implements Listener
         }
         else
         {
-            clientInRoom.setSocket(client.socket);
+            client.socket.disconnect(true);
+            return;
         }
 
         if (this.room.owner.id === client.id)
@@ -86,8 +83,7 @@ export class RoomListener implements Listener
      */
     private handleLeave(client: Client): void
     {
-        this.room.clients.splice(this.room.clients.findIndex((c) =>
-            c.id === client.id || c.socket === client.socket), 1);
+        this.room.clients.splice(this.room.clients.findIndex((c) => c.socket === client.socket), 1);
         if (this.room.clients.length === 0) RoomHandler.deleteRoom(this.room);
 
         const payload: RoomEvent = {
@@ -111,6 +107,12 @@ export class RoomListener implements Listener
             return;
         }
 
+        if (this.room.checkSetting(Permission.BlockRequestOwner))
+        {
+            this.handleRefuseOwner(requestingClient);
+            return;
+        }
+
         const payload: RoomEvent = {client: requestingClient.getClientData()};
         this.room.namespace.to(this.room.owner.socket.id).emit(EVENTS.ROOM.CLIENT_REQUESTS_OWNER, payload);
     }
@@ -118,15 +120,34 @@ export class RoomListener implements Listener
     /**
      * EventHandler for GrantOwnerEvents
      * @param {Client} newOwner Client who will be the new owner
+     * @param {Client} currOwner Client who should be current owner
      * @emits CLIENT_GRANTS_OWNER Emits to all clients
      * @payload {clientList, owner} A list of all clients and the owner
      */
-    private handleGrantOwner(newOwner: Client): void
+    private handleGrantOwner(newOwner: Client, currOwner: Client = null): void
     {
-        if (!this.room.getClientBy(newOwner.socket.id)) return;
+        if (!newOwner) return;
+
+        if (currOwner && currOwner.id !== this.room.owner.id)
+        {
+            this.handleRefuseOwner(newOwner);
+            return;
+        }
+
         this.room.changeOwner(newOwner);
 
         const payload: RoomEvent = {clientList: this.room.getClientList(), owner: this.room.owner.getClientData()}
         this.room.namespace.emit(EVENTS.ROOM.CLIENT_GRANTS_OWNER, payload);
+    }
+
+    /**
+     * EventHandler for RefuseOwner
+     * @param {Client} requestingClient Client who wanted to be the new owner
+     * @emits CLIENT_REFUSES_REQUEST Emits to requesting client
+     */
+    private handleRefuseOwner(requestingClient: Client): void
+    {
+        if (!requestingClient) return;
+        this.room.namespace.to(requestingClient.socket.id).emit(EVENTS.ROOM.CLIENT_REFUSES_REQUEST);
     }
 }

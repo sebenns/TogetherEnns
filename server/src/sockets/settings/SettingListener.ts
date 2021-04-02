@@ -15,16 +15,6 @@ export class SettingListener implements Listener
     }
 
     /**
-     * Handles a connection of a socket to the namespace
-     * @param {Socket} socket Socket, which has connected to this room
-     */
-    public connect(socket: Socket): void
-    {
-        const settings: Setting[] = this.room.settings;
-        socket.emit(EVENTS.SETTING.INITIALIZED_SETTINGS, settings);
-    }
-
-    /**
      * Sets up listener after a socket connection has been initialized
      * @param {Socket} socket Socket, which has connected to this room
      */
@@ -32,7 +22,9 @@ export class SettingListener implements Listener
     {
         const client = new Client(socket.request['session'].id).setSocket(socket);
         client.setName(socket.request['session'].client?.name);
+        const settings: Setting[] = this.room.settings;
 
+        socket.emit(EVENTS.SETTING.INITIALIZED_SETTINGS, settings);
         socket.on(EVENTS.SETTING.CLIENT_HAS_CHANGED, (payload: Setting) => this.handleUpdate(payload, client));
     }
 

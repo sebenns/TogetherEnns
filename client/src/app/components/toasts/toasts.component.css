@@ -15,9 +15,19 @@
   color: #ffffff;
 }
 
-.info .toast-header {
+.info .toast-header, .dialog .toast-header {
   background-color: #3a66a7;
   color: #ffffff;
+}
+
+.btn-info {
+  color: #ffffff;
+  background-color: #3a66a7;
+  border-color: #2d4f81;
+}
+.btn-info:hover, .btn-info :focus {
+  background-color: #2d4f81;
+  border-color: #2d4f81;
 }
 
 .warning .toast-header {

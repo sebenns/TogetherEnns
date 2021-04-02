@@ -9,6 +9,7 @@ export enum Permission
 {
     OnlyOwner,
     BlockRequestOwner,
+    LoopVideo,
 }
 
 export interface Setting

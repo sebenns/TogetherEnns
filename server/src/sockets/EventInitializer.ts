@@ -7,7 +7,6 @@ import {Socket} from 'socket.io';
 export interface Listener
 {
     readonly room: Room;
-    connect(socket: Socket): void;
     listen(socket: Socket): void;
 }
 
@@ -35,11 +34,5 @@ export class EventInitializer
     public mount(socket: Socket): void
     {
         this.instances.forEach((instance) => instance.listen(socket));
-    }
-
-    // Executes connect methods on call
-    public connect(socket: Socket): void
-    {
-        this.instances.forEach((instance) => instance.connect(socket));
     }
 }

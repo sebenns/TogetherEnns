@@ -3,34 +3,34 @@
 .list-group-item {
   background: none;
   color: map_get(map_get($root, tints), 100) !important;
+  background: map_get(map_get($root, tints), 30);
   border: none !important;
-  height: 60px;
   opacity: 0.5;
+  padding: 22px 16px;
+  margin-top: 4px;
   transition: all 0.25s ease-in-out;
 
   &:hover {
     opacity: 1;
+    background: map_get(map_get($root, tints), 40);
     transition: all 0.25s ease-in-out;
   }
 
   &.enabled {
     color: map_get(map_get($root, accent), 50) !important;
+    background: map_get(map_get($root, tints), 40);
     opacity: 1;
-  }
 
-  .text-primary {
     &:hover {
       color: map_get(map_get($root, accent), 70) !important;
     }
   }
 }
 
-.settings-text {
-  overflow: hidden;
-  white-space: nowrap;
+.material-icons, .material-icons-outlined {
+  font-size: 20pt;
 }
 
 ::ng-deep .tooltip {
-  left: 5px !important;
-  top: -10px !important;
+  left: 10px !important;
 }

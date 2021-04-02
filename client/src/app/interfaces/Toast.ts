@@ -20,6 +20,31 @@ export class Toast
     }
 }
 
+export type DialogCallbacks =
+    {
+        success: {
+            fn: () => void;
+            title: string;
+        },
+        error: {
+            fn: () => void;
+            title: string;
+        }
+    };
+
+export class DialogToast extends Toast
+{
+    public success: { fn: () => void, title: string };
+    public error: { fn: () => void, title: string };
+
+    constructor(alert: Alert, title: string, msg: string, callbacks: DialogCallbacks)
+    {
+        super(alert, title, msg);
+        this.success = callbacks.success;
+        this.error = callbacks.error;
+    }
+}
+
 export class Alert
 {
     public image: string;
@@ -37,5 +62,6 @@ export enum AlertType
     error   = 'error',
     success = 'success',
     info    = 'info',
-    warning = 'warning'
+    warning = 'warning',
+    dialog  = 'dialog',
 }

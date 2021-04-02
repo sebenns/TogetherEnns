@@ -1,5 +1,5 @@
 import {Injectable} from '@angular/core';
-import {Alert, AlertType, Toast} from '../interfaces/Toast';
+import {Alert, AlertType, DialogCallbacks, DialogToast, Toast} from '../interfaces/Toast';
 
 @Injectable({
     providedIn: 'root'
@@ -56,14 +56,29 @@ export class AlertService
     /**
      * Creates a warning message with a given string
      *
-     * @param {string} title - which should be displayed as an warning title
-     * @param {string} msg - which should be displayed as an warning message
+     * @param {string} title - which should be displayed as a warning title
+     * @param {string} msg - which should be displayed as a warning message
      * @param {number} timeOut - if a message should be closed after certain time | time in s
      */
     warning(title: string, msg: string, timeOut: number = 0): void
     {
         const warning: Alert = new Alert(AlertType.warning, 'warning');
         const toast: Toast = new Toast(warning, title, msg);
+        this.create(toast, timeOut);
+    }
+
+    /**
+     * Creates a dialog message with an accept and decline button
+     *
+     * @param {string} title - which should be displayed as a dialog title
+     * @param {string} msg - which should be displayed as a dialog message
+     * @param {DialogCallbacks} callbacks - which will be triggered on decline
+     * @param {number} timeOut - if a message should be closed after certain time (error callback)
+     */
+    dialog(title: string, msg: string, callbacks: DialogCallbacks, timeOut: number = 0): void
+    {
+        const dialog: Alert = new Alert(AlertType.dialog, 'help');
+        const toast: Toast = new DialogToast(dialog, title, msg, callbacks);
         this.create(toast, timeOut);
     }
 
@@ -106,8 +121,7 @@ export class AlertService
     close(toast: Toast): void
     {
         const toastPos = this.toasts.indexOf(toast);
-        if (toastPos < 0)
-        { return; }
+        if (toastPos < 0) return;
         clearTimeout(this.toasts[toastPos].timeOut);
         this.toasts.splice(toastPos, 1);
     }
@@ -123,6 +137,8 @@ export class AlertService
         toast.timeOut = setTimeout(() =>
         {
             this.close(toast);
+            if ((toast as DialogToast)?.error)
+                (toast as DialogToast).error.fn();
         }, timeOut * 1000);
     }
 }

@@ -1,31 +1,33 @@
 .list-group-item {
   background: none;
   color: #ffffff !important;
+  background: #282c2f;
   border: none !important;
-  height: 60px;
   opacity: 0.5;
+  padding: 22px 16px;
+  margin-top: 4px;
   transition: all 0.25s ease-in-out;
 }
 .list-group-item:hover {
   opacity: 1;
+  background: #2f3337;
   transition: all 0.25s ease-in-out;
 }
 .list-group-item.enabled {
   color: #f40054 !important;
+  background: #2f3337;
   opacity: 1;
 }
-.list-group-item .text-primary:hover {
+.list-group-item.enabled:hover {
   color: #ff5b93 !important;
 }
 
-.settings-text {
-  overflow: hidden;
-  white-space: nowrap;
+.material-icons, .material-icons-outlined {
+  font-size: 20pt;
 }
 
 ::ng-deep .tooltip {
-  left: 5px !important;
-  top: -10px !important;
+  left: 10px !important;
 }
 
 /*# sourceMappingURL=settings-panel.component.css.map */

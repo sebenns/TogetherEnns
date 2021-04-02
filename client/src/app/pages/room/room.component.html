@@ -10,27 +10,9 @@
 
 <div class="container-fluid">
     <div class="row">
-        <div class="col ps-0 pe-0 settings {{isSettingsOpen ? 'show' : 'hide' }}">
-            <div class="bg-dark position-fixed min-vh-100">
-                <div class="list-group mb-3">
-                    <div class="list-group-item list-group-category">
-                        <div class="row flex-nowrap">
-                            <div *ngIf="isSettingsOpen" class="col-9">
-                                <span class="fade-in-slow">{{lang.get('ROOM_SETTINGS_CATEGORY_TITLE')}}</span>
-                            </div>
-                            <div class="col text-end settings-toggle" (click)="isSettingsOpen= !isSettingsOpen">
-                                <span *ngIf="isSettingsOpen" class="material-icons">
-                                    first_page
-                                </span>
-                                <span *ngIf="!isSettingsOpen" class="material-icons">
-                                    last_page
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <div class="col-auto ps-0 pe-0 settings">
+            <div class="bg-dark position-fixed min-vh-100 w-auto">
                 <app-settings-panel
-                        [isSettingsOpen]="isSettingsOpen"
                         [namespace]="namespace"
                         [owner]="owner">
                 </app-settings-panel>

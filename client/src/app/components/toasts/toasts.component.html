@@ -1,15 +1,32 @@
 <div class="toast-container position-fixed bottom-0 end-0 p-3">
-    <ng-container *ngFor="let toast of alertService.toasts">
-        <div class="toast show slide-in-fwd-bottom {{toast.alert.type}}" role="alert" aria-live="assertive" aria-atomic="true">
+    <ng-container *ngFor="let toast of toasts">
+        <div class="toast show slide-in-fwd-bottom {{toast.alert.type}}" role="alert" aria-live="assertive"
+             aria-atomic="true">
             <div class="toast-header">
                 <span class="rounded me-2 material-icons">{{toast.alert.image}}</span>
                 <strong class="me-auto">{{toast.title}}</strong>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"
-                        (click)="alertService.close(toast)"></button>
+                        (click)="alertService.close(toast); alertType.dialog === toast.alert.type ? toast.error.fn() : ''">
+                </button>
             </div>
-            <div class="toast-body">
-                {{toast.msg}}
-            </div>
+            <ng-container [ngSwitch]="toast.alert.type">
+                <div *ngSwitchCase="alertType.dialog" class="toast-body">
+                    {{toast.msg}}
+                    <div class="d-grid gap-2 justify-content-around d-flex mt-2 pt-2">
+                        <button type="button" class="btn btn-info btn-sm"
+                                (click)="toast.success.fn(); alertService.close(toast);">
+                            {{toast.success.title}}
+                        </button>
+                        <button type="button" class="btn btn-danger btn-sm"
+                                (click)="toast.error.fn(); alertService.close(toast);">
+                            {{toast.error.title}}
+                        </button>
+                    </div>
+                </div>
+                <div *ngSwitchDefault class="toast-body">
+                    {{toast.msg}}
+                </div>
+            </ng-container>
         </div>
     </ng-container>
 </div>

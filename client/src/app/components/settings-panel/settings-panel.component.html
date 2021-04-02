@@ -1,22 +1,15 @@
 <div class="list-group user-select-none">
     <ng-container *ngFor="let setting of settings">
         <div *ngIf="isSettingVisible(setting)"
-             class="list-group-item list-group-category pointer {{setting.value ? 'enabled' : ''}}"
+             class="list-group-item list-group-category pointer text-center" [class.enabled]="setting.value"
              (click)="setting.fn ? setting.fn(setting) : ''"
              data-bs-toggle="tooltip" data-bs-placement="right" [title]="lang.get(setting.title)">
-            <div class="row flex-nowrap">
-                <div *ngIf="isSettingsOpen" class="col-9 settings-text">
-                    <span class="fade-in-slow">{{lang.get(setting.title)}}</span>
-                </div>
-                <div class="col text-end">
-                <span *ngIf="!setting.value" class="material-icons-outlined">
+            <span *ngIf="!setting.value" class="material-icons-outlined d-block">
                     {{setting.img}}
-                </span>
-                    <span *ngIf="setting.value" class="material-icons">
+            </span>
+            <span *ngIf="setting.value" class="material-icons d-block">
                     {{setting.activeImg ? setting.activeImg : setting.img}}
-                </span>
-                </div>
-            </div>
+            </span>
         </div>
     </ng-container>
 </div>

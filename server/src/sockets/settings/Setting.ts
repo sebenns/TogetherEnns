@@ -2,6 +2,7 @@ export enum Permission
 {
     OnlyOwner,
     BlockRequestOwner,
+    LoopVideo,
 }
 
 export class Setting
