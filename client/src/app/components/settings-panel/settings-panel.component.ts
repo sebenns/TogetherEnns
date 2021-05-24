@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, Input, OnChanges, OnInit, SimpleChanges} from '@angular/core';
+import {AfterViewInit, Component, Input, OnInit} from '@angular/core';
 import {LangManager} from '../../../utils/LangManager';
 import {Socket} from 'socket.io-client';
 import {Client} from '../../interfaces/Client';
@@ -6,15 +6,14 @@ import {EVENTS} from '../../app.events';
 import {Permission, PermLevel, Setting, SettingData} from './settings.interfaces';
 import {LocalStorage} from '../../../utils/LocalStorage';
 import {AlertService} from '../../services/alert.service';
-
-declare const bootstrap;
+import {Util} from '../../../utils/Utils';
 
 @Component({
     selector   : 'app-settings-panel',
     templateUrl: './settings-panel.component.html',
     styleUrls  : ['./settings-panel.component.scss']
 })
-export class SettingsPanelComponent implements OnInit, AfterViewInit, OnChanges
+export class SettingsPanelComponent implements OnInit, AfterViewInit
 {
     @Input() owner: Client;
     @Input() namespace: Socket;
@@ -86,16 +85,7 @@ export class SettingsPanelComponent implements OnInit, AfterViewInit, OnChanges
 
     ngAfterViewInit(): void
     {
-        this.fetchTooltips();
-    }
-
-    ngOnChanges(changes: SimpleChanges): void
-    {
-        if (changes.isSettingsOpen)
-        {
-            if (changes.isSettingsOpen.currentValue) this.toolTips.forEach((t) => t.disable());
-            else this.toolTips.forEach((t) => t.enable());
-        }
+        Util.initTooltips();
     }
 
     // PermissionChecker for visibility of settings
@@ -162,13 +152,6 @@ export class SettingsPanelComponent implements OnInit, AfterViewInit, OnChanges
 
         if (this.namespace.id === this.owner.socketId) return;
         this.namespace.emit(EVENTS.ROOM.CLIENT_REQUESTS_OWNER);
-    }
-
-    // Method to fetch all existent tooltips
-    private fetchTooltips(): void
-    {
-        const toolTipTrigger = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-        this.toolTips = toolTipTrigger.map((el) => new bootstrap.Tooltip(el));
     }
 
     // Sends an alert if permissions are missing

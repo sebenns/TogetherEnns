@@ -1,12 +1,4 @@
-<nav class="navbar navbar-dark bg-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand montserrat text-primary" [routerLink]="'/'"
-           (mouseenter)="playItem.loop = true; playItem.play();" (mouseleave)="playItem.loop = false;">
-            <div class="play-button d-inline-block" lottie [options]="playAnim"
-                 (animationCreated)="playItem = $event; $event.loop = false;"></div>
-        </a>
-    </div>
-</nav>
+<app-navbar></app-navbar>
 
 <div class="container-fluid">
     <div class="row">

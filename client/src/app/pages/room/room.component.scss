@@ -17,19 +17,6 @@
   }
 }
 
-.navbar-brand {
-  position: relative;
-  height: 40px;
-
-  .play-button {
-    position: absolute;
-    top: 50%;
-    transform: translate(0, -50%);
-    left: -10px;
-    width: 60px;
-  }
-}
-
 .list-group-item {
   background: none;
   color: map_get(map_get($root, tints), 100) !important;

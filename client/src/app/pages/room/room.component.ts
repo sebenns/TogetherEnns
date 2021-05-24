@@ -4,8 +4,6 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {Client} from '../../interfaces/Client';
 import {io, Socket} from 'socket.io-client';
 import {AlertService} from '../../services/alert.service';
-import {AnimationOptions} from 'ngx-lottie';
-import {AnimationItem} from 'lottie-web';
 import {ClientData, RoomEvent} from './room.interfaces';
 import {EVENTS} from '../../app.events';
 import {DialogCallbacks} from '../../interfaces/Toast';
@@ -23,12 +21,8 @@ export class RoomComponent implements OnInit, OnDestroy
     public owner: Client = new Client(null);
     public clientList: Client[] = [];
 
-    public playAnim: AnimationOptions = {path: '/assets/animations/play_button.json'};
-    public playItem: AnimationItem;
-
     constructor(private route: ActivatedRoute, private router: Router, private alertService: AlertService)
-    {
-    }
+    {}
 
     public ngOnInit(): void
     {

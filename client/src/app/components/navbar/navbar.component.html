@@ -1,0 +1,15 @@
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand montserrat text-primary" [routerLink]="'/'"
+           (mouseenter)="playItem.loop = true; playItem.play();" (mouseleave)="playItem.loop = false;">
+            <div class="play-button d-inline-block" lottie [options]="playAnim"
+                 (animationCreated)="playItem = $event; $event.loop = false;"></div>
+        </a>
+        <div class="language-switcher justify-content-end pointer">
+            <div *ngFor="let language of availLang" class="language d-inline-block"
+                 [class.active]="lang.getLanguage() === language" (click)="changeLanguage(language)">
+                <span>{{language.slice(0, 2).toUpperCase()}}</span>
+            </div>
+        </div>
+    </div>
+</nav>

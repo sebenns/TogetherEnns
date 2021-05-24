@@ -15,6 +15,7 @@ import {SettingsPanelComponent} from './components/settings-panel/settings-panel
 import {ClientSettingsComponent} from './components/client-settings/client-settings.component';
 import {VideoManagerComponent} from './components/video-manager/video-manager.component';
 import {ClientListComponent} from './components/client-list/client-list.component';
+import {NavbarComponent} from './components/navbar/navbar.component';
 
 export const playerFactory = () => player;
 
@@ -30,6 +31,7 @@ export const playerFactory = () => player;
         ClientSettingsComponent,
         VideoManagerComponent,
         ClientListComponent,
+        NavbarComponent,
     ],
     imports     : [
         BrowserModule,
