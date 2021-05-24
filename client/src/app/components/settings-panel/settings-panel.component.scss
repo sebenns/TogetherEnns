@@ -5,24 +5,27 @@
   color: map_get(map_get($root, tints), 100) !important;
   background: map_get(map_get($root, tints), 30);
   border: none !important;
+  border-radius: 0;
   opacity: 0.5;
   padding: 22px 16px;
   margin-top: 4px;
   transition: all 0.25s ease-in-out;
+  box-shadow: 1px 1px 1px 0 rgba(0, 0, 0, 0.25),
+  -1px -1px 5px 0 rgb(0, 0, 0, 0.4);
 
   &:hover {
-    opacity: 1;
+    opacity: 0.6;
     background: map_get(map_get($root, tints), 40);
     transition: all 0.25s ease-in-out;
   }
 
   &.enabled {
-    color: map_get(map_get($root, accent), 50) !important;
+    color: map_get(map_get($root, tints), 100) !important;
     background: map_get(map_get($root, tints), 40);
     opacity: 1;
 
     &:hover {
-      color: map_get(map_get($root, accent), 70) !important;
+      color: map_get(map_get($root, tints), 90) !important;
     }
   }
 }
