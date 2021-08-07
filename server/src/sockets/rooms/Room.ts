@@ -3,6 +3,7 @@ import {io, sessionMiddleware, sessionWrapper} from '../../app';
 import {Namespace} from 'socket.io';
 import {EventInitializer} from '../EventInitializer';
 import {Permission, Setting} from '../settings/Setting';
+import {VideoHandler} from '../videos/VideoHandler';
 
 export class Room
 {
@@ -16,6 +17,7 @@ export class Room
         new Setting(Permission.BlockRequestOwner, false),
         new Setting(Permission.LoopVideo, false)
     ];
+    public videoManager: VideoHandler = new VideoHandler();
 
     constructor(id: string, owner: Client)
     {

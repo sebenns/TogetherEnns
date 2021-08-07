@@ -24,6 +24,7 @@
     "lottie-web": "^5.7.7",
     "material-icons": "^0.5.4",
     "ngx-lottie": "^6.4.0",
+    "plyr": "^3.6.8",
     "rxjs": "~6.5.4",
     "socket.io-client": "^4.0.0",
     "sprintf-js": "^1.1.2",

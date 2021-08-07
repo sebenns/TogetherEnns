@@ -1,0 +1,9 @@
+::ng-deep:root {
+  --plyr-color-main: #f40054;
+  --plyr-video-background: #171a1c;
+  --plyr-menu-background: #2f3337;
+  --plyr-menu-color: #ffffff;
+  --plyr-video-control-background-hover: #474d53;
+}
+
+/*# sourceMappingURL=video-player.component.css.map */
