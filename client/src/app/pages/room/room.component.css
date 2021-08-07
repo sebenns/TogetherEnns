@@ -1,0 +1,31 @@
+.settings {
+  min-width: 60px;
+  max-width: 60px;
+}
+.settings .bg-dark {
+  background: #212427 !important;
+}
+.settings .position-fixed {
+  min-width: inherit;
+  max-width: inherit;
+}
+
+.chat {
+  min-width: inherit;
+  max-width: inherit;
+}
+.chat .bg-dark {
+  background: #212427 !important;
+}
+.chat .position-fixed {
+  min-width: 100%;
+  max-width: 100%;
+}
+
+.list-group-item {
+  background: none;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+/*# sourceMappingURL=room.component.css.map */
