@@ -1,5 +1,7 @@
 import {Video} from './Video';
 
+export type VideoEvent = {}
+
 export class VideoHandler
 {
     public playlist: Video[];
