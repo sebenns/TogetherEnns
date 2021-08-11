@@ -6,7 +6,7 @@
   "scripts": {
     "prestart": "npm run compile",
     "start": "node ./src/start.js --prod",
-    "beta": "npm run compile && node ./src/start.js --beta",
+    "beta": "node ./src/start.js --beta",
     "local": "node ./src/start.js",
     "compile": "tsc -p ./",
     "test": "npm run compile && jest --testTimeout=10000 --forceExit",
