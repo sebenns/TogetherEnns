@@ -1,6 +1,7 @@
 {
   "SERVER": {
-    "PORT": 8443
+    "BETA_PORT": 8443,
+    "PROD_PORT": 8442
   },
   "SESSION": {
     "NAME": "Creative Cookie",
