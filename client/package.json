@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "ng build --prod",
     "test": "ng test",
     "lint": "ng lint",
     "proxy": "ng serve --proxy-config proxy.conf.json --ssl true --ssl-cert cert/cert.pem --ssl-key cert/key.pem"

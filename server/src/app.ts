@@ -12,13 +12,25 @@ import {loadRoutes} from './routes/routes';
 export const app: Express = express();
 app.use(express.json());
 
-let key: Buffer;
-let cert: Buffer;
+let key: Buffer | string, cert: Buffer | string, ca: Buffer | string;
+let certificate: https.ServerOptions;
+const certFolder: string = process.argv.includes('--prod') ? 'togetherenns.de' : 'beta.togetherenns.de';
 
 try
 {
-    key = fs.readFileSync(path.resolve('cert', 'key.pem'));
-    cert = fs.readFileSync(path.resolve('cert', 'cert.pem'));
+    if (process.argv.includes('--prod') || process.argv.includes('--beta'))
+    {
+        key = fs.readFileSync(`/etc/letsencrypt/live/${certFolder}/privkey.pem`, 'utf-8');
+        cert = fs.readFileSync(`/etc/letsencrypt/live/${certFolder}/cert.pem`, 'utf-8');
+        ca = fs.readFileSync(`/etc/letsencrypt/live/${certFolder}/chain.pem`, 'utf-8');
+        certificate = {key, cert, ca};
+    }
+    else
+    {
+        key = fs.readFileSync(path.resolve('cert', 'key.pem'));
+        cert = fs.readFileSync(path.resolve('cert', 'cert.pem'));
+        certificate = {key, cert};
+    }
 }
 catch (e)
 {
@@ -27,7 +39,7 @@ catch (e)
 }
 
 /*              Application Init                */
-export const httpsServer: Http2Server = https.createServer({key, cert}, app);
+export const httpsServer: Http2Server = https.createServer(certificate, app);
 export const io: Server = require("socket.io")(httpsServer);
 
 /*              Session Init                */
