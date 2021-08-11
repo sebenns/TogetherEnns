@@ -1,9 +1,5 @@
 import {Video} from './Video';
 
-export type VideoEvent = {
-
-}
-
 export class VideoHandler
 {
     public playlist: Video[];
@@ -33,7 +29,7 @@ export class VideoHandler
         const pos: number = this.playlist.findIndex((v: Video) => v.id === videoId);
         const swapTo: number = this.playlist.findIndex((v: Video) => v.id === swapVideoId);
 
-        let temp: Video = this.playlist[pos];
+        const temp: Video = this.playlist[pos];
         this.playlist[pos] = this.playlist[swapTo];
         this.playlist[swapTo] = temp;
     }

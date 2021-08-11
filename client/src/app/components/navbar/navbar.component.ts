@@ -12,12 +12,12 @@ import {Util} from '../../../utils/Utils';
 })
 export class NavbarComponent {
 
-  public lang = LangManager;
-  public availLang = Object.values(Languages);
-  private langStorage = new LocalStorage("language");
-
   public playAnim: AnimationOptions = {path: '/assets/animations/play_button.json'};
   public playItem: AnimationItem;
+
+  public lang = LangManager;
+  public availLang = Object.values(Languages);
+  private langStorage = new LocalStorage('language');
 
   constructor() { }
 

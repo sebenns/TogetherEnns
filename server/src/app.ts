@@ -1,11 +1,11 @@
 import * as express from 'express';
-import {Express, RequestHandler} from 'express';
+import {Express, NextFunction, RequestHandler} from 'express';
 import * as session from 'express-session';
 import * as fs from 'fs';
 import * as path from 'path';
 import * as https from 'https';
 import {Http2Server} from 'http2';
-import {Server} from 'socket.io';
+import {Server, Socket} from 'socket.io';
 import * as CFG from './config.json';
 import {loadRoutes} from './routes/routes';
 
@@ -43,7 +43,7 @@ export const sessionMiddleware: RequestHandler = session({
     rolling          : CFG.SESSION.ROLLING
 });
 app.use(sessionMiddleware);
-export const sessionWrapper = middleware => (socket, next) => middleware(socket.request, {}, next);
+export const sessionWrapper = (middleware: RequestHandler): any => (socket: Socket, next: NextFunction) => middleware(socket.request as any, {} as any, next);
 
 /*              Load Routes             */
 try
