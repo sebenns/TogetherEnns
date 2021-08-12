@@ -3,7 +3,14 @@
 @import "../../../../node_modules/bootstrap/scss/variables";
 @import "../../../../node_modules/bootstrap/scss/mixins/_breakpoints";
 
+@font-face {
+  font-family: 'Material Icons';
+  font-display: block;
+}
+
 .settings {
+  position: relative;
+  z-index: 5;
   min-width: 60px;
   max-width: 60px;
 
@@ -15,6 +22,11 @@
     min-width: inherit;
     max-width: inherit;
   }
+}
+
+.video-manager {
+  position: relative;
+  z-index: 1;
 }
 
 .chat {

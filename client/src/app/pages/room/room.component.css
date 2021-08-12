@@ -1,4 +1,10 @@
+@font-face {
+  font-family: "Material Icons";
+  font-display: block;
+}
 .settings {
+  position: relative;
+  z-index: 5;
   min-width: 60px;
   max-width: 60px;
 }
@@ -8,6 +14,11 @@
 .settings .position-fixed {
   min-width: inherit;
   max-width: inherit;
+}
+
+.video-manager {
+  position: relative;
+  z-index: 1;
 }
 
 .chat {
