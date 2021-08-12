@@ -7,6 +7,7 @@ import {AlertService} from '../../services/alert.service';
 import {ClientData, RoomEvent} from './room.interfaces';
 import {EVENTS} from '../../app.events';
 import {DialogCallbacks} from '../../interfaces/Toast';
+import {Title} from '@angular/platform-browser';
 
 @Component({
     selector   : 'app-room',
@@ -21,8 +22,13 @@ export class RoomComponent implements OnInit, OnDestroy
     public owner: Client = new Client(null);
     public clientList: Client[] = [];
 
-    constructor(private route: ActivatedRoute, private router: Router, private alertService: AlertService)
-    {}
+    private readonly oldTitle: string;
+
+    constructor(private route: ActivatedRoute, private router: Router, private alertService: AlertService,
+                private titleService: Title)
+    {
+        this.oldTitle = this.titleService.getTitle();
+    }
 
     public ngOnInit(): void
     {
@@ -42,6 +48,7 @@ export class RoomComponent implements OnInit, OnDestroy
             const roomId: string = this.route.snapshot.paramMap.get('id');
             this.namespace = io(`/${roomId}`);
             this.listenOnEvents();
+            this.titleService.setTitle(`Together in ${roomId}`);
         }
         catch (e)
         {
@@ -57,6 +64,7 @@ export class RoomComponent implements OnInit, OnDestroy
     public ngOnDestroy(): void
     {
         if (this.namespace) this.namespace.disconnect();
+        this.titleService.setTitle(this.oldTitle);
     }
 
     // EventHandler for an OwnerChangeEvent
