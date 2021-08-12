@@ -142,10 +142,16 @@ export class SettingsPanelComponent implements OnInit
         setTimeout(() =>
         {
             this.ownerRequestTimer = false;
-        }, 10 * 1000);
+        }, 15 * 1000);
 
         if (this.namespace.id === this.owner.socketId) return;
         this.namespace.emit(EVENTS.ROOM.CLIENT_REQUESTS_OWNER);
+
+        this.alertService.success(
+            this.lang.get('ROOM_SETTINGS_SUCCESS_OWNER_REQUEST_TITLE'),
+            this.lang.get('ROOM_SETTINGS_SUCCESS_OWNER_REQUEST_MESSAGE'),
+            15
+        );
     }
 
     // Sends an alert if permissions are missing
