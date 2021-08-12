@@ -1,7 +1,5 @@
 import {adjectives, animals, colors, uniqueNamesGenerator} from 'unique-names-generator';
 
-declare const bootstrap;
-
 export enum SpecialChar
 {
     umlauts         = 1 << 0,
@@ -73,20 +71,5 @@ export class Util
             length      : 3,
             style       : 'capital'
         });
-    }
-
-    // Method to initialize and fetch all existent bootstrap tooltips
-    public static initTooltips(): HTMLElement[]
-    {
-        const toolTipTrigger = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-        return toolTipTrigger.map((el) => new bootstrap.Tooltip(el));
-    }
-
-    // ReInitializes already set bootstrap tooltips
-    public static refreshTooltips(): void
-    {
-        const toolTipTrigger = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-        toolTipTrigger.forEach((el) => bootstrap.Tooltip.getInstance(el).dispose());
-        this.initTooltips();
     }
 }

@@ -2,8 +2,8 @@
     <ng-container *ngFor="let setting of settings">
         <div *ngIf="isSettingVisible(setting)"
              class="list-group-item list-group-category pointer text-center" [class.enabled]="setting.value"
-             (click)="setting.fn ? setting.fn(setting) : ''"
-             data-bs-toggle="tooltip" data-bs-placement="right" [title]="lang.get(setting.title)">
+             (click)="setting.fn ? setting.fn(setting) : ''">
+            <span class="te-tooltip">{{lang.get(setting.title)}}</span>
             <span *ngIf="!setting.value" class="material-icons-outlined d-block">
                     {{setting.img}}
             </span>

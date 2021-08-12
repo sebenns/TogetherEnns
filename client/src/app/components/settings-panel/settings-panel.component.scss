@@ -1,12 +1,12 @@
 @import '../../../styles/dark-theme';
+@import '../../../styles/functions';
 
 .list-group-item {
   background: none;
-  color: map_get(map_get($root, tints), 100) !important;
-  background: map_get(map_get($root, tints), 30);
+  color: rgbaPalette(map_get(map_get($root, tints), 100), 0.5) !important;
+  background: rgbaPalette(map_get(map_get($root, tints), 30), 0.5);
   border: none !important;
   border-radius: 0;
-  opacity: 0.5;
   padding: 22px 16px;
   margin-top: 4px;
   transition: all 0.25s ease-in-out;
@@ -14,26 +14,42 @@
   -1px -1px 5px 0 rgb(0, 0, 0, 0.4);
 
   &:hover {
-    opacity: 0.6;
-    background: map_get(map_get($root, tints), 40);
+    color: rgbaPalette(map_get(map_get($root, tints), 100), 0.6);
+    background: rgbaPalette(map_get(map_get($root, tints), 40), 0.6);
     transition: all 0.25s ease-in-out;
+
+    .te-tooltip {
+      opacity: 1;
+      transition: opacity 0.25s ease-in-out;
+    }
   }
 
   &.enabled {
     color: map_get(map_get($root, tints), 100) !important;
     background: map_get(map_get($root, tints), 40);
-    opacity: 1;
 
     &:hover {
       color: map_get(map_get($root, tints), 90) !important;
     }
   }
+
+  .te-tooltip {
+    position: absolute;
+    left: 65px;
+    top: 50%;
+    transform: translate(0, -50%);
+    z-index: 1;
+    width: auto;
+    max-width: 200px;
+    min-width: 100px;
+    font-size: 10pt;
+    background: map_get(map_get($root, tints), 0);
+    color: map_get(map_get($root, tints), 100);
+    padding: 5px;
+    opacity: 0;
+  }
 }
 
 .material-icons, .material-icons-outlined {
   font-size: 20pt;
-}
-
-::ng-deep .tooltip {
-  left: 10px !important;
 }

@@ -3,7 +3,6 @@ import {AnimationOptions} from 'ngx-lottie';
 import {AnimationItem} from 'lottie-web';
 import {LangManager, Languages} from '../../../utils/LangManager';
 import {LocalStorage} from '../../../utils/LocalStorage';
-import {Util} from '../../../utils/Utils';
 
 @Component({
   selector: 'app-navbar',
@@ -26,6 +25,5 @@ export class NavbarComponent {
   {
     this.langStorage.setItems(langCode);
     this.lang.setLanguage(langCode);
-    setTimeout(() => Util.refreshTooltips(), 500);
   }
 }

@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, Input, OnInit} from '@angular/core';
+import {Component, Input, OnInit} from '@angular/core';
 import {LangManager} from '../../../utils/LangManager';
 import {Socket} from 'socket.io-client';
 import {Client} from '../../interfaces/Client';
@@ -6,14 +6,13 @@ import {EVENTS} from '../../app.events';
 import {Permission, PermLevel, Setting, SettingData} from './settings.interfaces';
 import {LocalStorage} from '../../../utils/LocalStorage';
 import {AlertService} from '../../services/alert.service';
-import {Util} from '../../../utils/Utils';
 
 @Component({
     selector   : 'app-settings-panel',
     templateUrl: './settings-panel.component.html',
     styleUrls  : ['./settings-panel.component.scss']
 })
-export class SettingsPanelComponent implements OnInit, AfterViewInit
+export class SettingsPanelComponent implements OnInit
 {
     @Input() owner: Client;
     @Input() namespace: Socket;
@@ -81,11 +80,6 @@ export class SettingsPanelComponent implements OnInit, AfterViewInit
     ngOnInit(): void
     {
         this.listenOnEvents();
-    }
-
-    ngAfterViewInit(): void
-    {
-        Util.initTooltips();
     }
 
     // PermissionChecker for visibility of settings
