@@ -1,5 +1,6 @@
 import {Injectable} from '@angular/core';
 import {Alert, AlertType, DialogCallbacks, DialogToast, Toast} from '../interfaces/Toast';
+import {LocalStorage} from '../../utils/LocalStorage';
 
 @Injectable({
     providedIn: 'root'
@@ -8,6 +9,8 @@ export class AlertService
 {
     public toasts: Toast[] = [];
     public simple: boolean;
+
+    private notStorage: LocalStorage = new LocalStorage('notification');
 
     constructor() { }
 
@@ -48,6 +51,8 @@ export class AlertService
      */
     info(title: string, msg: string, timeOut: number = 0): void
     {
+        if (this.notStorage.getItems()) return;
+
         const info: Alert = new Alert(AlertType.info, 'info');
         const toast: Toast = new Toast(info, title, msg);
         this.create(toast, timeOut);
