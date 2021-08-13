@@ -6,4 +6,8 @@
   --plyr-video-control-background-hover: #474d53;
 }
 
+::ng-deep.plyr {
+  z-index: -1 !important;
+}
+
 /*# sourceMappingURL=video-player.component.css.map */

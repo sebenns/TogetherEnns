@@ -7,21 +7,21 @@
 
 .error .toast-header {
   background-color: #8e0031;
-  color: #ffffff;
+  color: white;
 }
 
 .success .toast-header {
   background-color: #419241;
-  color: #ffffff;
+  color: white;
 }
 
 .info .toast-header, .dialog .toast-header {
   background-color: #3a66a7;
-  color: #ffffff;
+  color: white;
 }
 
 .btn-info {
-  color: #ffffff;
+  color: white;
   background-color: #3a66a7;
   border-color: #2d4f81;
 }
@@ -32,7 +32,7 @@
 
 .warning .toast-header {
   background-color: #d7a200;
-  color: #ffffff;
+  color: white;
 }
 
 /*# sourceMappingURL=toasts.component.css.map */

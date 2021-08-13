@@ -1,0 +1,3 @@
+@function rgbaPalette($RGBColor, $opacityLevel) {
+  @return rgba($RGBColor, $opacityLevel);
+}

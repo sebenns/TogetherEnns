@@ -108,7 +108,7 @@ export class RoomComponent implements OnInit, OnDestroy
         this.alertService.dialog(
             this.lang.get('ROOM_OWNER_DIALOG_REQUEST_TITLE', clientData.name),
             this.lang.get('ROOM_OWNER_DIALOG_REQUEST_MESSAGE', clientData.name, clientData.name),
-            callbacks, 20
+            callbacks, 15
         );
     }
 

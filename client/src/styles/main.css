@@ -217,7 +217,7 @@
 }
 body {
   background: #171a1c;
-  color: #ffffff;
+  color: white;
 }
 
 .montserrat {
@@ -230,7 +230,7 @@ body {
 
 .btn-primary {
   background-color: #c10042;
-  color: #ffffff;
+  color: white;
   border: 1px solid #8e0031;
 }
 .btn-primary:hover {
@@ -247,7 +247,7 @@ body {
 }
 
 .navbar-dark {
-  color: #ffffff !important;
+  color: white !important;
 }
 
 .pointer {
