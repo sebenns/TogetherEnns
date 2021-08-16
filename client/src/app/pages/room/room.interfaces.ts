@@ -13,6 +13,6 @@ export interface ClientInformation
 export interface ClientData
 {
     name: string;
-    data: ClientInformation
+    data: ClientInformation;
     socketId: string;
 }

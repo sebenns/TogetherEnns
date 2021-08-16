@@ -44,9 +44,9 @@ export class VideoPlayerComponent implements OnInit
                 disablekb: 0,
             },
             events    : {
-                'onReady'             : this.onReady.bind(this),
-                'onStateChange'       : this.onStateChange.bind(this),
-                'onPlaybackRateChange': this.handleClientRateEvent.bind(this),
+                onReady             : this.onReady.bind(this),
+                onStateChange       : this.onStateChange.bind(this),
+                onPlaybackRateChange: this.handleClientRateEvent.bind(this),
             }
         });
         console.log(this.player);
