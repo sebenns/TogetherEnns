@@ -6,7 +6,7 @@ import {RoomHandler} from './RoomHandler';
 import {Listener} from '../EventInitializer';
 import {Permission} from '../settings/Setting';
 
-interface RoomEvent
+export interface RoomEvent
 {
     clientList?: ClientData[],
     owner?: ClientData,

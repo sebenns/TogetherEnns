@@ -3,6 +3,9 @@ import {Room} from '../rooms/Room';
 import {Socket} from 'socket.io';
 import {Client} from '../clients/Client';
 import {EVENTS} from '../events';
+import {VideoStateChangeEvent} from './VideoHandler.interfaces';
+import {Video, VideoState} from './Video';
+import {RoomEvent} from '../rooms/RoomListener';
 
 export class VideoPlayerListener implements Listener
 {
@@ -22,45 +25,118 @@ export class VideoPlayerListener implements Listener
         const client = new Client(socket.request['session'].id).setSocket(socket);
         client.setName(socket.request['session'].client?.name);
 
-        socket.on(EVENTS.VIDEO_PLAYER.CLIENT_PLAYER_READY, () =>
-        {
-
-        });
+        socket.on(EVENTS.VIDEO_PLAYER.CLIENT_GET_VIDEO, () => this.handleGetVideo(client));
+        socket.on(EVENTS.VIDEO_PLAYER.CLIENT_PLAYER_READY, () => this.handleReady(client));
+        socket.on(EVENTS.VIDEO_PLAYER.CLIENT_STARTED_VIDEO, this.handlePlay.bind(this));
+        socket.on(EVENTS.VIDEO_PLAYER.CLIENT_STOPPED_VIDEO, this.handlePause.bind(this));
+        socket.on(EVENTS.VIDEO_PLAYER.CLIENT_SYNC_TIME, this.handleSyncTime.bind(this));
+        socket.on(EVENTS.VIDEO_PLAYER.CLIENT_CHANGED_SPEED, this.handleSpeedChange.bind(this));
+        socket.on(EVENTS.VIDEO_PLAYER.CLIENT_FINISHED_VIDEO, this.handleFinish.bind(this));
     }
 
-    private handleJoin(): void
+    /**
+     * Emits an CLIENT_SET_VIDEO event containing current video information
+     * @param {Client} client Initiator of this event
+     * @payload {VideoStateChangeEvent} StateChangeEvent containing all information.
+     */
+    private handleGetVideo(client: Client): void
     {
+        const currVideo: Video = this.room.videoManager.getCurrentVideo();
+        const stateChangeEvent: VideoStateChangeEvent = {
+            videoId    : currVideo.id,
+            initiator  : client.socket.id,
+            currentTime: currVideo.currentTime,
+            speed      : currVideo.speed,
+            state      : currVideo.state,
+        };
 
+        client.socket.emit(EVENTS.VIDEO_PLAYER.CLIENT_GET_VIDEO, stateChangeEvent);
     }
 
-    private handleBuffered(): void
+    /**
+     * Emits an CLIENT_ROOM_LIST_UPDATE event containing not&-'ready' clients
+     * @param {Client} client Initiator of this event
+     * @payload {RoomEvent} RoomEvent containing current clientList
+     */
+    private handleReady(client: Client): void
     {
+        const currClient: Client = this.room.getClientBy(client.socket.id);
+        currClient.data.ready = true;
 
+        const roomEvent: RoomEvent = {clientList: this.room.getClientList()};
+        this.room.namespace.emit(EVENTS.ROOM.CLIENT_LIST_UPDATE, roomEvent);
     }
 
-
-    private handlePlay(): void
+    /**
+     * Emits an CLIENT_STARTED_VIDEO event containing information about the current video state
+     * @param {VideoStateChangeEvent} stateChangeEvent
+     * @payload {VideoStateChangeEvent} StateChangeEvent containing all information.
+     */
+    private handlePlay(stateChangeEvent: VideoStateChangeEvent): void
     {
+        const currVideo: Video = this.room.videoManager.getCurrentVideo();
+        const client: Client = this.room.getClientBy(stateChangeEvent.initiator);
 
+        if (currVideo.state === VideoState.STARTED || !client) return;
+        currVideo.currentTime = stateChangeEvent.currentTime;
+        currVideo.start();
+        client.socket.broadcast.emit(EVENTS.VIDEO_PLAYER.CLIENT_STARTED_VIDEO, stateChangeEvent);
     }
 
-    private handlePause(): void
+    /**
+     * Emits an CLIENT_STOPPED_VIDEO event containing information about the current video state
+     * @param {VideoStateChangeEvent} stateChangeEvent provided by socket
+     * @payload {VideoStateChangeEvent} StateChangeEvent containing all information.
+     */
+    private handlePause(stateChangeEvent: VideoStateChangeEvent): void
     {
+        const currVideo: Video = this.room.videoManager.getCurrentVideo();
+        const client: Client = this.room.getClientBy(stateChangeEvent.initiator);
 
+        if (currVideo.state === VideoState.STOPPED || !client) return;
+        currVideo.stop();
+        currVideo.currentTime = stateChangeEvent.currentTime;
+        client.socket.broadcast.emit(EVENTS.VIDEO_PLAYER.CLIENT_STOPPED_VIDEO, stateChangeEvent);
     }
 
-    private handleTimeUpdated(): void
+    /**
+     * Emits an CLIENT_SYNC_TIME event containing information about the current video state
+     * @param {VideoStateChangeEvent} stateChangeEvent provided by socket
+     * @payload {VideoStateChangeEvent} StateChangeEvent containing all information.
+     */
+    private handleSyncTime(stateChangeEvent: VideoStateChangeEvent): void
     {
-
+        const currVideo: Video = this.room.videoManager.getCurrentVideo();
+        stateChangeEvent.currentTime = currVideo.currentTime;
+        this.room.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_SYNC_TIME, stateChangeEvent);
     }
 
-    private handleRateChange(): void
+    /**
+     * Emits an CLIENT_CHANGED_SPEED event containing information about the current video state
+     * @param {VideoStateChangeEvent} stateChangeEvent provided by socket
+     * @payload {VideoStateChangeEvent} StateChangeEvent containing all information
+     */
+    private handleSpeedChange(stateChangeEvent: VideoStateChangeEvent): void
     {
+        const currVideo: Video = this.room.videoManager.getCurrentVideo();
+        const client: Client = this.room.getClientBy(stateChangeEvent.initiator);
 
+        if (currVideo.state === VideoState.RATECHANGE || !client) return;
+        client.socket.broadcast.emit(EVENTS.VIDEO_PLAYER.CLIENT_CHANGED_SPEED, stateChangeEvent);
+        currVideo.rateChange(stateChangeEvent.speed);
     }
 
-    private handleEnded(): void
+    /**
+     * Emits an CLIENT_FINISHED_VIDEO, because a video has ended
+     * @param {VideoStateChangeEvent} stateChangeEvent provided by socket
+     */
+    private handleFinish(stateChangeEvent: VideoStateChangeEvent): void
     {
+        const currVideo: Video = this.room.videoManager.getCurrentVideo();
+        const client: Client = this.room.getClientBy(stateChangeEvent.initiator);
 
+        if (currVideo.state === VideoState.ENDED || !client) return;
+        client.socket.broadcast.emit(EVENTS.VIDEO_PLAYER.CLIENT_FINISHED_VIDEO);
+        currVideo.finish();
     }
 }

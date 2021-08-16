@@ -10,3 +10,16 @@
   --plyr-menu-color: #ffffff;
   --plyr-video-control-background-hover: #474d53;
 }
+
+.video-container {
+  position:relative;
+  padding-top: 56%;
+}
+
+::ng-deep iframe {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+}

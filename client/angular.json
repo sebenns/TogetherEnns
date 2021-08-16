@@ -36,12 +36,10 @@
             "styles": [
               "node_modules/material-icons/iconfont/material-icons.css",
               "node_modules/bootstrap/dist/css/bootstrap.min.css",
-              "node_modules/plyr/dist/plyr.css",
               "src/styles/main.scss"
             ],
             "scripts": [
-              "node_modules/bootstrap/dist/js/bootstrap.bundle.js",
-              "node_modules/plyr/dist/plyr.js"
+              "node_modules/bootstrap/dist/js/bootstrap.bundle.js"
             ]
           },
           "configurations": {
@@ -105,12 +103,10 @@
             "styles": [
               "node_modules/material-icons/iconfont/material-icons.css",
               "node_modules/bootstrap/dist/css/bootstrap.min.css",
-              "node_modules/plyr/dist/plyr.css",
               "src/styles/main.scss"
             ],
             "scripts": [
-              "node_modules/bootstrap/dist/js/bootstrap.bundle.js",
-              "node_modules/plyr/dist/plyr.js"
+              "node_modules/bootstrap/dist/js/bootstrap.bundle.js"
             ]
           }
         },

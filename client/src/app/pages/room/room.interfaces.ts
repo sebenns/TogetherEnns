@@ -5,8 +5,14 @@ export interface RoomEvent
     client?: ClientData;
 }
 
+export interface ClientInformation
+{
+    ready: boolean;
+}
+
 export interface ClientData
 {
     name: string;
+    data: ClientInformation
     socketId: string;
 }

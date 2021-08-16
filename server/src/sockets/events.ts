@@ -2,6 +2,7 @@ export const EVENTS = {
     ROOM        : {
         CLIENT_JOINED_ROOM    : 'client_joined_room',
         CLIENT_LEFT_ROOM      : 'client_left_room',
+        CLIENT_LIST_UPDATE    : 'client_list_update',
         CLIENT_REQUESTS_OWNER : 'client_requests_owner',
         CLIENT_REFUSES_REQUEST: 'client_refuses_request',
         CLIENT_GRANTS_OWNER   : 'client_grants_owner',
@@ -13,12 +14,12 @@ export const EVENTS = {
     },
     VIDEO_PLAYER: {
         CLIENT_PLAYER_READY  : 'client_player_ready',
-        CLIENT_BUFFERED_VIDEO: 'client_buffered_video',
-        CLIENT_UPDATED_TIME  : 'client_updated_time',
-        CLIENT_CHANGED_RATE  : 'client_changed_rate',
-        CLIENT_ENDED_VIDEO   : 'client_ended_video',
-        CLIENT_PLAYED_VIDEO  : 'client_played_video',
-        CLIENT_PAUSED_VIDEO  : 'client_paused_video',
+        CLIENT_PROGRESS_VIDEO: 'client_progress_video',
+        CLIENT_SYNC_TIME     : 'client_updated_time',
+        CLIENT_CHANGED_SPEED : 'client_changed_speed',
+        CLIENT_STARTED_VIDEO : 'client_started_video',
+        CLIENT_STOPPED_VIDEO : 'client_stopped_video',
+        CLIENT_FINISHED_VIDEO: 'client_finished_video',
+        CLIENT_GET_VIDEO     : 'client_get_video',
     }
 };
-

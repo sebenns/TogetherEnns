@@ -1,15 +1,71 @@
 import {v4 as uuidv4} from 'uuid';
 import {SpecialChar, Util} from '../../utils/Utils';
 
+export enum VideoState
+{
+    STARTED,
+    STOPPED,
+    ENDED,
+    RATECHANGE,
+}
+
 export class Video
 {
     public readonly id: string;
-    public startTime: number;
+    public startTime: number = 0;
+    public currentTime: number = 0;
+    public speed: number = 1;
+    public state: VideoState = VideoState.STOPPED;
 
-    constructor(startTime: number)
+    private interval: any;
+
+    constructor(id: string = null, startTime: number = 0)
     {
-        this.id = uuidv4();
+        this.id = id ?? uuidv4();
         this.startTime = startTime;
+    }
+
+    public equals(video): boolean
+    {
+        return video.id === this.id;
+    }
+
+    public start(): void
+    {
+        this.state = VideoState.STARTED;
+        this.interval = setInterval(() =>
+        {
+            this.currentTime += 1;
+        }, 1000);
+    }
+
+    public stop(): void
+    {
+        this.state = VideoState.STOPPED;
+        clearInterval(this.interval);
+    }
+
+    public finish(): void
+    {
+        this.state = VideoState.ENDED;
+        this.stop();
+    }
+
+    public rateChange(speed: number): void
+    {
+        this.state = VideoState.RATECHANGE;
+        this.speed = speed;
+    }
+
+    public seek(time: number): void
+    {
+        this.currentTime = time;
+    }
+
+    public reset(): void
+    {
+        this.state = VideoState.STOPPED;
+        this.currentTime = 0;
     }
 }
 
@@ -17,9 +73,9 @@ export class YTVideo extends Video
 {
     public youtubeId: string;
 
-    constructor(youtubeId: string, startTime: number)
+    constructor(youtubeId: string, startTime: number = 0)
     {
-        super(startTime);
+        super(youtubeId, startTime);
         this.youtubeId = Util.replaceSpecialChars(youtubeId, SpecialChar.html);
     }
 }

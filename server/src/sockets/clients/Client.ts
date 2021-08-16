@@ -5,17 +5,25 @@ export interface ClientData
 {
     name: string;
     socketId: string;
+    data: ClientInformation;
+}
+
+export interface ClientInformation
+{
+    ready: boolean;
 }
 
 export class Client
 {
     public id: string;
     public name: string;
+    public data: ClientInformation;
     public socket: Socket;
 
     constructor(id: string)
     {
         this.id = id;
+        this.data = {} as ClientInformation;
     }
 
     // Sets a name for the client returning current object
@@ -35,6 +43,6 @@ export class Client
     // Returns simplified client data for current object
     public getClientData(): ClientData
     {
-        return {name: this.name, socketId: this.socket?.id};
+        return {name: this.name, socketId: this.socket?.id, data: this.data};
     }
 }
