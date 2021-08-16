@@ -30,7 +30,6 @@
   left: 65px;
   top: 50%;
   transform: translate(0, -50%);
-  z-index: 1;
   width: auto;
   max-width: 200px;
   min-width: 100px;

@@ -2,6 +2,8 @@ import {Injectable} from '@angular/core';
 import {HttpClient, HttpErrorResponse} from '@angular/common/http';
 import {AlertService} from './alert.service';
 import {LangManager} from '../../utils/LangManager';
+import {Client} from '../interfaces/Client';
+import {Socket} from 'socket.io-client';
 
 export type RoomRequestData = {
     id: string;
@@ -13,6 +15,11 @@ export type RoomRequestData = {
 })
 export class RoomService
 {
+    public owner: Client = new Client(null);
+    public currClient: Client = new Client(null);
+    public clients: Client[] = [];
+    public namespace: Socket;
+
     private lang = LangManager;
 
     constructor(private http: HttpClient, private alertService: AlertService) {}
