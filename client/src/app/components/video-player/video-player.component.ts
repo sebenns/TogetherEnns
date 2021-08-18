@@ -2,6 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {EVENTS} from '../../app.events';
 import {VideoState, VideoStateChangeEvent} from './video-player.interface';
 import {RoomService} from '../../services/room.service';
+import {AnimationOptions} from 'ngx-lottie';
 
 declare const YT;
 
@@ -14,6 +15,9 @@ const SYNC_DELAY = 2;
 })
 export class VideoPlayerComponent implements OnInit
 {
+    public videoLayer: boolean = true;
+    public playAnim: AnimationOptions = {path: '/assets/animations/pulsing_play_button.json'};
+
     private player: typeof YT;
 
     constructor(private room: RoomService) { }
@@ -22,7 +26,6 @@ export class VideoPlayerComponent implements OnInit
     {
         if (window['YT'])
         {
-            this.initPlayer();
             return;
         }
 
@@ -30,13 +33,13 @@ export class VideoPlayerComponent implements OnInit
         tag.src = 'https://www.youtube.com/iframe_api';
         const firstScriptTag: HTMLScriptElement = document.getElementsByTagName('script')[0];
         firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-
-        window['onYouTubeIframeAPIReady'] = () => this.initPlayer();
     }
 
     // Initializes Youtube Iframe video after code has been downloaded
-    private initPlayer(): void
+    public initPlayer(): void
     {
+        if (!window['YT']) return;
+
         this.player = new YT.Player('video-player', {
             playerVars: {
                 rel      : 0,
@@ -61,7 +64,6 @@ export class VideoPlayerComponent implements OnInit
             const {videoId, currentTime, state} = stateChangeEvent;
 
             this.player.loadVideoById(videoId, currentTime);
-            if (state === VideoState.STARTED) this.player.mute();
             this.reactOnVideoState(state);
             this.listenOnSocketEvents();
         });
