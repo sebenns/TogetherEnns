@@ -61,6 +61,7 @@ export class RoomService
 
     /**
      * Checks provided permission id on room setting and returns its value
+     *
      * @param {Permission} id Permission to check
      * @returns {boolean} Result of setting value
      */

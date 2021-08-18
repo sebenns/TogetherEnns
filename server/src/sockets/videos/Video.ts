@@ -25,7 +25,7 @@ export class Video
         this.startTime = startTime;
     }
 
-    public equals(video): boolean
+    public equals(video: Video): boolean
     {
         return video.id === this.id;
     }
