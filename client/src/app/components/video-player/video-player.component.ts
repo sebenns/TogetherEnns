@@ -101,6 +101,8 @@ export class VideoPlayerComponent implements OnInit
     // Reacts on every paused video, due to client or end of video
     private handleClientPauseEvent(ended: boolean = false): void
     {
+        if (!this.player.getVideoLoadedFraction()) return;
+
         const stateChangeEvent: VideoStateChangeEvent = {
             initiator  : this.room.namespace.id,
             state      : VideoState.STOPPED,
