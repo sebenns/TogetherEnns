@@ -5,7 +5,7 @@ import {RoomService} from '../../services/room.service';
 
 declare const YT;
 
-const SYNC_DELAY = 3;
+const SYNC_DELAY = 2;
 
 @Component({
     selector   : 'app-video-player',
