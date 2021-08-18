@@ -28,8 +28,8 @@ export class VideoHandler
     // Swaps the position of a video with the position of another video
     public swapVideosInPlaylist(videoId: string, swapVideoId: string): void
     {
-        const pos: number = this.playlist.findIndex((v: Video) => v.equals(videoId));
-        const swapTo: number = this.playlist.findIndex((v: Video) => v.equals(swapVideoId));
+        const pos: number = this.playlist.findIndex((v: Video) => v.equals(new Video(videoId)));
+        const swapTo: number = this.playlist.findIndex((v: Video) => v.equals(new Video(swapVideoId)));
 
         const temp: Video = this.playlist[pos];
         this.playlist[pos] = this.playlist[swapTo];
@@ -39,7 +39,7 @@ export class VideoHandler
     // Removes provided videoId from current playlist
     public removeVideoFromPlaylist(videoId: string): boolean
     {
-        const videoToRemove: number = this.playlist.findIndex((v: Video) => v.equals(videoId));
+        const videoToRemove: number = this.playlist.findIndex((v: Video) => v.equals(new Video(videoId)));
         if (videoToRemove < 0) return false;
         this.playlist.slice(videoToRemove, 1);
         return true;
@@ -84,7 +84,7 @@ export class VideoHandler
     public getVideoFromHistory(videoId: string): Video
     {
         if (this.history.length === 0) return this.getCurrentVideo();
-        return this.history.find((v: Video) => v.equals(videoId));
+        return this.history.find((v: Video) => v.equals(new Video(videoId)));
     }
 
     // Shuffles the current playlist
