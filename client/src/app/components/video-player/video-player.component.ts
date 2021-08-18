@@ -2,10 +2,11 @@ import {Component, OnInit} from '@angular/core';
 import {EVENTS} from '../../app.events';
 import {VideoState, VideoStateChangeEvent} from './video-player.interface';
 import {RoomService} from '../../services/room.service';
+import {AnimationOptions} from 'ngx-lottie';
 
 declare const YT;
 
-const SYNC_DELAY = 3;
+const SYNC_DELAY = 2;
 
 @Component({
     selector   : 'app-video-player',
@@ -14,6 +15,9 @@ const SYNC_DELAY = 3;
 })
 export class VideoPlayerComponent implements OnInit
 {
+    public videoLayer = true;
+    public playAnim: AnimationOptions = {path: '/assets/animations/pulsing_play_button.json'};
+
     private player: typeof YT;
 
     constructor(private room: RoomService) { }
@@ -22,7 +26,6 @@ export class VideoPlayerComponent implements OnInit
     {
         if (window['YT'])
         {
-            this.initPlayer();
             return;
         }
 
@@ -30,16 +33,15 @@ export class VideoPlayerComponent implements OnInit
         tag.src = 'https://www.youtube.com/iframe_api';
         const firstScriptTag: HTMLScriptElement = document.getElementsByTagName('script')[0];
         firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-
-        window['onYouTubeIframeAPIReady'] = () => this.initPlayer();
     }
 
     // Initializes Youtube Iframe video after code has been downloaded
-    private initPlayer(): void
+    public initPlayer(): void
     {
+        if (!window['YT']) return;
+
         this.player = new YT.Player('video-player', {
             playerVars: {
-                autoplay : 1,
                 rel      : 0,
                 disablekb: 0,
             },
@@ -49,7 +51,8 @@ export class VideoPlayerComponent implements OnInit
                 onPlaybackRateChange: this.handleClientRateEvent.bind(this),
             }
         });
-        console.log(this.player);
+        this.player.h.setAttribute('allow', 'autoplay');
+        this.room.player = this.player;
     }
 
     // Handler which handles the player ready event
@@ -77,7 +80,7 @@ export class VideoPlayerComponent implements OnInit
                 return this.handleClientPauseEvent();
             case YT.PlayerState.ENDED:
                 return this.handleClientPauseEvent(true);
-            case YT.PlayerState.CUED:
+            case YT.PlayerState.BUFFERING:
                 this.room.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_PLAYER_READY);
                 return;
         }
@@ -98,6 +101,8 @@ export class VideoPlayerComponent implements OnInit
     // Reacts on every paused video, due to client or end of video
     private handleClientPauseEvent(ended: boolean = false): void
     {
+        if (!this.player.getVideoLoadedFraction()) return;
+
         const stateChangeEvent: VideoStateChangeEvent = {
             initiator  : this.room.namespace.id,
             state      : VideoState.STOPPED,
@@ -134,61 +139,40 @@ export class VideoPlayerComponent implements OnInit
         this.room.namespace.on(EVENTS.VIDEO_PLAYER.CLIENT_STARTED_VIDEO,
             (stateChangeEvent: VideoStateChangeEvent) =>
             {
+                stateChangeEvent.state = VideoState.STARTED;
                 this.syncPlayer(stateChangeEvent);
-                this.player.playVideo();
             }
         );
 
         this.room.namespace.on(EVENTS.VIDEO_PLAYER.CLIENT_STOPPED_VIDEO,
             (stateChangeEvent: VideoStateChangeEvent) =>
             {
+                stateChangeEvent.state = VideoState.STOPPED;
                 this.syncPlayer(stateChangeEvent);
-                this.player.pauseVideo();
             }
         );
 
-        this.room.namespace.on(EVENTS.VIDEO_PLAYER.CLIENT_SYNC_TIME,
-            (stateChangeEvent: VideoStateChangeEvent) =>
-            {
-                const {state} = stateChangeEvent;
-                this.syncPlayer(stateChangeEvent);
-                this.reactOnVideoState(state);
-            }
-        );
-
-        this.room.namespace.on(EVENTS.VIDEO_PLAYER.CLIENT_CHANGED_SPEED,
-            (stateChangeEvent: VideoStateChangeEvent) =>
-            {
-                const {state, speed} = stateChangeEvent;
-
-                this.player.setPlaybackRate(speed);
-                this.syncPlayer(stateChangeEvent);
-                this.reactOnVideoState(state);
-            }
-        );
+        this.room.namespace.on(EVENTS.VIDEO_PLAYER.CLIENT_SYNC_VIDEO, this.syncPlayer.bind(this));
+        this.room.namespace.on(EVENTS.VIDEO_PLAYER.CLIENT_CHANGED_SPEED, this.syncPlayer.bind(this));
     }
 
     // Sync player settings with provided information
     private syncPlayer(stateChangeEvent: VideoStateChangeEvent): void
     {
-        const {currentTime, speed} = stateChangeEvent;
+        const {currentTime, speed, state} = stateChangeEvent;
         this.player.setPlaybackRate(speed);
+
         const playerTime: number = this.player.getCurrentTime();
-        if (playerTime > currentTime - SYNC_DELAY && playerTime < currentTime + SYNC_DELAY) return;
-        this.player.seekTo(currentTime, true);
+        if (playerTime < currentTime - SYNC_DELAY || playerTime > currentTime + SYNC_DELAY)
+            this.player.seekTo(currentTime, true);
+
+        this.reactOnVideoState(state);
     }
 
     // React on videoState for handling multiple state variations
     private reactOnVideoState(state: VideoState): void
     {
-        if (state === VideoState.STOPPED || state === VideoState.ENDED)
-        {
-            this.player.pauseVideo();
-        }
-        else
-        {
-            this.player.mute();
-            this.player.playVideo();
-        }
+        if (state === VideoState.STOPPED || state === VideoState.ENDED) this.player.pauseVideo();
+        else this.player.playVideo();
     }
 }

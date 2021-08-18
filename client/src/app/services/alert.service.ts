@@ -20,12 +20,13 @@ export class AlertService
      * @param {string} title - which should be displayed as an error title
      * @param {string} msg - which should be displayed as an error message
      * @param {number} timeOut - if a message should be closed after certain time | time in s
+     * @returns {Toast} toast - currently posted
      */
-    error(title: string, msg: string, timeOut: number = 0): void
+    error(title: string, msg: string, timeOut: number = 0): Toast
     {
         const error: Alert = new Alert(AlertType.error, 'error');
         const toast: Toast = new Toast(error, title, msg);
-        this.create(toast, timeOut);
+        return this.create(toast, timeOut);
     }
 
     /**
@@ -34,12 +35,13 @@ export class AlertService
      * @param {string} title - which should be displayed as a success title
      * @param {string} msg - which should be displayed as a success message
      * @param {number} timeOut - if a message should be closed after certain time | time in s
+     * @returns {Toast} toast - currently posted
      */
-    success(title: string, msg: string, timeOut: number = 0): void
+    success(title: string, msg: string, timeOut: number = 0): Toast
     {
         const success: Alert = new Alert(AlertType.success, 'check_circle');
         const toast: Toast = new Toast(success, title, msg);
-        this.create(toast, timeOut);
+        return this.create(toast, timeOut);
     }
 
     /**
@@ -48,14 +50,15 @@ export class AlertService
      * @param {string} title - which should be displayed as an info title
      * @param {string} msg - which should be displayed as an info message
      * @param {number} timeOut - if a message should be closed after certain time | time in s
+     * @returns {Toast} toast - currently posted
      */
-    info(title: string, msg: string, timeOut: number = 0): void
+    info(title: string, msg: string, timeOut: number = 0): Toast
     {
         if (this.notStorage.getItems()) return;
 
         const info: Alert = new Alert(AlertType.info, 'info');
         const toast: Toast = new Toast(info, title, msg);
-        this.create(toast, timeOut);
+        return this.create(toast, timeOut);
     }
 
     /**
@@ -64,12 +67,13 @@ export class AlertService
      * @param {string} title - which should be displayed as a warning title
      * @param {string} msg - which should be displayed as a warning message
      * @param {number} timeOut - if a message should be closed after certain time | time in s
+     * @returns {Toast} toast - currently posted
      */
-    warning(title: string, msg: string, timeOut: number = 0): void
+    warning(title: string, msg: string, timeOut: number = 0): Toast
     {
         const warning: Alert = new Alert(AlertType.warning, 'warning');
         const toast: Toast = new Toast(warning, title, msg);
-        this.create(toast, timeOut);
+        return this.create(toast, timeOut);
     }
 
     /**
@@ -79,12 +83,13 @@ export class AlertService
      * @param {string} msg - which should be displayed as a dialog message
      * @param {DialogCallbacks} callbacks - which will be triggered on decline
      * @param {number} timeOut - if a message should be closed after certain time (error callback)
+     * @returns {Toast} toast - currently posted
      */
-    dialog(title: string, msg: string, callbacks: DialogCallbacks, timeOut: number = 0): void
+    dialog(title: string, msg: string, callbacks: DialogCallbacks, timeOut: number = 0): Toast
     {
         const dialog: Alert = new Alert(AlertType.dialog, 'help');
         const toast: Toast = new DialogToast(dialog, title, msg, callbacks);
-        this.create(toast, timeOut);
+        return this.create(toast, timeOut);
     }
 
     /**
@@ -92,8 +97,9 @@ export class AlertService
      *
      * @param {Toast} toast - prepared alert object, u can customize your own alert
      * @param {number} timeOut - timeOut time in s
+     * @returns {Toast} toast - currently created
      */
-    create(toast: Toast, timeOut: number): void
+    create(toast: Toast, timeOut: number): Toast
     {
         // If simple alerts is set to true and first element in alerts does exist
         if (this.simple && this.toasts[0])
@@ -116,6 +122,7 @@ export class AlertService
 
         if (this.simple) this.toasts[0] = toast;
         else this.toasts.push(toast);
+        return toast;
     }
 
     /**

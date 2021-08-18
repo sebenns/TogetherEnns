@@ -1,3 +1,7 @@
+::ng-deep.toast-container {
+  z-index: 1000 !important;
+}
+
 .toast {
   background-color: #282c2f;
 }

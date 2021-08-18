@@ -6,10 +6,17 @@ import {EVENTS} from '../events';
 import {VideoStateChangeEvent} from './VideoHandler.interfaces';
 import {Video, VideoState} from './Video';
 import {RoomEvent} from '../rooms/RoomListener';
+import {RateLimiterMemory, RateLimiterRes} from 'rate-limiter-flexible';
+import {Permission} from '../settings/Setting';
 
 export class VideoPlayerListener implements Listener
 {
     public readonly room: Room;
+    private rateLimiter = new RateLimiterMemory({
+        points       : 10,
+        duration     : 1,
+        blockDuration: 5,
+    });
 
     constructor(room: Room)
     {
@@ -29,7 +36,7 @@ export class VideoPlayerListener implements Listener
         socket.on(EVENTS.VIDEO_PLAYER.CLIENT_PLAYER_READY, () => this.handleReady(client));
         socket.on(EVENTS.VIDEO_PLAYER.CLIENT_STARTED_VIDEO, this.handlePlay.bind(this));
         socket.on(EVENTS.VIDEO_PLAYER.CLIENT_STOPPED_VIDEO, this.handlePause.bind(this));
-        socket.on(EVENTS.VIDEO_PLAYER.CLIENT_SYNC_TIME, this.handleSyncTime.bind(this));
+        socket.on(EVENTS.VIDEO_PLAYER.CLIENT_SYNC_VIDEO, this.handleSyncTime.bind(this));
         socket.on(EVENTS.VIDEO_PLAYER.CLIENT_CHANGED_SPEED, this.handleSpeedChange.bind(this));
         socket.on(EVENTS.VIDEO_PLAYER.CLIENT_FINISHED_VIDEO, this.handleFinish.bind(this));
     }
@@ -72,15 +79,26 @@ export class VideoPlayerListener implements Listener
      * @param {VideoStateChangeEvent} stateChangeEvent
      * @payload {VideoStateChangeEvent} StateChangeEvent containing all information.
      */
-    private handlePlay(stateChangeEvent: VideoStateChangeEvent): void
+    private async handlePlay(stateChangeEvent: VideoStateChangeEvent): Promise<void>
     {
         const currVideo: Video = this.room.videoManager.getCurrentVideo();
         const client: Client = this.room.getClientBy(stateChangeEvent.initiator);
+        if (this.room.checkSetting(Permission.OnlyOwner) && !this.room.clientIsOwner(client)) return;
 
-        if (currVideo.state === VideoState.STARTED || !client) return;
-        currVideo.currentTime = stateChangeEvent.currentTime;
-        currVideo.start();
-        client.socket.broadcast.emit(EVENTS.VIDEO_PLAYER.CLIENT_STARTED_VIDEO, stateChangeEvent);
+        try
+        {
+            await this.rateLimiter.consume(client.id, 1);
+
+            if (currVideo.state === VideoState.STARTED || !client) return;
+            currVideo.currentTime = stateChangeEvent.currentTime;
+            currVideo.start();
+            client.socket.broadcast.emit(EVENTS.VIDEO_PLAYER.CLIENT_STARTED_VIDEO, stateChangeEvent);
+        }
+        catch (err)
+        {
+            if (err instanceof RateLimiterRes)
+                client.socket.emit(EVENTS.RATE_LIMIT.EXCEEDED, {retry: err?.msBeforeNext});
+        }
     }
 
     /**
@@ -88,15 +106,26 @@ export class VideoPlayerListener implements Listener
      * @param {VideoStateChangeEvent} stateChangeEvent provided by socket
      * @payload {VideoStateChangeEvent} StateChangeEvent containing all information.
      */
-    private handlePause(stateChangeEvent: VideoStateChangeEvent): void
+    private async handlePause(stateChangeEvent: VideoStateChangeEvent): Promise<void>
     {
         const currVideo: Video = this.room.videoManager.getCurrentVideo();
         const client: Client = this.room.getClientBy(stateChangeEvent.initiator);
+        if (this.room.checkSetting(Permission.OnlyOwner) && !this.room.clientIsOwner(client)) return;
 
-        if (currVideo.state === VideoState.STOPPED || !client) return;
-        currVideo.stop();
-        currVideo.currentTime = stateChangeEvent.currentTime;
-        client.socket.broadcast.emit(EVENTS.VIDEO_PLAYER.CLIENT_STOPPED_VIDEO, stateChangeEvent);
+        try
+        {
+            await this.rateLimiter.consume(client.id, 1);
+
+            if (currVideo.state === VideoState.STOPPED || !client) return;
+            currVideo.stop();
+            currVideo.currentTime = stateChangeEvent.currentTime;
+            client.socket.broadcast.emit(EVENTS.VIDEO_PLAYER.CLIENT_STOPPED_VIDEO, stateChangeEvent);
+        }
+        catch (err)
+        {
+            if (err instanceof RateLimiterRes)
+                client.socket.emit(EVENTS.RATE_LIMIT.EXCEEDED, {retry: err?.msBeforeNext});
+        }
     }
 
     /**
@@ -107,8 +136,19 @@ export class VideoPlayerListener implements Listener
     private handleSyncTime(stateChangeEvent: VideoStateChangeEvent): void
     {
         const currVideo: Video = this.room.videoManager.getCurrentVideo();
+        const client: Client = this.room.getClientBy(stateChangeEvent.initiator);
+
+        if (stateChangeEvent.state === null) stateChangeEvent.state = currVideo.state;
         stateChangeEvent.currentTime = currVideo.currentTime;
-        this.room.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_SYNC_TIME, stateChangeEvent);
+
+        if (this.room.checkSetting(Permission.OnlyOwner) && this.room.clientIsOwner(client))
+        {
+            this.room.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_SYNC_VIDEO, stateChangeEvent);
+        }
+        else
+        {
+            client.socket.emit(EVENTS.VIDEO_PLAYER.CLIENT_SYNC_VIDEO, stateChangeEvent);
+        }
     }
 
     /**
@@ -120,6 +160,7 @@ export class VideoPlayerListener implements Listener
     {
         const currVideo: Video = this.room.videoManager.getCurrentVideo();
         const client: Client = this.room.getClientBy(stateChangeEvent.initiator);
+        if (this.room.checkSetting(Permission.OnlyOwner) && !this.room.clientIsOwner(client)) return;
 
         if (currVideo.state === VideoState.RATECHANGE || !client) return;
         client.socket.broadcast.emit(EVENTS.VIDEO_PLAYER.CLIENT_CHANGED_SPEED, stateChangeEvent);

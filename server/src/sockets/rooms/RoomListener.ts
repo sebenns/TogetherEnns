@@ -52,15 +52,9 @@ export class RoomListener implements Listener
     {
         const clientInRoom: Client = this.room.getClientBy(null, client.id);
 
-        if (!clientInRoom)
-        {
-            this.room.clients.push(client);
-        }
-        else
-        {
-            client.socket.disconnect(true);
-            return;
-        }
+        // !!race: First add the new user and then disconnect the old connected client to avoid closing rooms.
+        this.room.clients.push(client);
+        if (clientInRoom) clientInRoom.socket.disconnect();
 
         if (this.room.owner.id === client.id)
         {

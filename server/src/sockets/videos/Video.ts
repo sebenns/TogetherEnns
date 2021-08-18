@@ -25,17 +25,19 @@ export class Video
         this.startTime = startTime;
     }
 
-    public equals(video): boolean
+    public equals(video: Video): boolean
     {
         return video.id === this.id;
     }
 
     public start(): void
     {
+        if (this.interval) clearInterval(this.interval);
+
         this.state = VideoState.STARTED;
         this.interval = setInterval(() =>
         {
-            this.currentTime += 1;
+            this.currentTime += this.speed;
         }, 1000);
     }
 
