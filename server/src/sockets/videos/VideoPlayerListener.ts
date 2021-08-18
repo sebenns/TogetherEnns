@@ -7,6 +7,7 @@ import {VideoStateChangeEvent} from './VideoHandler.interfaces';
 import {Video, VideoState} from './Video';
 import {RoomEvent} from '../rooms/RoomListener';
 import {RateLimiterMemory, RateLimiterRes} from 'rate-limiter-flexible';
+import {Permission} from '../settings/Setting';
 
 export class VideoPlayerListener implements Listener
 {
@@ -82,6 +83,7 @@ export class VideoPlayerListener implements Listener
     {
         const currVideo: Video = this.room.videoManager.getCurrentVideo();
         const client: Client = this.room.getClientBy(stateChangeEvent.initiator);
+        if (this.room.checkSetting(Permission.OnlyOwner) && !this.room.clientIsOwner(client)) return;
 
         try
         {
@@ -108,6 +110,7 @@ export class VideoPlayerListener implements Listener
     {
         const currVideo: Video = this.room.videoManager.getCurrentVideo();
         const client: Client = this.room.getClientBy(stateChangeEvent.initiator);
+        if (this.room.checkSetting(Permission.OnlyOwner) && !this.room.clientIsOwner(client)) return;
 
         try
         {
@@ -133,9 +136,19 @@ export class VideoPlayerListener implements Listener
     private handleSyncTime(stateChangeEvent: VideoStateChangeEvent): void
     {
         const currVideo: Video = this.room.videoManager.getCurrentVideo();
+        const client: Client = this.room.getClientBy(stateChangeEvent.initiator);
+
         if (stateChangeEvent.state === null) stateChangeEvent.state = currVideo.state;
         stateChangeEvent.currentTime = currVideo.currentTime;
-        this.room.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_SYNC_VIDEO, stateChangeEvent);
+
+        if (this.room.checkSetting(Permission.OnlyOwner) && this.room.clientIsOwner(client))
+        {
+            this.room.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_SYNC_VIDEO, stateChangeEvent);
+        }
+        else
+        {
+            client.socket.emit(EVENTS.VIDEO_PLAYER.CLIENT_SYNC_VIDEO, stateChangeEvent);
+        }
     }
 
     /**
@@ -147,6 +160,7 @@ export class VideoPlayerListener implements Listener
     {
         const currVideo: Video = this.room.videoManager.getCurrentVideo();
         const client: Client = this.room.getClientBy(stateChangeEvent.initiator);
+        if (this.room.checkSetting(Permission.OnlyOwner) && !this.room.clientIsOwner(client)) return;
 
         if (currVideo.state === VideoState.RATECHANGE || !client) return;
         client.socket.broadcast.emit(EVENTS.VIDEO_PLAYER.CLIENT_CHANGED_SPEED, stateChangeEvent);

@@ -49,6 +49,7 @@ export class VideoPlayerComponent implements OnInit
             }
         });
         this.player.h.setAttribute('allow', 'autoplay');
+        this.room.player = this.player;
     }
 
     // Handler which handles the player ready event

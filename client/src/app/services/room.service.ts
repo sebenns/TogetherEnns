@@ -4,6 +4,9 @@ import {AlertService} from './alert.service';
 import {LangManager} from '../../utils/LangManager';
 import {Client} from '../interfaces/Client';
 import {Socket} from 'socket.io-client';
+import {Permission, Setting} from '../components/settings-panel/settings.interfaces';
+
+declare const YT;
 
 export type RoomRequestData = {
     id: string;
@@ -17,6 +20,9 @@ export class RoomService
 {
     public owner: Client = new Client(null);
     public clients: Client[] = [];
+    public settings: Setting[] = [];
+
+    public player: typeof YT;
     public namespace: Socket;
 
     private lang = LangManager;
@@ -51,5 +57,15 @@ export class RoomService
                     );
                 }
             });
+    }
+
+    /**
+     * Checks provided permission id on room setting and returns its value
+     * @param {Permission} id Permission to check
+     * @returns {boolean} Result of setting value
+     */
+    public checkSetting(id: Permission): boolean
+    {
+        return !!this.settings.find((s) => s.perm.id === id).value;
     }
 }
