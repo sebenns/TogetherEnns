@@ -15,7 +15,7 @@ const SYNC_DELAY = 2;
 })
 export class VideoPlayerComponent implements OnInit
 {
-    public videoLayer: boolean = true;
+    public videoLayer = true;
     public playAnim: AnimationOptions = {path: '/assets/animations/pulsing_play_button.json'};
 
     private player: typeof YT;
