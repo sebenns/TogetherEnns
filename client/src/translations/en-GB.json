@@ -36,5 +36,7 @@
   "ROOM_SETTINGS_SUCCESS_OWNER_REQUEST_MESSAGE": "You have initiated your request. As far as the owner - as long as one exists - approves your request, you will be the new owner of this room.",
   "ROOM_SETTINGS_SUCCESS_OWNER_REQUEST_TITLE": "Finally successful...!",
   "ROOM_SETTINGS_SUCCESS_SYNC_VIDEO_TITLE" : "Synchronized!",
-  "ROOM_SETTINGS_SUCCESS_SYNC_VIDEO_MESSAGE" : "At least you are now up to date with the video :)."
+  "ROOM_SETTINGS_SUCCESS_SYNC_VIDEO_MESSAGE" : "At least you are now up to date with the video :).",
+  "ERROR_RATE_LIMIT_EXCEEDED_TITLE": "Too many commands...",
+  "ERROR_RATE_LIMIT_EXCEEDED_MESSAGE": "You have been limited in your abilities because your eagerness is beyond our systems. Try again in %s seconds."
 }

@@ -6,10 +6,16 @@ import {EVENTS} from '../events';
 import {VideoStateChangeEvent} from './VideoHandler.interfaces';
 import {Video, VideoState} from './Video';
 import {RoomEvent} from '../rooms/RoomListener';
+import {RateLimiterMemory, RateLimiterRes} from 'rate-limiter-flexible';
 
 export class VideoPlayerListener implements Listener
 {
     public readonly room: Room;
+    private rateLimiter = new RateLimiterMemory({
+        points       : 10,
+        duration     : 1,
+        blockDuration: 5,
+    });
 
     constructor(room: Room)
     {
@@ -72,15 +78,25 @@ export class VideoPlayerListener implements Listener
      * @param {VideoStateChangeEvent} stateChangeEvent
      * @payload {VideoStateChangeEvent} StateChangeEvent containing all information.
      */
-    private handlePlay(stateChangeEvent: VideoStateChangeEvent): void
+    private async handlePlay(stateChangeEvent: VideoStateChangeEvent): Promise<void>
     {
         const currVideo: Video = this.room.videoManager.getCurrentVideo();
         const client: Client = this.room.getClientBy(stateChangeEvent.initiator);
 
-        if (currVideo.state === VideoState.STARTED || !client) return;
-        currVideo.currentTime = stateChangeEvent.currentTime;
-        currVideo.start();
-        client.socket.broadcast.emit(EVENTS.VIDEO_PLAYER.CLIENT_STARTED_VIDEO, stateChangeEvent);
+        try
+        {
+            await this.rateLimiter.consume(client.id, 1);
+
+            if (currVideo.state === VideoState.STARTED || !client) return;
+            currVideo.currentTime = stateChangeEvent.currentTime;
+            currVideo.start();
+            client.socket.broadcast.emit(EVENTS.VIDEO_PLAYER.CLIENT_STARTED_VIDEO, stateChangeEvent);
+        }
+        catch (err)
+        {
+            if (err instanceof RateLimiterRes)
+                client.socket.emit(EVENTS.RATE_LIMIT.EXCEEDED, {retry: err?.msBeforeNext});
+        }
     }
 
     /**
@@ -88,15 +104,25 @@ export class VideoPlayerListener implements Listener
      * @param {VideoStateChangeEvent} stateChangeEvent provided by socket
      * @payload {VideoStateChangeEvent} StateChangeEvent containing all information.
      */
-    private handlePause(stateChangeEvent: VideoStateChangeEvent): void
+    private async handlePause(stateChangeEvent: VideoStateChangeEvent): Promise<void>
     {
         const currVideo: Video = this.room.videoManager.getCurrentVideo();
         const client: Client = this.room.getClientBy(stateChangeEvent.initiator);
 
-        if (currVideo.state === VideoState.STOPPED || !client) return;
-        currVideo.stop();
-        currVideo.currentTime = stateChangeEvent.currentTime;
-        client.socket.broadcast.emit(EVENTS.VIDEO_PLAYER.CLIENT_STOPPED_VIDEO, stateChangeEvent);
+        try
+        {
+            await this.rateLimiter.consume(client.id, 1);
+
+            if (currVideo.state === VideoState.STOPPED || !client) return;
+            currVideo.stop();
+            currVideo.currentTime = stateChangeEvent.currentTime;
+            client.socket.broadcast.emit(EVENTS.VIDEO_PLAYER.CLIENT_STOPPED_VIDEO, stateChangeEvent);
+        }
+        catch (err)
+        {
+            if (err instanceof RateLimiterRes)
+                client.socket.emit(EVENTS.RATE_LIMIT.EXCEEDED, {retry: err?.msBeforeNext});
+        }
     }
 
     /**

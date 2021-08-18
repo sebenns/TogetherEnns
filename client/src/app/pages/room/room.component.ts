@@ -84,6 +84,7 @@ export class RoomComponent implements OnInit, OnDestroy
         this.room.namespace.on(EVENTS.ROOM.CLIENT_REQUESTS_OWNER, this.handleRequestOwner.bind(this));
         this.room.namespace.on(EVENTS.ROOM.CLIENT_GRANTS_OWNER, this.handleGrantOwner.bind(this));
         this.room.namespace.on(EVENTS.ROOM.CLIENT_REFUSES_REQUEST, this.handleRefusesRequest.bind(this));
+        this.room.namespace.on(EVENTS.RATE_LIMIT.EXCEEDED, this.handleRateLimited.bind(this));
         this.room.namespace.on('disconnect', this.handleDisconnected.bind(this));
     }
 
@@ -154,5 +155,17 @@ export class RoomComponent implements OnInit, OnDestroy
         const clients: Client[] = [];
         clientList.forEach((c) => clients.push(new Client(c.name).setSocket(c.socketId).setData(c.data)));
         this.room.clients = clients;
+    }
+
+    private handleRateLimited(response: { retry: number }): void
+    {
+        this.alertService.simple = true;
+        console.error(`You have been rate limited for ${response.retry} ms.`);
+        this.alertService.error(
+            this.lang.get('ERROR_RATE_LIMIT_EXCEEDED_TITLE'),
+            this.lang.get('ERROR_RATE_LIMIT_EXCEEDED_MESSAGE', Math.ceil(response.retry / 1000)),
+            10
+        );
+        this.alertService.simple = false;
     }
 }

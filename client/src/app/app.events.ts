@@ -21,5 +21,8 @@ export const EVENTS = {
         CLIENT_STOPPED_VIDEO : 'client_stopped_video',
         CLIENT_FINISHED_VIDEO: 'client_finished_video',
         CLIENT_GET_VIDEO     : 'client_get_video',
+    },
+    RATE_LIMIT  : {
+        EXCEEDED: 'rate_limit_exceeded',
     }
 };
