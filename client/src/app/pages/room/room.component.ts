@@ -68,10 +68,10 @@ export class RoomComponent implements OnInit, OnDestroy
     public onOwnerChangeEvent(owner: Client): void
     {
         this.room.owner = owner;
-        this.alertService.info(
+        this.alertService.success(
             this.lang.get('ROOM_OWNER_HAS_CHANGED_TITLE'),
             this.lang.get('ROOM_OWNER_HAS_CHANGED_MESSAGE', this.room.owner.name),
-            5
+            10
         );
     }
 

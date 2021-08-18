@@ -153,4 +153,16 @@ export class AlertService
                 (toast as DialogToast).error.fn();
         }, timeOut * 1000);
     }
+
+    /**
+     * Finds and removes a toast from the main storage
+     *
+     * @param {Toast} toast Toast to find and to remove
+     */
+    remove(toast: Toast): void
+    {
+        const toastIndex: number = this.toasts.indexOf(toast);
+        if (toastIndex < 0) return;
+        this.toasts.splice(toastIndex, 1);
+    }
 }
