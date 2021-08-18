@@ -27,9 +27,14 @@
   "ROOM_SETTINGS_ERROR_MISSING_PERMISSIONS_TITLE": "Fehlende Berechtigung",
   "ROOM_SETTINGS_ERROR_OWNER_REQUEST_FLOOD_MESSAGE": "Du musst warten, bevor Du eine neue Übernahme starten kannst, Darling.",
   "ROOM_SETTINGS_ERROR_OWNER_REQUEST_FLOOD_TITLE": "Zu viele Anfragen...",
+  "ROOM_SETTINGS_ERROR_SYNC_VIDEO_FLOOD_TITLE": "Zu viele Anfragen...",
+  "ROOM_SETTINGS_ERROR_SYNC_VIDEO_FLOOD_MESSAGE": "Du musst warten, bevor Du erneut synchronisieren kannst.",
   "ROOM_SETTINGS_LOOP_VIDEO": "Loop Video",
+  "ROOM_SETTINGS_SYNC_VIDEO": "Sync Video",
   "ROOM_SETTINGS_OWNER_ONLY": "Only Host",
   "ROOM_SETTINGS_REQUEST_OWNER": "Übernahme anfordern",
   "ROOM_SETTINGS_SUCCESS_OWNER_REQUEST_MESSAGE": "Du hast deine Übernahme eingeleitet. Sofern der Besitzer - wenn es einen gibt - einverstanden ist, herrst Du über diesen Raum.",
-  "ROOM_SETTINGS_SUCCESS_OWNER_REQUEST_TITLE": "Endlich erfolgreich...!"
+  "ROOM_SETTINGS_SUCCESS_OWNER_REQUEST_TITLE": "Endlich erfolgreich...!",
+  "ROOM_SETTINGS_SUCCESS_SYNC_VIDEO_TITLE" : "Synchronisiert!",
+  "ROOM_SETTINGS_SUCCESS_SYNC_VIDEO_MESSAGE" : "Mindestens Du bist jetzt auf dem aktuellsten Stand des Videos :)."
 }

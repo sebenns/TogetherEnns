@@ -39,7 +39,6 @@ export class VideoPlayerComponent implements OnInit
     {
         this.player = new YT.Player('video-player', {
             playerVars: {
-                autoplay : 1,
                 rel      : 0,
                 disablekb: 0,
             },
@@ -49,7 +48,7 @@ export class VideoPlayerComponent implements OnInit
                 onPlaybackRateChange: this.handleClientRateEvent.bind(this),
             }
         });
-        console.log(this.player);
+        this.player.h.setAttribute('allow', 'autoplay');
     }
 
     // Handler which handles the player ready event
@@ -61,6 +60,7 @@ export class VideoPlayerComponent implements OnInit
             const {videoId, currentTime, state} = stateChangeEvent;
 
             this.player.loadVideoById(videoId, currentTime);
+            if (state === VideoState.STARTED) this.player.mute();
             this.reactOnVideoState(state);
             this.listenOnSocketEvents();
         });
@@ -77,7 +77,7 @@ export class VideoPlayerComponent implements OnInit
                 return this.handleClientPauseEvent();
             case YT.PlayerState.ENDED:
                 return this.handleClientPauseEvent(true);
-            case YT.PlayerState.CUED:
+            case YT.PlayerState.BUFFERING:
                 this.room.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_PLAYER_READY);
                 return;
         }
@@ -147,7 +147,7 @@ export class VideoPlayerComponent implements OnInit
             }
         );
 
-        this.room.namespace.on(EVENTS.VIDEO_PLAYER.CLIENT_SYNC_TIME,
+        this.room.namespace.on(EVENTS.VIDEO_PLAYER.CLIENT_SYNC_VIDEO,
             (stateChangeEvent: VideoStateChangeEvent) =>
             {
                 const {state} = stateChangeEvent;
@@ -159,9 +159,7 @@ export class VideoPlayerComponent implements OnInit
         this.room.namespace.on(EVENTS.VIDEO_PLAYER.CLIENT_CHANGED_SPEED,
             (stateChangeEvent: VideoStateChangeEvent) =>
             {
-                const {state, speed} = stateChangeEvent;
-
-                this.player.setPlaybackRate(speed);
+                const {state} = stateChangeEvent;
                 this.syncPlayer(stateChangeEvent);
                 this.reactOnVideoState(state);
             }
@@ -182,13 +180,8 @@ export class VideoPlayerComponent implements OnInit
     private reactOnVideoState(state: VideoState): void
     {
         if (state === VideoState.STOPPED || state === VideoState.ENDED)
-        {
             this.player.pauseVideo();
-        }
         else
-        {
-            this.player.mute();
             this.player.playVideo();
-        }
     }
 }

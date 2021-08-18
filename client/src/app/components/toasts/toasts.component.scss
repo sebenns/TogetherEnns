@@ -1,5 +1,9 @@
 @import '../../../styles/dark-theme';
 
+::ng-deep.toast-container {
+  z-index: 1000 !important;
+}
+
 .toast {
   .material-icons {
     font-size: 14pt;

@@ -24,7 +24,7 @@
     }
   }
 
-  &.enabled {
+  &.enabled, &:active {
     color: map_get(map_get($root, tints), 100) !important;
     background: map_get(map_get($root, tints), 40);
 

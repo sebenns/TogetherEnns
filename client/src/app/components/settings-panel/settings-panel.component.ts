@@ -5,6 +5,7 @@ import {Permission, PermLevel, Setting, SettingData} from './settings.interfaces
 import {LocalStorage} from '../../../utils/LocalStorage';
 import {AlertService} from '../../services/alert.service';
 import {RoomService} from '../../services/room.service';
+import {VideoEvent} from '../video-player/video-player.interface';
 
 @Component({
     selector   : 'app-settings-panel',
@@ -29,8 +30,18 @@ export class SettingsPanelComponent implements OnInit
             }
         },
         {
+            title: 'ROOM_SETTINGS_SYNC_VIDEO',
+            img  : 'sync',
+            value: false,
+            fn   : this.syncVideo.bind(this),
+            perm : {
+                set : PermLevel.All,
+                view: PermLevel.All
+            }
+        },
+        {
             title: 'ROOM_SETTINGS_LOOP_VIDEO',
-            img  : 'loop',
+            img  : 'all_inclusive',
             value: false,
             fn   : this.toggleSetting.bind(this),
             perm : {
@@ -70,6 +81,7 @@ export class SettingsPanelComponent implements OnInit
     public toolTips: any[] = [];
 
     private ownerRequestTimer = false;
+    private syncTimer = false;
 
     constructor(private alertService: AlertService, private room: RoomService) { }
 
@@ -135,10 +147,7 @@ export class SettingsPanelComponent implements OnInit
         }
 
         this.ownerRequestTimer = true;
-        setTimeout(() =>
-        {
-            this.ownerRequestTimer = false;
-        }, 15 * 1000);
+        setTimeout(() => this.ownerRequestTimer = false, 15 * 1000);
 
         if (this.room.namespace.id === this.room.owner.socketId) return;
         this.room.namespace.emit(EVENTS.ROOM.CLIENT_REQUESTS_OWNER);
@@ -150,12 +159,26 @@ export class SettingsPanelComponent implements OnInit
         );
     }
 
-    // Sends an alert if permissions are missing
-    private missingPermissionAlert(title: string): void
+    public syncVideo(): void
     {
-        this.alertService.error(
-            this.lang.get('ROOM_SETTINGS_ERROR_MISSING_PERMISSIONS_TITLE'),
-            this.lang.get('ROOM_SETTINGS_ERROR_MISSING_PERMISSIONS_MESSAGE', this.lang.get(title)),
+        if (this.syncTimer)
+        {
+            this.alertService.error(
+                this.lang.get('ROOM_SETTINGS_ERROR_SYNC_VIDEO_FLOOD_TITLE'),
+                this.lang.get('ROOM_SETTINGS_ERROR_SYNC_VIDEO_FLOOD_MESSAGE'),
+                5
+            );
+            return;
+        }
+
+        this.syncTimer = true;
+        setTimeout(() => this.syncTimer = false, 5 * 1000);
+        const payload: VideoEvent = {initiator: this.room.namespace.id, state: null};
+        this.room.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_SYNC_VIDEO, payload);
+
+        this.alertService.info(
+            this.lang.get('ROOM_SETTINGS_SUCCESS_SYNC_VIDEO_TITLE'),
+            this.lang.get('ROOM_SETTINGS_SUCCESS_SYNC_VIDEO_MESSAGE'),
             5
         );
     }
@@ -176,5 +199,15 @@ export class SettingsPanelComponent implements OnInit
             const setting = this.settings.find((s: Setting) => s.perm?.id === payload.id);
             if (setting) setting.value = payload.value;
         });
+    }
+
+    // Sends an alert if permissions are missing
+    private missingPermissionAlert(title: string): void
+    {
+        this.alertService.error(
+            this.lang.get('ROOM_SETTINGS_ERROR_MISSING_PERMISSIONS_TITLE'),
+            this.lang.get('ROOM_SETTINGS_ERROR_MISSING_PERMISSIONS_MESSAGE', this.lang.get(title)),
+            5
+        );
     }
 }

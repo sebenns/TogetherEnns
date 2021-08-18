@@ -29,7 +29,7 @@ export class VideoPlayerListener implements Listener
         socket.on(EVENTS.VIDEO_PLAYER.CLIENT_PLAYER_READY, () => this.handleReady(client));
         socket.on(EVENTS.VIDEO_PLAYER.CLIENT_STARTED_VIDEO, this.handlePlay.bind(this));
         socket.on(EVENTS.VIDEO_PLAYER.CLIENT_STOPPED_VIDEO, this.handlePause.bind(this));
-        socket.on(EVENTS.VIDEO_PLAYER.CLIENT_SYNC_TIME, this.handleSyncTime.bind(this));
+        socket.on(EVENTS.VIDEO_PLAYER.CLIENT_SYNC_VIDEO, this.handleSyncTime.bind(this));
         socket.on(EVENTS.VIDEO_PLAYER.CLIENT_CHANGED_SPEED, this.handleSpeedChange.bind(this));
         socket.on(EVENTS.VIDEO_PLAYER.CLIENT_FINISHED_VIDEO, this.handleFinish.bind(this));
     }
@@ -107,8 +107,9 @@ export class VideoPlayerListener implements Listener
     private handleSyncTime(stateChangeEvent: VideoStateChangeEvent): void
     {
         const currVideo: Video = this.room.videoManager.getCurrentVideo();
+        if (stateChangeEvent.state === null) stateChangeEvent.state = currVideo.state;
         stateChangeEvent.currentTime = currVideo.currentTime;
-        this.room.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_SYNC_TIME, stateChangeEvent);
+        this.room.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_SYNC_VIDEO, stateChangeEvent);
     }
 
     /**

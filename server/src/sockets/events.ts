@@ -15,7 +15,7 @@ export const EVENTS = {
     VIDEO_PLAYER: {
         CLIENT_PLAYER_READY  : 'client_player_ready',
         CLIENT_PROGRESS_VIDEO: 'client_progress_video',
-        CLIENT_SYNC_TIME     : 'client_updated_time',
+        CLIENT_SYNC_VIDEO    : 'client_updated_time',
         CLIENT_CHANGED_SPEED : 'client_changed_speed',
         CLIENT_STARTED_VIDEO : 'client_started_video',
         CLIENT_STOPPED_VIDEO : 'client_stopped_video',

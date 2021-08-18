@@ -18,11 +18,11 @@
   opacity: 1;
   transition: opacity 0.25s ease-in-out;
 }
-.list-group-item.enabled {
+.list-group-item.enabled, .list-group-item:active {
   color: white !important;
   background: #2f3337;
 }
-.list-group-item.enabled:hover {
+.list-group-item.enabled:hover, .list-group-item:active:hover {
   color: #d6d9dc !important;
 }
 .list-group-item .te-tooltip {

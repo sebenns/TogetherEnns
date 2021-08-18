@@ -16,7 +16,6 @@ export type RoomRequestData = {
 export class RoomService
 {
     public owner: Client = new Client(null);
-    public currClient: Client = new Client(null);
     public clients: Client[] = [];
     public namespace: Socket;
 

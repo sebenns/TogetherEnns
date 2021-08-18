@@ -27,9 +27,14 @@
   "ROOM_SETTINGS_ERROR_MISSING_PERMISSIONS_TITLE": "Missing Permissions",
   "ROOM_SETTINGS_ERROR_OWNER_REQUEST_FLOOD_MESSAGE": "You have to wait before you can start a new owner request, darling.",
   "ROOM_SETTINGS_ERROR_OWNER_REQUEST_FLOOD_TITLE": "Too many requests...",
+  "ROOM_SETTINGS_ERROR_SYNC_VIDEO_FLOOD_TITLE": "To many requests...",
+  "ROOM_SETTINGS_ERROR_SYNC_VIDEO_FLOOD_MESSAGE": "You have to wait before you can synchronize again.",
   "ROOM_SETTINGS_LOOP_VIDEO": "Loop Video",
+  "ROOM_SETTINGS_SYNC_VIDEO": "Sync Video",
   "ROOM_SETTINGS_OWNER_ONLY": "Only Host",
   "ROOM_SETTINGS_REQUEST_OWNER": "Request Owner",
   "ROOM_SETTINGS_SUCCESS_OWNER_REQUEST_MESSAGE": "You have initiated your request. As far as the owner - as long as one exists - approves your request, you will be the new owner of this room.",
-  "ROOM_SETTINGS_SUCCESS_OWNER_REQUEST_TITLE": "Finally successful...!"
+  "ROOM_SETTINGS_SUCCESS_OWNER_REQUEST_TITLE": "Finally successful...!",
+  "ROOM_SETTINGS_SUCCESS_SYNC_VIDEO_TITLE" : "Synchronized!",
+  "ROOM_SETTINGS_SUCCESS_SYNC_VIDEO_MESSAGE" : "At least you are now up to date with the video :)."
 }
