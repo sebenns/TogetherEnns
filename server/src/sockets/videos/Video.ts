@@ -32,10 +32,12 @@ export class Video
 
     public start(): void
     {
+        if (this.interval) clearInterval(this.interval);
+
         this.state = VideoState.STARTED;
         this.interval = setInterval(() =>
         {
-            this.currentTime += 1;
+            this.currentTime += this.speed;
         }, 1000);
     }
 

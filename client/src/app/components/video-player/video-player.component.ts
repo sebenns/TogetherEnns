@@ -139,54 +139,40 @@ export class VideoPlayerComponent implements OnInit
         this.room.namespace.on(EVENTS.VIDEO_PLAYER.CLIENT_STARTED_VIDEO,
             (stateChangeEvent: VideoStateChangeEvent) =>
             {
+                stateChangeEvent.state = VideoState.STARTED;
                 this.syncPlayer(stateChangeEvent);
-                this.player.playVideo();
             }
         );
 
         this.room.namespace.on(EVENTS.VIDEO_PLAYER.CLIENT_STOPPED_VIDEO,
             (stateChangeEvent: VideoStateChangeEvent) =>
             {
+                stateChangeEvent.state = VideoState.STOPPED;
                 this.syncPlayer(stateChangeEvent);
-                this.player.pauseVideo();
             }
         );
 
-        this.room.namespace.on(EVENTS.VIDEO_PLAYER.CLIENT_SYNC_VIDEO,
-            (stateChangeEvent: VideoStateChangeEvent) =>
-            {
-                const {state} = stateChangeEvent;
-                this.syncPlayer(stateChangeEvent);
-                this.reactOnVideoState(state);
-            }
-        );
-
-        this.room.namespace.on(EVENTS.VIDEO_PLAYER.CLIENT_CHANGED_SPEED,
-            (stateChangeEvent: VideoStateChangeEvent) =>
-            {
-                const {state} = stateChangeEvent;
-                this.syncPlayer(stateChangeEvent);
-                this.reactOnVideoState(state);
-            }
-        );
+        this.room.namespace.on(EVENTS.VIDEO_PLAYER.CLIENT_SYNC_VIDEO, this.syncPlayer.bind(this));
+        this.room.namespace.on(EVENTS.VIDEO_PLAYER.CLIENT_CHANGED_SPEED, this.syncPlayer.bind(this));
     }
 
     // Sync player settings with provided information
     private syncPlayer(stateChangeEvent: VideoStateChangeEvent): void
     {
-        const {currentTime, speed} = stateChangeEvent;
+        const {currentTime, speed, state} = stateChangeEvent;
         this.player.setPlaybackRate(speed);
+
         const playerTime: number = this.player.getCurrentTime();
-        if (playerTime > currentTime - SYNC_DELAY && playerTime < currentTime + SYNC_DELAY) return;
-        this.player.seekTo(currentTime, true);
+        if (playerTime < currentTime - SYNC_DELAY || playerTime > currentTime + SYNC_DELAY)
+            this.player.seekTo(currentTime, true);
+
+        this.reactOnVideoState(state);
     }
 
     // React on videoState for handling multiple state variations
     private reactOnVideoState(state: VideoState): void
     {
-        if (state === VideoState.STOPPED || state === VideoState.ENDED)
-            this.player.pauseVideo();
-        else
-            this.player.playVideo();
+        if (state === VideoState.STOPPED || state === VideoState.ENDED) this.player.pauseVideo();
+        else this.player.playVideo();
     }
 }
