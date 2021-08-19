@@ -16,6 +16,7 @@ import {ClientSettingsComponent} from './components/client-settings/client-setti
 import {VideoManagerComponent} from './components/video-manager/video-manager.component';
 import {ClientListComponent} from './components/client-list/client-list.component';
 import {NavbarComponent} from './components/navbar/navbar.component';
+import {FormsModule} from '@angular/forms';
 
 export const playerFactory = () => player;
 
@@ -33,11 +34,12 @@ export const playerFactory = () => player;
         ClientListComponent,
         NavbarComponent,
     ],
-    imports     : [
+    imports: [
         BrowserModule,
         HttpClientModule,
         AppRoutingModule,
-        LottieModule.forRoot({player: playerFactory})
+        LottieModule.forRoot({player: playerFactory}),
+        FormsModule
     ],
     providers   : [],
     bootstrap   : [AppComponent]

@@ -4,7 +4,7 @@ import {Socket} from 'socket.io';
 import {Client} from '../clients/Client';
 import {EVENTS} from '../events';
 import {VideoStateChangeEvent} from './VideoHandler.interfaces';
-import {Video, VideoState} from './Video';
+import {Video, VideoState, YTVideo} from './Video';
 import {RoomEvent} from '../rooms/RoomListener';
 import {RateLimiterMemory, RateLimiterRes} from 'rate-limiter-flexible';
 import {Permission} from '../settings/Setting';
@@ -48,9 +48,9 @@ export class VideoPlayerListener implements Listener
      */
     private handleGetVideo(client: Client): void
     {
-        const currVideo: Video = this.room.videoManager.getCurrentVideo();
+        const currVideo: YTVideo = this.room.videoManager.getCurrentVideo() as YTVideo;
         const stateChangeEvent: VideoStateChangeEvent = {
-            videoId    : currVideo.id,
+            videoId    : currVideo.youtubeId,
             initiator  : client.socket.id,
             currentTime: currVideo.currentTime,
             speed      : currVideo.speed,

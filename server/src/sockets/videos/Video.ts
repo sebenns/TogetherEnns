@@ -12,17 +12,16 @@ export enum VideoState
 export class Video
 {
     public readonly id: string;
-    public startTime: number = 0;
     public currentTime: number = 0;
     public speed: number = 1;
     public state: VideoState = VideoState.STOPPED;
 
     private interval: any;
 
-    constructor(id: string = null, startTime: number = 0)
+    constructor(startTime: number = 0)
     {
-        this.id = id ?? uuidv4();
-        this.startTime = startTime;
+        this.id = uuidv4();
+        this.currentTime = startTime;
     }
 
     public equals(video: Video): boolean
@@ -77,7 +76,12 @@ export class YTVideo extends Video
 
     constructor(youtubeId: string, startTime: number = 0)
     {
-        super(youtubeId, startTime);
+        super(startTime);
         this.youtubeId = Util.replaceSpecialChars(youtubeId, SpecialChar.html);
+    }
+
+    public equals(video: Video): boolean
+    {
+        return super.equals(video) && this.youtubeId === this.youtubeId;
     }
 }

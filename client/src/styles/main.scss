@@ -20,6 +20,11 @@ body {
   color: map_get(map_get($root, tints), 100);
   border: 1px solid map_get(map_get($root, accent), 20);
 
+  &.disabled, &:disabled {
+    background-color: map_get(map_get($root, accent), 30) !important;
+    border: 1px solid map_get(map_get($root, accent), 20) !important;
+  }
+
   &:hover {
     background-color: map_get(map_get($root, accent), 20);
     border: 1px solid map_get(map_get($root, accent), 20);

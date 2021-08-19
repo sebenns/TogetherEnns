@@ -3,27 +3,89 @@ import {AnimationOptions} from 'ngx-lottie';
 import {AnimationItem} from 'lottie-web';
 import {LangManager, Languages} from '../../../utils/LangManager';
 import {LocalStorage} from '../../../utils/LocalStorage';
+import {YouTubeURLParser} from '@iktakahiro/youtube-url-parser';
+import {RoomService} from '../../services/room.service';
+import {EVENTS} from '../../app.events';
+import {AlertService} from '../../services/alert.service';
 
 @Component({
-  selector: 'app-navbar',
-  templateUrl: './navbar.component.html',
-  styleUrls: ['./navbar.component.scss']
+    selector   : 'app-navbar',
+    templateUrl: './navbar.component.html',
+    styleUrls  : ['./navbar.component.scss']
 })
-export class NavbarComponent {
+export class NavbarComponent
+{
 
-  public playAnim: AnimationOptions = {path: '/assets/animations/play_button.json'};
-  public playItem: AnimationItem;
+    public playAnim: AnimationOptions = {path: '/assets/animations/play_button.json'};
+    public playItem: AnimationItem;
 
-  public lang = LangManager;
-  public availLang = Object.values(Languages);
-  private langStorage = new LocalStorage('language');
+    public youTubeUrl: string = '';
+    public isYouTubeUrlValid = false;
 
-  constructor() { }
+    public lang = LangManager;
+    public availLang = Object.values(Languages);
+    private langStorage = new LocalStorage('language');
 
-  // EventHandler for changing the language
-  public changeLanguage(langCode: Languages): void
-  {
-    this.langStorage.setItems(langCode);
-    this.lang.setLanguage(langCode);
-  }
+    constructor(private room: RoomService, private alert: AlertService) { }
+
+    // EventHandler for changing the language
+    public changeLanguage(langCode: Languages): void
+    {
+        this.langStorage.setItems(langCode);
+        this.lang.setLanguage(langCode);
+    }
+
+    // Checks the validity of the set YouTube Url
+    public checkYouTubeValidity(): void
+    {
+        const parser = new YouTubeURLParser(this.youTubeUrl);
+        this.isYouTubeUrlValid = parser.isValid();
+    }
+
+    // Adds video to the playlist of the current room
+    public onAddToPlaylist(): void
+    {
+        const payload = this.parseVideoInformation();
+        if (!payload) return;
+        this.room.namespace.emit(EVENTS.VIDEO_MANAGER.ADD_TO_PLAYLIST, payload);
+
+        this.youTubeUrl = "";
+        this.isYouTubeUrlValid = false;
+
+        this.alert.info(
+            this.lang.get('PLAYLIST_VIDEO_ADDED_TITLE'),
+            this.lang.get('PLAYLIST_VIDEO_ADDED_MESSAGE'),
+            10
+        );
+    }
+
+    // Sets the as current playing
+    public onPlayVideo(): void
+    {
+        const payload = this.parseVideoInformation();
+        if (!payload) return;
+        this.room.namespace.emit(EVENTS.VIDEO_MANAGER.LOAD_NEXT_VIDEO, payload);
+
+        this.youTubeUrl = "";
+        this.isYouTubeUrlValid = false;
+
+        this.alert.info(
+            this.lang.get('PLAYLIST_VIDEO_STARTED_FROM_SEARCH_TITLE'),
+            this.lang.get('PLAYLIST_VIDEO_STARTED_FROM_SEARCH_MESSAGE'),
+            10
+        )
+    }
+
+    // Parses video information and returns an object containing necessary info
+    private parseVideoInformation(): { videoId: string, currentTime: number }
+    {
+        const parser = new YouTubeURLParser(this.youTubeUrl);
+        if (!parser.isValid()) return null;
+
+        const info: { videoId: string, currentTime: number } = {videoId: '', currentTime: 0};
+        info.videoId = parser.getId();
+        info.currentTime = parser.getStartAtSecond() ?? 0;
+
+        return info;
+    }
 }
