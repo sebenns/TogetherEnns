@@ -10,6 +10,32 @@
   width: 60px;
 }
 
+.youtube-input {
+  width: 40%;
+  max-width: 40%;
+  max-height: 30px;
+}
+.youtube-input .input-group {
+  max-height: 30px;
+}
+.youtube-input .input-group input {
+  padding: 5px 15px;
+  max-height: inherit;
+  background: #212427;
+  border: 1px solid #0c0d0e;
+  color: white;
+  transition: all 0.3s ease-in-out;
+}
+.youtube-input .input-group input:focus {
+  background: #171a1c;
+  box-shadow: inset 0 -1px 0 #212427;
+}
+.youtube-input .input-group button {
+  max-width: 50px;
+  max-height: inherit;
+  padding: 0 12px;
+}
+
 .language-switcher :first-child {
   border-top-left-radius: 5px;
   border-bottom-left-radius: 5px;
@@ -21,17 +47,17 @@
   border-left: none !important;
 }
 .language-switcher .language {
-  background: #282c2f;
+  background: #5b001f;
   transition: all 0.3s ease-in-out;
-  border: 2px solid #474d53;
+  border: 2px solid #8e0031;
   padding: 1px 15px;
 }
 .language-switcher .language:hover {
-  background: #474d53;
+  background: #8e0031;
   transition: background-color 0.3s ease-in-out;
 }
 .language-switcher .active {
-  background: #474d53;
+  background: #8e0031;
   transition: all 0.3s ease-in-out;
 }
 .language-switcher .active:hover {

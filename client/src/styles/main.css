@@ -233,6 +233,10 @@ body {
   color: white;
   border: 1px solid #8e0031;
 }
+.btn-primary.disabled, .btn-primary:disabled {
+  background-color: #c10042 !important;
+  border: 1px solid #8e0031 !important;
+}
 .btn-primary:hover {
   background-color: #8e0031;
   border: 1px solid #8e0031;

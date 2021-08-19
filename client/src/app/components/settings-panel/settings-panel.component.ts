@@ -153,7 +153,7 @@ export class SettingsPanelComponent implements OnInit
         if (this.room.namespace.id === this.room.owner.socketId) return;
         this.room.namespace.emit(EVENTS.ROOM.CLIENT_REQUESTS_OWNER);
 
-        this.alertService.success(
+        this.alertService.info(
             this.lang.get('ROOM_SETTINGS_SUCCESS_OWNER_REQUEST_TITLE'),
             this.lang.get('ROOM_SETTINGS_SUCCESS_OWNER_REQUEST_MESSAGE'),
             15

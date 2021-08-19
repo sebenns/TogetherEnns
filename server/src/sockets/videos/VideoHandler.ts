@@ -1,6 +1,6 @@
 import {Video, YTVideo} from './Video';
 
-const DEFAULT_VIDEO = 'zTTtd6bnhFs';
+const DEFAULT_VIDEO = 'a6Ky684jczg';
 
 export class VideoHandler
 {
@@ -28,8 +28,8 @@ export class VideoHandler
     // Swaps the position of a video with the position of another video
     public swapVideosInPlaylist(videoId: string, swapVideoId: string): void
     {
-        const pos: number = this.playlist.findIndex((v: Video) => v.equals(new Video(videoId)));
-        const swapTo: number = this.playlist.findIndex((v: Video) => v.equals(new Video(swapVideoId)));
+        const pos: number = this.playlist.findIndex((v: Video) => v.id === videoId);
+        const swapTo: number = this.playlist.findIndex((v: Video) => v.id === swapVideoId);
 
         const temp: Video = this.playlist[pos];
         this.playlist[pos] = this.playlist[swapTo];
@@ -39,7 +39,7 @@ export class VideoHandler
     // Removes provided videoId from current playlist
     public removeVideoFromPlaylist(videoId: string): boolean
     {
-        const videoToRemove: number = this.playlist.findIndex((v: Video) => v.equals(new Video(videoId)));
+        const videoToRemove: number = this.playlist.findIndex((v: Video) => v.id === videoId);
         if (videoToRemove < 0) return false;
         this.playlist.slice(videoToRemove, 1);
         return true;
@@ -67,6 +67,21 @@ export class VideoHandler
         return this.playlist[0];
     }
 
+    // Sets the current video and moves the old to the history
+    public setCurrentVideo(video: Video): void
+    {
+        if (this.playlist.length === 0)
+        {
+            this.playlist.push(video);
+        }
+        else
+        {
+            const lastVideo: Video = this.playlist[0];
+            this.playlist[0] = video;
+            this.addVideoToHistory(lastVideo);
+        }
+    }
+
     // Returns the next video, adds it to history and removes it from currentPlaylist
     public getNextVideo(): Video
     {
@@ -84,7 +99,7 @@ export class VideoHandler
     public getVideoFromHistory(videoId: string): Video
     {
         if (this.history.length === 0) return this.getCurrentVideo();
-        return this.history.find((v: Video) => v.equals(new Video(videoId)));
+        return this.history.find((v: Video) => v.id === videoId);
     }
 
     // Shuffles the current playlist

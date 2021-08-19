@@ -51,7 +51,7 @@ export class VideoPlayerComponent implements OnInit
                 onPlaybackRateChange: this.handleClientRateEvent.bind(this),
             }
         });
-        this.player.h.setAttribute('allow', 'autoplay');
+        this.player.getIframe().setAttribute('allow', 'autoplay');
         this.room.player = this.player;
     }
 
@@ -149,6 +149,15 @@ export class VideoPlayerComponent implements OnInit
             {
                 stateChangeEvent.state = VideoState.STOPPED;
                 this.syncPlayer(stateChangeEvent);
+            }
+        );
+
+        this.room.namespace.on(EVENTS.VIDEO_MANAGER.LOAD_NEXT_VIDEO,
+            (stateChangeEvent: VideoStateChangeEvent) =>
+            {
+                const {videoId, currentTime, state} = stateChangeEvent;
+                this.player.loadVideoById(videoId, currentTime);
+                this.reactOnVideoState(state);
             }
         );
 
