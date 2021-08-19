@@ -19,7 +19,7 @@ export class NavbarComponent
     public playAnim: AnimationOptions = {path: '/assets/animations/play_button.json'};
     public playItem: AnimationItem;
 
-    public youTubeUrl: string = '';
+    public youTubeUrl = '';
     public isYouTubeUrlValid = false;
 
     public lang = LangManager;
@@ -49,7 +49,7 @@ export class NavbarComponent
         if (!payload) return;
         this.room.namespace.emit(EVENTS.VIDEO_MANAGER.ADD_TO_PLAYLIST, payload);
 
-        this.youTubeUrl = "";
+        this.youTubeUrl = '';
         this.isYouTubeUrlValid = false;
 
         this.alert.info(
@@ -66,23 +66,23 @@ export class NavbarComponent
         if (!payload) return;
         this.room.namespace.emit(EVENTS.VIDEO_MANAGER.LOAD_NEXT_VIDEO, payload);
 
-        this.youTubeUrl = "";
+        this.youTubeUrl = '';
         this.isYouTubeUrlValid = false;
 
         this.alert.info(
             this.lang.get('PLAYLIST_VIDEO_STARTED_FROM_SEARCH_TITLE'),
             this.lang.get('PLAYLIST_VIDEO_STARTED_FROM_SEARCH_MESSAGE'),
             10
-        )
+        );
     }
 
     // Parses video information and returns an object containing necessary info
-    private parseVideoInformation(): { videoId: string, currentTime: number }
+    private parseVideoInformation(): { videoId: string; currentTime: number }
     {
         const parser = new YouTubeURLParser(this.youTubeUrl);
         if (!parser.isValid()) return null;
 
-        const info: { videoId: string, currentTime: number } = {videoId: '', currentTime: 0};
+        const info: { videoId: string; currentTime: number } = {videoId: '', currentTime: 0};
         info.videoId = parser.getId();
         info.currentTime = parser.getStartAtSecond() ?? 0;
 
