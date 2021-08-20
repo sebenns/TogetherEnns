@@ -15,7 +15,8 @@ export class Room
     public settings: Setting[] = [
         new Setting(Permission.OnlyOwner, false),
         new Setting(Permission.BlockRequestOwner, false),
-        new Setting(Permission.LoopVideo, false)
+        new Setting(Permission.LoopVideo, false),
+        new Setting(Permission.AutoPilot, false),
     ];
     public videoManager: VideoHandler = new VideoHandler();
 

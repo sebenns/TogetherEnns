@@ -23,11 +23,11 @@ export const EVENTS = {
         CLIENT_GET_VIDEO     : 'client_get_video',
     },
     VIDEO_MANAGER: {
-        LOAD_NEXT_VIDEO     : 'load_next_video',
-        LOAD_PREVIOUS_VIDEO : 'load_prev_video',
-        ADD_TO_PLAYLIST     : 'add_to_playlist',
-        REMOVE_FROM_PLAYLIST: 'remove_from_playlist',
-        SWAP_VIDEO_POSITIONS: 'swap_video_positions'
+        MANAGER_GET_PLAYLIST        : 'manager_get_playlist',
+        MANAGER_LOAD_NEXT_VIDEO     : 'manager_load_next_video',
+        MANAGER_ADD_TO_PLAYLIST     : 'manager_add_to_playlist',
+        MANAGER_REMOVE_FROM_PLAYLIST: 'manager_remove_from_playlist',
+        MANAGER_SWAP_VIDEO_POSITIONS: 'manager_swap_video_positions'
     },
     RATE_LIMIT   : {
         EXCEEDED: 'rate_limit_exceeded',

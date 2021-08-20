@@ -76,7 +76,7 @@
     transition: all 0.3s ease-in-out;
 
     &:hover {
-      background: map_get(map_get($root, tints), 50);
+      background: map_get(map_get($root, accent), 20);
     }
   }
 

@@ -3,8 +3,13 @@ import {Room} from '../rooms/Room';
 import {Socket} from 'socket.io';
 import {Client} from '../clients/Client';
 import {EVENTS} from '../events';
-import {VideoStateChangeEvent} from './VideoHandler.interfaces';
-import {YTVideo} from './Video';
+import {VideoEvent, VideoStateChangeEvent} from './VideoHandler.interfaces';
+import {Video, YTVideo} from './Video';
+
+interface VideoManagerEvent
+{
+    playlist?: Video[]
+}
 
 export class VideoManagerListener implements Listener
 {
@@ -20,24 +25,66 @@ export class VideoManagerListener implements Listener
         const client = new Client(socket.request['session'].id).setSocket(socket);
         client.setName(socket.request['session'].client?.name);
 
-        socket.on(EVENTS.VIDEO_MANAGER.LOAD_NEXT_VIDEO, this.handleNextVideo.bind(this));
+        socket.on(EVENTS.VIDEO_MANAGER.MANAGER_LOAD_NEXT_VIDEO, this.handleNextVideo.bind(this));
+        socket.on(EVENTS.VIDEO_MANAGER.MANAGER_ADD_TO_PLAYLIST, this.handleAddToPlaylist.bind(this));
+        socket.on(EVENTS.VIDEO_MANAGER.MANAGER_REMOVE_FROM_PLAYLIST, this.handleRemoveFromPlaylist.bind(this));
+        socket.on(EVENTS.VIDEO_MANAGER.MANAGER_GET_PLAYLIST, this.handleEmitPlaylist.bind(this));
     }
 
     /**
-     * Emits an VIDEO_MANAGER_NEXT_VIDEO event to all connected clients providing the next video
+     * Emits an MANAGER_LOAD_NEXT_VIDEO event to all connected clients providing the next video
+     * Emits an MANAGER_GET_PLAYLIST event after removing the provided video from playlist
      * @param {VideoStateChangeEvent} videoEvent containing information about the next video
      * @payload {VideoStateChangeEvent} StateChangeEvent with all information
      */
-    private handleNextVideo(videoEvent: VideoStateChangeEvent)
+    private handleNextVideo(videoEvent: VideoStateChangeEvent): void
     {
-        const {videoId, currentTime} = videoEvent;
-        if (videoId === undefined || currentTime === undefined) return;
+        const {videoId, currentTime, id} = videoEvent;
 
         const video: YTVideo = new YTVideo(videoId, currentTime);
         videoEvent.state = video.state;
         videoEvent.speed = video.speed;
         this.room.videoManager.setCurrentVideo(video);
+        if (id) this.room.videoManager.removeVideoFromPlaylist(id);
+        this.handleEmitPlaylist();
 
-        this.room.namespace.emit(EVENTS.VIDEO_MANAGER.LOAD_NEXT_VIDEO, videoEvent);
+        this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_LOAD_NEXT_VIDEO, videoEvent);
+    }
+
+    /**
+     * Emits an MANAGER_GET_PLAYLIST event to update client-side playlists afterwards and stores the added video in playlist
+     * @param {VideoStateChangeEvent} videoEvent containing information about the video to add
+     */
+    private handleAddToPlaylist(videoEvent: VideoStateChangeEvent): void
+    {
+        const {videoId, currentTime} = videoEvent;
+        if (videoId === undefined || currentTime === undefined) return;
+
+        const video: YTVideo = new YTVideo(videoId, currentTime);
+        this.room.videoManager.addVideoToPlaylist(video);
+        this.handleEmitPlaylist();
+    }
+
+    /**
+     * Emits an MANAGER_GET_PLAYLIST event after removing the provided video from playlist
+     * @param {VideoEvent} videoEvent containing information about the video to remove
+     */
+    private handleRemoveFromPlaylist(videoEvent: VideoEvent): void
+    {
+        const {id} = videoEvent;
+        if (id === undefined) return;
+
+        this.room.videoManager.removeVideoFromPlaylist(id);
+        this.handleEmitPlaylist();
+    }
+
+    /**
+     * Emits an MANAGER_GET_PLAYLIST to all connected clients containing the current playlistIds
+     * @payload {VideoManagerEvent} VideoManagerEvent with all videoManager relevant information
+     */
+    private handleEmitPlaylist(): void
+    {
+        const payload: VideoManagerEvent = {playlist: this.room.videoManager.playlist};
+        this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_GET_PLAYLIST, payload);
     }
 }

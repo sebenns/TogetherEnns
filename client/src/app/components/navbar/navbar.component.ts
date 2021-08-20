@@ -47,7 +47,7 @@ export class NavbarComponent
     {
         const payload = this.parseVideoInformation();
         if (!payload) return;
-        this.room.namespace.emit(EVENTS.VIDEO_MANAGER.ADD_TO_PLAYLIST, payload);
+        this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_ADD_TO_PLAYLIST, payload);
 
         this.youTubeUrl = '';
         this.isYouTubeUrlValid = false;
@@ -64,7 +64,7 @@ export class NavbarComponent
     {
         const payload = this.parseVideoInformation();
         if (!payload) return;
-        this.room.namespace.emit(EVENTS.VIDEO_MANAGER.LOAD_NEXT_VIDEO, payload);
+        this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_LOAD_NEXT_VIDEO, payload);
 
         this.youTubeUrl = '';
         this.isYouTubeUrlValid = false;

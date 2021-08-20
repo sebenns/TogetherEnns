@@ -17,6 +17,7 @@ import {VideoManagerComponent} from './components/video-manager/video-manager.co
 import {ClientListComponent} from './components/client-list/client-list.component';
 import {NavbarComponent} from './components/navbar/navbar.component';
 import {FormsModule} from '@angular/forms';
+import {VideoWidgetComponent} from './components/video-widget/video-widget.component';
 
 export const playerFactory = () => player;
 
@@ -33,6 +34,7 @@ export const playerFactory = () => player;
         VideoManagerComponent,
         ClientListComponent,
         NavbarComponent,
+        VideoWidgetComponent,
     ],
     imports: [
         BrowserModule,

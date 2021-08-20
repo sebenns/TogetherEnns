@@ -176,6 +176,7 @@ export class VideoPlayerListener implements Listener
         const currVideo: Video = this.room.videoManager.getCurrentVideo();
         const client: Client = this.room.getClientBy(stateChangeEvent.initiator);
 
+        // Loops the video
         if (this.room.checkSetting(Permission.LoopVideo))
         {
             currVideo.reset();
@@ -186,7 +187,20 @@ export class VideoPlayerListener implements Listener
         }
 
         if (currVideo.state === VideoState.ENDED || !client) return;
-        client.socket.broadcast.emit(EVENTS.VIDEO_PLAYER.CLIENT_FINISHED_VIDEO);
         currVideo.finish();
+
+        // Check if a new video is waiting in the playlist
+        const video: YTVideo = this.room.videoManager.getNextVideo() as YTVideo;
+        const playlist: Video[] = this.room.videoManager.playlist;
+        if (!video) return;
+        const payload: VideoStateChangeEvent = {
+            videoId    : video.youtubeId,
+            currentTime: video.currentTime,
+            speed      : video.speed,
+            state      : video.state,
+            initiator  : stateChangeEvent.initiator
+        };
+        this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_LOAD_NEXT_VIDEO, payload);
+        this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_GET_PLAYLIST, {playlist});
     }
 }
