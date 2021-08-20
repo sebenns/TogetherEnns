@@ -36,6 +36,27 @@ body {
   }
 }
 
+.btn-secondary {
+  background-color: map_get(map_get($root, tints), 40);
+  color: map_get(map_get($root, tints), 100);
+  border: 1px solid map_get(map_get($root, tints), 50);
+
+  &.disabled, &:disabled {
+    background-color: map_get(map_get($root, tints), 40) !important;
+    border: 1px solid map_get(map_get($root, tints), 50) !important;
+  }
+
+  &:hover {
+    background-color: map_get(map_get($root, tints), 50);
+    border: 1px solid map_get(map_get($root, tints), 60);
+  }
+
+  &:focus, :active {
+    background-color: map_get(map_get($root, tints), 50);
+    border: 1px solid map_get(map_get($root, tints), 60);
+  }
+}
+
 .bg-dark {
   background: map_get(map_get($root, tints), 40) !important;
 }

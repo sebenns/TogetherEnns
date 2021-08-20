@@ -246,6 +246,24 @@ body {
   border: 1px solid #8e0031;
 }
 
+.btn-secondary {
+  background-color: #2f3337;
+  color: white;
+  border: 1px solid #474d53;
+}
+.btn-secondary.disabled, .btn-secondary:disabled {
+  background-color: #2f3337 !important;
+  border: 1px solid #474d53 !important;
+}
+.btn-secondary:hover {
+  background-color: #474d53;
+  border: 1px solid #535960;
+}
+.btn-secondary:focus, .btn-secondary :active {
+  background-color: #474d53;
+  border: 1px solid #535960;
+}
+
 .bg-dark {
   background: #2f3337 !important;
 }

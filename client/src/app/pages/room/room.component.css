@@ -21,16 +21,11 @@
   z-index: 1;
 }
 
-.chat {
-  min-width: inherit;
-  max-width: inherit;
-}
 .chat .bg-dark {
   background: #212427 !important;
 }
 .chat .position-fixed {
-  min-width: 100%;
-  max-width: 100%;
+  width: inherit !important;
 }
 
 .list-group-item {

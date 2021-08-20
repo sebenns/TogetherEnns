@@ -61,6 +61,7 @@ export class VideoPlayerComponent implements OnInit
         this.room.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_GET_VIDEO);
         this.room.namespace.on(EVENTS.VIDEO_PLAYER.CLIENT_GET_VIDEO, (stateChangeEvent: VideoStateChangeEvent) =>
         {
+            this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_GET_PLAYLIST);
             const {videoId, currentTime, state} = stateChangeEvent;
 
             this.player.loadVideoById(videoId, currentTime);
@@ -152,7 +153,7 @@ export class VideoPlayerComponent implements OnInit
             }
         );
 
-        this.room.namespace.on(EVENTS.VIDEO_MANAGER.LOAD_NEXT_VIDEO,
+        this.room.namespace.on(EVENTS.VIDEO_MANAGER.MANAGER_LOAD_NEXT_VIDEO,
             (stateChangeEvent: VideoStateChangeEvent) =>
             {
                 const {videoId, currentTime, state} = stateChangeEvent;

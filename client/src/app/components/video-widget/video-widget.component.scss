@@ -1,0 +1,121 @@
+@import '../../../styles/dark-theme';
+@import "../../../../node_modules/bootstrap/scss/functions";
+@import "../../../../node_modules/bootstrap/scss/variables";
+@import "../../../../node_modules/bootstrap/scss/mixins/_breakpoints";
+
+.video-overview {
+  position: relative;
+
+  .material-icons {
+    font-size: 10pt;
+  }
+
+  .animation {
+    min-width: 100%;
+  }
+
+  .img-thumbnail {
+    background-color: map_get(map_get($root, accent), 0);
+    border-color: map_get(map_get($root, accent), 10);
+    border-width: 4px;
+    box-shadow: 0 -1px 10 map_get(map_get($root, tints), 20);
+  }
+
+  img {
+    min-width: 100%;
+  }
+
+  .btn-primary {
+    background-color: map_get(map_get($root, accent), 20) !important;
+    color: map_get(map_get($root, tints), 100);
+    transition: all .3s ease-in-out;
+
+    &:hover {
+      background-color: map_get(map_get($root, accent), 25) !important;
+    }
+
+    &:active {
+      background-color: map_get(map_get($root, accent), 30) !important;
+    }
+
+    &:disabled, &.disabled
+    {
+      background-color: map_get(map_get($root, accent), 10) !important;
+      border-color: map_get(map_get($root, accent), 0) !important;
+      opacity: 1;
+    }
+
+    span {
+      background: transparent !important;
+
+      &:active {
+        border: 0 !important;
+        background: transparent !important;
+      }
+    }
+  }
+
+  .small-widget-icon {
+    position: absolute;
+    min-width: 20px !important;
+    max-width: 20px !important;
+    min-height: 20px !important;
+    max-height: 20px !important;
+    padding: 0 !important;
+
+    span {
+      font-size: 7pt !important;
+      vertical-align: 5px;
+    }
+  }
+
+  .delete {
+    top: -5px;
+    right: 0;
+  }
+
+  .external {
+    top: -5px;
+    right: 27px;
+  }
+
+  .left {
+    position: absolute;
+    left: -5px;
+    top: 50%;
+    transform: translate(0, -50%);
+  }
+
+  .right {
+    position: absolute;
+    right: -5px;
+    top: 50%;
+    transform: translate(0, -50%);
+  }
+
+  .bottom {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translate(-50%, 0);
+  }
+
+  .play-btn {
+    max-width: 70px !important;
+    min-width: 70px !important;
+  }
+
+  button {
+    max-height: 50%;
+    text-align: center;
+    box-shadow: 0 -1px 5px map_get(map_get($root, accent), 10);
+    padding: 0 8px !important;
+    max-width: 30px !important;
+  }
+}
+
+.video-manager-panel {
+  button {
+    min-width: 55px !important;
+  }
+}

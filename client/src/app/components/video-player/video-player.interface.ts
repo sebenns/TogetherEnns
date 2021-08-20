@@ -8,7 +8,7 @@ export enum VideoState
 
 export interface VideoEvent
 {
-    uid?: string;
+    id?: string;
     videoId?: string;
     initiator: string;
     state: VideoState;

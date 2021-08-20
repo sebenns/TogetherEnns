@@ -1,11 +1,12 @@
 import {Video, YTVideo} from './Video';
 
-const DEFAULT_VIDEO = 'a6Ky684jczg';
+const DEFAULT_VIDEO = 'ZMBKz0Qsgmk';
 
 export class VideoHandler
 {
     public playlist: Video[];
     public history: Video[];
+    public currentVideo: Video;
 
     constructor()
     {
@@ -41,7 +42,7 @@ export class VideoHandler
     {
         const videoToRemove: number = this.playlist.findIndex((v: Video) => v.id === videoId);
         if (videoToRemove < 0) return false;
-        this.playlist.slice(videoToRemove, 1);
+        this.playlist.splice(videoToRemove, 1);
         return true;
     }
 
@@ -60,39 +61,43 @@ export class VideoHandler
     // Returns the current video
     public getCurrentVideo(): Video
     {
-        if (this.playlist.length === 0)
+        if (!this.currentVideo)
         {
-            this.playlist.push(new YTVideo(DEFAULT_VIDEO));
+            if (this.playlist.length === 0)
+            {
+                this.currentVideo = new YTVideo(DEFAULT_VIDEO);
+            }
+            else
+            {
+                this.getNextVideo();
+            }
         }
-        return this.playlist[0];
+        return this.currentVideo;
     }
 
     // Sets the current video and moves the old to the history
     public setCurrentVideo(video: Video): void
     {
-        if (this.playlist.length === 0)
+        if (!this.currentVideo)
         {
-            this.playlist.push(video);
+            this.currentVideo = video;
         }
         else
         {
-            const lastVideo: Video = this.playlist[0];
-            this.playlist[0] = video;
-            this.addVideoToHistory(lastVideo);
+            this.addVideoToHistory(this.currentVideo);
+            this.currentVideo = video;
         }
     }
 
     // Returns the next video, adds it to history and removes it from currentPlaylist
     public getNextVideo(): Video
     {
-        if (this.playlist.length < 1) return this.getCurrentVideo();
-        const nextVideo: Video = this.playlist[1];
-        const lastVideo: Video = this.playlist[0];
+        if (this.playlist.length < 1) return;
+        if (this.currentVideo) this.addVideoToHistory(this.currentVideo);
+        this.currentVideo = this.playlist[0];
+        this.removeVideoFromPlaylist(this.playlist[0].id);
 
-        this.removeVideoFromPlaylist(lastVideo.id);
-        this.addVideoToHistory(lastVideo);
-
-        return nextVideo;
+        return this.getCurrentVideo();
     }
 
     // Returns a video from the current history

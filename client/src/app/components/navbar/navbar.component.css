@@ -61,7 +61,7 @@
   transition: all 0.3s ease-in-out;
 }
 .language-switcher .active:hover {
-  background: #474d53;
+  background: #8e0031;
 }
 .language-switcher span {
   font-size: 10pt;
