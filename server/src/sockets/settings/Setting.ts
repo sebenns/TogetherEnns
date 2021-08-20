@@ -3,6 +3,7 @@ export enum Permission
     OnlyOwner,
     BlockRequestOwner,
     LoopVideo,
+    AutoPilot,
 }
 
 export class Setting

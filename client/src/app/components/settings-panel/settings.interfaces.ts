@@ -10,6 +10,7 @@ export enum Permission
     OnlyOwner,
     BlockRequestOwner,
     LoopVideo,
+    AutoPilot,
 }
 
 export interface Setting

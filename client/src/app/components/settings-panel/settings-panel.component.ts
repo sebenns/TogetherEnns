@@ -51,6 +51,17 @@ export class SettingsPanelComponent implements OnInit
             }
         },
         {
+            title: 'ROOM_SETTINGS_AUTOPLAY_VIDEO',
+            img  : 'snowmobile',
+            value: false,
+            fn   : this.toggleSetting.bind(this),
+            perm : {
+                id  : Permission.AutoPilot,
+                set : PermLevel.OnlyOwner,
+                view: PermLevel.All
+            }
+        },
+        {
             title: 'ROOM_SETTINGS_REQUEST_OWNER',
             img  : 'outlined_flag',
             fn   : this.requestOwner.bind(this),
