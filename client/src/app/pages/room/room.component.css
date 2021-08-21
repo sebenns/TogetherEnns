@@ -21,10 +21,10 @@
   z-index: 1;
 }
 
-.chat .bg-dark {
+.sidePanel .bg-dark {
   background: #212427 !important;
 }
-.chat .position-fixed {
+.sidePanel .position-fixed {
   width: inherit !important;
 }
 

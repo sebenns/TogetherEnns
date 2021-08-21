@@ -18,7 +18,6 @@ import {RoomService} from '../../services/room.service';
 export class RoomComponent implements OnInit, OnDestroy
 {
     public lang = LangManager;
-
     private readonly oldTitle: string;
 
     constructor(private route: ActivatedRoute, private router: Router, private alertService: AlertService,
@@ -157,6 +156,7 @@ export class RoomComponent implements OnInit, OnDestroy
         this.room.clients = clients;
     }
 
+    // Handles rate limitations in the room
     private handleRateLimited(response: { retry: number }): void
     {
         this.alertService.simple = true;

@@ -1,6 +1,6 @@
 import {Video, YTVideo} from './Video';
 
-const DEFAULT_VIDEO = 'ZMBKz0Qsgmk';
+const DEFAULT_VIDEO = 'ZKbnv5cdIUc';
 
 export class VideoHandler
 {
