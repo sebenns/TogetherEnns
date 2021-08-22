@@ -4,7 +4,7 @@ import {Socket} from 'socket.io';
 import {Client} from '../clients/Client';
 import {EVENTS} from '../events';
 import {VideoStateChangeEvent} from './VideoHandler.interfaces';
-import {Video, VideoState} from './Video';
+import {Video, VideoState, YTVideo} from './Video';
 import {RoomEvent} from '../rooms/RoomListener';
 import {RateLimiterMemory, RateLimiterRes} from 'rate-limiter-flexible';
 import {Permission} from '../settings/Setting';
@@ -48,9 +48,9 @@ export class VideoPlayerListener implements Listener
      */
     private handleGetVideo(client: Client): void
     {
-        const currVideo: Video = this.room.videoManager.getCurrentVideo();
+        const currVideo: YTVideo = this.room.videoManager.getCurrentVideo() as YTVideo;
         const stateChangeEvent: VideoStateChangeEvent = {
-            videoId    : currVideo.id,
+            videoId    : currVideo.youtubeId,
             initiator  : client.socket.id,
             currentTime: currVideo.currentTime,
             speed      : currVideo.speed,
@@ -176,8 +176,31 @@ export class VideoPlayerListener implements Listener
         const currVideo: Video = this.room.videoManager.getCurrentVideo();
         const client: Client = this.room.getClientBy(stateChangeEvent.initiator);
 
+        // Loops the video
+        if (this.room.checkSetting(Permission.LoopVideo))
+        {
+            currVideo.reset();
+            currVideo.start();
+            stateChangeEvent.currentTime = currVideo.currentTime;
+            this.room.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_STARTED_VIDEO, stateChangeEvent);
+            return;
+        }
+
         if (currVideo.state === VideoState.ENDED || !client) return;
-        client.socket.broadcast.emit(EVENTS.VIDEO_PLAYER.CLIENT_FINISHED_VIDEO);
         currVideo.finish();
+
+        // Check if a new video is waiting in the playlist
+        const video: YTVideo = this.room.videoManager.getNextVideo() as YTVideo;
+        const playlist: Video[] = this.room.videoManager.playlist;
+        if (!video) return;
+        const payload: VideoStateChangeEvent = {
+            videoId    : video.youtubeId,
+            currentTime: video.currentTime,
+            speed      : video.speed,
+            state      : video.state,
+            initiator  : stateChangeEvent.initiator
+        };
+        this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_LOAD_NEXT_VIDEO, payload);
+        this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_GET_PLAYLIST, {playlist});
     }
 }

@@ -1,0 +1,96 @@
+.video-overview {
+  position: relative;
+}
+.video-overview .material-icons {
+  font-size: 10pt;
+}
+.video-overview .animation {
+  min-width: 100%;
+}
+.video-overview .img-thumbnail {
+  background-color: #28000e;
+  border-color: #5b001f;
+  border-width: 4px;
+  box-shadow: 0 -1px 10 #212427;
+}
+.video-overview img {
+  min-width: 100%;
+}
+.video-overview .btn-primary {
+  background-color: #8e0031 !important;
+  color: white;
+  transition: all 0.3s ease-in-out;
+}
+.video-overview .btn-primary:hover {
+  background-color: #a2003b !important;
+}
+.video-overview .btn-primary:active {
+  background-color: #c10042 !important;
+}
+.video-overview .btn-primary:disabled, .video-overview .btn-primary.disabled {
+  background-color: #5b001f !important;
+  border-color: #28000e !important;
+  opacity: 1;
+}
+.video-overview .btn-primary span {
+  background: transparent !important;
+}
+.video-overview .btn-primary span:active {
+  border: 0 !important;
+  background: transparent !important;
+}
+.video-overview .small-widget-icon {
+  position: absolute;
+  min-width: 20px !important;
+  max-width: 20px !important;
+  min-height: 20px !important;
+  max-height: 20px !important;
+  padding: 0 !important;
+}
+.video-overview .small-widget-icon span {
+  font-size: 7pt !important;
+  vertical-align: 5px;
+}
+.video-overview .delete {
+  top: -5px;
+  right: 0;
+}
+.video-overview .external {
+  top: -5px;
+  right: 27px;
+}
+.video-overview .left {
+  position: absolute;
+  left: -5px;
+  top: 50%;
+  transform: translate(0, -50%);
+}
+.video-overview .right {
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  transform: translate(0, -50%);
+}
+.video-overview .bottom {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translate(-50%, 0);
+}
+.video-overview .play-btn {
+  max-width: 70px !important;
+  min-width: 70px !important;
+}
+.video-overview button {
+  max-height: 50%;
+  text-align: center;
+  box-shadow: 0 -1px 5px #5b001f;
+  padding: 0 8px !important;
+  max-width: 30px !important;
+}
+
+.video-manager-panel button {
+  min-width: 55px !important;
+}
+
+/*# sourceMappingURL=video-widget.component.css.map */

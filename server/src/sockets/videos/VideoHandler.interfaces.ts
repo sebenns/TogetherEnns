@@ -2,6 +2,7 @@ import {VideoState} from './Video';
 
 export interface VideoEvent
 {
+    id?: string;
     videoId?: string;
     initiator: string;
     state: VideoState;

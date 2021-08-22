@@ -3,6 +3,7 @@ import {EVENTS} from '../../app.events';
 import {VideoState, VideoStateChangeEvent} from './video-player.interface';
 import {RoomService} from '../../services/room.service';
 import {AnimationOptions} from 'ngx-lottie';
+import {Permission} from '../settings-panel/settings.interfaces';
 
 declare const YT;
 
@@ -51,7 +52,7 @@ export class VideoPlayerComponent implements OnInit
                 onPlaybackRateChange: this.handleClientRateEvent.bind(this),
             }
         });
-        this.player.h.setAttribute('allow', 'autoplay');
+        this.player.getIframe().setAttribute('allow', 'autoplay');
         this.room.player = this.player;
     }
 
@@ -61,10 +62,11 @@ export class VideoPlayerComponent implements OnInit
         this.room.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_GET_VIDEO);
         this.room.namespace.on(EVENTS.VIDEO_PLAYER.CLIENT_GET_VIDEO, (stateChangeEvent: VideoStateChangeEvent) =>
         {
+            this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_GET_PLAYLIST);
             const {videoId, currentTime, state} = stateChangeEvent;
 
             this.player.loadVideoById(videoId, currentTime);
-            this.reactOnVideoState(state);
+            this.reactOnVideoState(this.room.checkSetting(Permission.AutoPilot) ? VideoState.STARTED : state);
             this.listenOnSocketEvents();
         });
     }
@@ -149,6 +151,15 @@ export class VideoPlayerComponent implements OnInit
             {
                 stateChangeEvent.state = VideoState.STOPPED;
                 this.syncPlayer(stateChangeEvent);
+            }
+        );
+
+        this.room.namespace.on(EVENTS.VIDEO_MANAGER.MANAGER_LOAD_NEXT_VIDEO,
+            (stateChangeEvent: VideoStateChangeEvent) =>
+            {
+                const {videoId, currentTime, state} = stateChangeEvent;
+                this.player.loadVideoById(videoId, currentTime);
+                this.reactOnVideoState(this.room.checkSetting(Permission.AutoPilot) ? VideoState.STARTED : state);
             }
         );
 

@@ -12,7 +12,7 @@ export class Toast
         this.msg = msg;
     }
 
-    public isEqual(toast: Toast)
+    public isEqual(toast: Toast): boolean
     {
         return this.msg === toast.msg &&
             this.title === toast.title &&

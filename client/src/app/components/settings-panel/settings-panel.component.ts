@@ -51,6 +51,17 @@ export class SettingsPanelComponent implements OnInit
             }
         },
         {
+            title: 'ROOM_SETTINGS_AUTOPLAY_VIDEO',
+            img  : 'snowmobile',
+            value: false,
+            fn   : this.toggleSetting.bind(this),
+            perm : {
+                id  : Permission.AutoPilot,
+                set : PermLevel.OnlyOwner,
+                view: PermLevel.All
+            }
+        },
+        {
             title: 'ROOM_SETTINGS_REQUEST_OWNER',
             img  : 'outlined_flag',
             fn   : this.requestOwner.bind(this),
@@ -153,7 +164,7 @@ export class SettingsPanelComponent implements OnInit
         if (this.room.namespace.id === this.room.owner.socketId) return;
         this.room.namespace.emit(EVENTS.ROOM.CLIENT_REQUESTS_OWNER);
 
-        this.alertService.success(
+        this.alertService.info(
             this.lang.get('ROOM_SETTINGS_SUCCESS_OWNER_REQUEST_TITLE'),
             this.lang.get('ROOM_SETTINGS_SUCCESS_OWNER_REQUEST_MESSAGE'),
             15

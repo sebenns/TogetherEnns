@@ -29,17 +29,13 @@
   z-index: 1;
 }
 
-.chat {
-  min-width: inherit;
-  max-width: inherit;
-
+.sidePanel {
   .bg-dark {
     background: map_get(map_get($root, tints), 20) !important;
   }
 
   .position-fixed {
-    min-width: 100%;
-    max-width: 100%;
+    width: inherit !important;
   }
 }
 
