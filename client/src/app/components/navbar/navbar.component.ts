@@ -3,7 +3,7 @@ import {AnimationOptions} from 'ngx-lottie';
 import {AnimationItem} from 'lottie-web';
 import {LangManager, Languages} from '../../../utils/LangManager';
 import {LocalStorage} from '../../../utils/LocalStorage';
-import {YouTubeURLParser} from '@iktakahiro/youtube-url-parser';
+import {YouTubeParser} from '../../../utils/YouTubeParser';
 import {RoomService} from '../../services/room.service';
 import {EVENTS} from '../../app.events';
 import {AlertService} from '../../services/alert.service';
@@ -38,7 +38,7 @@ export class NavbarComponent
     // Checks the validity of the set YouTube Url
     public checkYouTubeValidity(): void
     {
-        const parser = new YouTubeURLParser(this.youTubeUrl);
+        const parser = new YouTubeParser(this.youTubeUrl);
         this.isYouTubeUrlValid = parser.isValid();
     }
 
@@ -79,7 +79,7 @@ export class NavbarComponent
     // Parses video information and returns an object containing necessary info
     private parseVideoInformation(): { videoId: string; currentTime: number }
     {
-        const parser = new YouTubeURLParser(this.youTubeUrl);
+        const parser = new YouTubeParser(this.youTubeUrl);
         if (!parser.isValid()) return null;
 
         const info: { videoId: string; currentTime: number } = {videoId: '', currentTime: 0};
