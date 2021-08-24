@@ -18,7 +18,7 @@ export class YouTubeParser {
     /** The regex for identifying a valid id used by youtube. */
     public static readonly regexValidId = /^(?<id>[a-zA-Z0-9_-]{11})$/;
     /** The regex for identifying a valid starting information used by youtube. */
-    public static readonly regexValidStartAt = /^((?<hVal>\d+)h)?((?<mVal>\d+)m)?((?<sVal>\d+)s)?$/;
+    public static readonly regexValidStartAt = /^((?<hVal>\d+)h)?((?<mVal>\d+)m)?((?<sVal>\d+)s?)?$/;
 
     /** A helper anchor element for parsing the url. */
     private parsedURL: HTMLAnchorElement;
@@ -56,7 +56,7 @@ export class YouTubeParser {
         const queryParams = new URLSearchParams(parsedURL.search.substring(1));
 
         //Search for the id in the pathname (youtu.be), if not, then try query params (youtube).
-        let id = YouTubeParser.regexValidPathname.exec(parsedURL.pathname)?.groups?.id;
+        let id = YouTubeParser.regexValidPathname.exec(parsedURL.pathname)?.groups?.id ?? null;
         if (id === null) {
             id = YouTubeParser.regexValidId.exec(queryParams.get('v'))?.groups?.id;
         }
@@ -80,7 +80,7 @@ export class YouTubeParser {
         const queryParams = new URLSearchParams(parsedURL.search.substring(1));
 
         // Get the point to start the video at out of the url parameters.
-        const startAt = YouTubeParser.regexValidStartAt.exec(queryParams.get('t'));
+        const startAt = YouTubeParser.regexValidStartAt.exec(queryParams.get('t')) ?? null;
         if (startAt !== null) {
             const foundGroups = startAt.groups;
 
@@ -168,18 +168,14 @@ export class YouTubeParser {
     /**
      * Checks whether the current youtube url is valid.
      *
-     * @returns true, iff the url is valid.
+     * @returns true, if the url is valid.
      */
      public isValid(): boolean {
         if (!YouTubeParser.regexValidHost.test(this.parsedURL.hostname)) {
             return false;
         }
 
-        if (this.id === null) {
-            return false;
-        }
-
-        return true;
+        return !!this.id;
     }
 
     /**
@@ -188,7 +184,7 @@ export class YouTubeParser {
      * @returns the seconds at which the video should start or null if not valid.
      */
     public getStartAtSecond(): number | null {
-        if (!this.isValid()) {
+        if (!this.isValid() || !this.startAtInfo) {
             return null;
         }
 
@@ -223,13 +219,13 @@ export class YouTubeParser {
         const queryParams = new URLSearchParams(this.queryString);
 
         //Search for the id in the pathname (youtu.be), if not, then try query params (youtube).
-        this.id = YouTubeParser.regexValidPathname.exec(this.parsedURL.pathname)?.groups?.id;
+        this.id = YouTubeParser.regexValidPathname.exec(this.parsedURL.pathname)?.groups?.id ?? null;
         if (this.id === null) {
             this.id = YouTubeParser.regexValidId.exec(queryParams.get('v'))?.groups?.id;
         }
 
         // Get the point to start the video at out of the url parameters.
-        const startAt = YouTubeParser.regexValidStartAt.exec(queryParams.get('t'));
+        const startAt = YouTubeParser.regexValidStartAt.exec(queryParams.get('t')) ?? null;
         if (startAt !== null) {
             const foundGroups = startAt.groups;
 
