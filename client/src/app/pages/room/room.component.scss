@@ -29,7 +29,7 @@
   z-index: 1;
 }
 
-.chat {
+.sidePanel {
   .bg-dark {
     background: map_get(map_get($root, tints), 20) !important;
   }
