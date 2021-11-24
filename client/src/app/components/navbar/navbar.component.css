@@ -47,21 +47,21 @@
   border-left: none !important;
 }
 .language-switcher .language {
-  background: #5b001f;
+  background: #8e0031;
   transition: all 0.3s ease-in-out;
-  border: 2px solid #8e0031;
+  border: 2px solid #5b001f;
   padding: 1px 15px;
 }
 .language-switcher .language:hover {
-  background: #8e0031;
+  background: #5b001f;
   transition: background-color 0.3s ease-in-out;
 }
 .language-switcher .active {
-  background: #8e0031;
+  background: #5b001f;
   transition: all 0.3s ease-in-out;
 }
 .language-switcher .active:hover {
-  background: #8e0031;
+  background: #5b001f;
 }
 .language-switcher span {
   font-size: 10pt;

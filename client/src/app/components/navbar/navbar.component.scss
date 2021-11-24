@@ -60,23 +60,23 @@
   }
 
   .language {
-    background: map_get(map_get($root, accent), 10);
+    background: map_get(map_get($root, accent), 20);
     transition: all 0.3s ease-in-out;
-    border: 2px solid map_get(map_get($root, accent), 20);
+    border: 2px solid map_get(map_get($root, accent), 10);
     padding: 1px 15px;
 
     &:hover {
-      background: map_get(map_get($root, accent), 20);
+      background: map_get(map_get($root, accent), 10);
       transition: background-color 0.3s ease-in-out;
     }
   }
 
   .active {
-    background: map_get(map_get($root, accent), 20);
+    background: map_get(map_get($root, accent), 10);
     transition: all 0.3s ease-in-out;
 
     &:hover {
-      background: map_get(map_get($root, accent), 20);
+      background: map_get(map_get($root, accent), 10);
     }
   }
 

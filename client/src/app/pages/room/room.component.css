@@ -34,4 +34,30 @@
   border: none !important;
 }
 
+.room-widgets {
+  min-height: 100%;
+  height: 100%;
+  border: 1px solid #5b001f;
+}
+
+.nav-pills .nav-item {
+  cursor: pointer;
+}
+.nav-pills .nav-item span {
+  border-radius: 0 !important;
+  border: 1px solid #5b001f;
+  opacity: 0.5;
+  transition: all 0.3s ease-in-out;
+  background-color: #5b001f;
+}
+.nav-pills .nav-item span.active {
+  opacity: 0.75;
+}
+.nav-pills .nav-item:hover span {
+  opacity: 0.75;
+}
+.nav-pills i {
+  font-size: 14pt;
+}
+
 /*# sourceMappingURL=room.component.css.map */

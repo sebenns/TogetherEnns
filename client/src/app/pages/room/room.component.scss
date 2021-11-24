@@ -44,3 +44,37 @@
   color: map_get(map_get($root, tints), 100) !important;
   border: none !important;
 }
+
+.room-widgets {
+  min-height: 100%;
+  height: 100%;
+  border: 1px solid map_get(map_get($root, accent), 10);
+}
+
+.nav-pills {
+  .nav-item {
+    cursor: pointer;
+
+    span {
+      border-radius: 0 !important;
+      border: 1px solid map_get(map_get($root, accent), 10);
+      opacity: 0.5;
+      transition: all 0.3s ease-in-out;
+      background-color: map_get(map_get($root, accent), 10);
+
+      &.active {
+        opacity: 0.75;
+      }
+    }
+
+    &:hover {
+      span {
+        opacity: 0.75;
+      }
+    }
+  }
+
+  i {
+    font-size: 14pt;
+  }
+}

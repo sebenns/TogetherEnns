@@ -10,11 +10,39 @@
         <div class="col video-manager">
             <app-video-manager></app-video-manager>
         </div>
-        <div class="d-none d-lg-flex col-lg-3 col-xl-2 ps-0 pe-0 sidePanel">
-            <div class="bg-dark position-fixed min-vh-100 w-auto">
+        <div class="d-none d-lg-flex col-lg-3 col-xl-3 col-xxl-2 ps-0 pe-0 sidePanel">
+            <div class="bg-dark position-fixed min-vh-100 w-auto d-flex flex-column">
                 <app-video-widget></app-video-widget>
-                <app-client-list></app-client-list>
-                <app-chat></app-chat>
+                <div class="room-widgets mx-4 flex-grow-1">
+                    <ul class="nav nav-pills nav-fill">
+                        <li class="nav-item" (click)="selectedContainer = container.CHAT">
+                        <span class="nav-link" [class.active]="selectedContainer === container.CHAT">
+                            <i class="material-icons d-block">chat</i>
+                        </span>
+                        </li>
+                        <li class="nav-item" (click)="selectedContainer = container.CLIENTS">
+                        <span class="nav-link" [class.active]="selectedContainer === container.CLIENTS">
+                            <i class="material-icons d-block">people</i>
+                        </span>
+                        </li>
+                        <li class="nav-item" (click)="selectedContainer = container.PLAYLIST">
+                        <span class="nav-link" [class.active]="selectedContainer === container.PLAYLIST">
+                              <i class="material-icons d-block">queue</i>
+                        </span>
+                        </li>
+                    </ul>
+                    <div class="content-container">
+                        <ng-container *ngIf="selectedContainer === container.CHAT">
+                            <app-chat></app-chat>
+                        </ng-container>
+                        <ng-container *ngIf="selectedContainer === container.CLIENTS">
+                            <app-client-list></app-client-list>
+                        </ng-container>
+                        <ng-container *ngIf="selectedContainer === container.PLAYLIST">
+                            playlist
+                        </ng-container>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

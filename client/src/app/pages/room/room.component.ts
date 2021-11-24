@@ -10,6 +10,13 @@ import {DialogCallbacks} from '../../interfaces/Toast';
 import {Title} from '@angular/platform-browser';
 import {RoomService} from '../../services/room.service';
 
+enum Container
+{
+    CHAT,
+    CLIENTS,
+    PLAYLIST,
+}
+
 @Component({
     selector   : 'app-room',
     templateUrl: './room.component.html',
@@ -17,6 +24,9 @@ import {RoomService} from '../../services/room.service';
 })
 export class RoomComponent implements OnInit, OnDestroy
 {
+    public selectedContainer: Container = Container.CHAT;
+    public container = Container;
+
     public lang = LangManager;
     private readonly oldTitle: string;
 
