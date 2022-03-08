@@ -7,7 +7,6 @@ import {AppComponent} from './app.component';
 import {HomeComponent} from './pages/home/home.component';
 import {RoomComponent} from './pages/room/room.component';
 import {VideoPlayerComponent} from './components/video-player/video-player.component';
-import {ChatComponent} from './components/chat/chat.component';
 import {LottieModule} from 'ngx-lottie';
 import {HttpClientModule} from '@angular/common/http';
 import {ToastsComponent} from './components/toasts/toasts.component';
@@ -27,7 +26,6 @@ export const playerFactory = () => player;
         HomeComponent,
         RoomComponent,
         VideoPlayerComponent,
-        ChatComponent,
         ToastsComponent,
         SettingsPanelComponent,
         ClientSettingsComponent,
