@@ -21,7 +21,7 @@ export class SettingsPanelComponent implements OnInit
         {
             title    : 'ROOM_SETTINGS_OWNER_ONLY',
             img      : 'voice_over_off',
-            activeImg: "record_voice_over",
+            activeImg: 'record_voice_over',
             value    : false,
             fn       : this.toggleSetting.bind(this),
             perm     : {

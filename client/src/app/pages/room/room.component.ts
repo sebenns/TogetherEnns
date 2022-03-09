@@ -18,7 +18,7 @@ import {RoomService} from '../../services/room.service';
 export class RoomComponent implements OnInit, OnDestroy
 {
     public lang = LangManager;
-    public toggleClientList: boolean = true;
+    public toggleClientList = true;
     private readonly oldTitle: string;
 
     constructor(private route: ActivatedRoute, private router: Router, private alertService: AlertService,
