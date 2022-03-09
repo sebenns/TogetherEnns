@@ -13,8 +13,27 @@
         <div class="d-none d-lg-flex col-lg-3 col-xl-3 col-xxl-2 ps-0 pe-0 sidePanel">
             <div class="bg-dark position-fixed min-vh-100 w-auto d-flex flex-column">
                 <app-video-widget></app-video-widget>
-                <app-client-list></app-client-list>
+
+                <div class="floating-client-list" [class.active]="toggleClientList">
+                    <div class="header-bar row justify-content-around pointer"
+                         (click)="toggleClientList = !toggleClientList">
+                        <div class="col-2 pt-1 text-start">
+                            <span class="material-icons">groups</span>
+                        </div>
+                        <div class="col-6 pt-1 text-center">
+                            {{lang.get("ROOM_CLIENT_LIST_TITLE")}}
+                        </div>
+                        <div class="col-2 pt-1 text-end">
+                            <span class="material-icons-outlined">{{toggleClientList ? 'keyboard_arrow_down' : 'keyboard_arrow_up'}}</span>
+                        </div>
+                    </div>
+                    <div class="client-list-content">
+                        <app-client-list></app-client-list>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </div>
+
+

@@ -78,3 +78,43 @@
     font-size: 14pt;
   }
 }
+
+.floating-client-list {
+  position: absolute;
+  bottom: 48px;
+  right: 0;
+  height: 40px;
+  width: 100%;
+
+  border-top: 1px solid map_get(map_get($root, tints), 0);
+  background: map_get(map_get($root, accent), 10);
+  transition: height .3s ease-in-out, background-color .3s ease-out;
+
+  &.active {
+    height: 300px;
+  }
+
+  &:hover {
+    background: map_get(map_get($root, accent), 20);
+
+    .client-list-content {
+      border-left: 10px solid map_get(map_get($root, accent), 20);
+    }
+  }
+
+  .client-list-content {
+    background: map_get(map_get($root, tints), 10);
+    border-left: 10px solid map_get(map_get($root, accent), 10);
+    padding: 10px 0 0 10px;
+    height: 100%;
+    overflow-y: scroll;
+    transition: border-left-color .3s ease-out;
+
+    -ms-overflow-style: none; // IE & Edge
+    scrollbar-width: none; // Firefox
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}

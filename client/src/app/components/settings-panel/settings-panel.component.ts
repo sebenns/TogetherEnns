@@ -101,7 +101,7 @@ export class SettingsPanelComponent implements OnInit
 
     ngOnInit(): void
     {
-        this.room.settings = this.settings;
+        this.room.settingsChange.next(this.settings);
         this.listenOnEvents();
     }
 

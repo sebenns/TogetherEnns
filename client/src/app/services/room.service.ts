@@ -5,6 +5,7 @@ import {LangManager} from '../../utils/LangManager';
 import {Client} from '../interfaces/Client';
 import {Socket} from 'socket.io-client';
 import {Permission, Setting} from '../components/settings-panel/settings.interfaces';
+import {Subject} from 'rxjs';
 
 declare const YT;
 
@@ -22,12 +23,20 @@ export class RoomService
     public clients: Client[] = [];
     public settings: Setting[] = [];
 
+    public ownerChange: Subject<Client> = new Subject<Client>();
+    public clientsChange: Subject<Client[]> = new Subject<Client[]>();
+    public settingsChange: Subject<Setting[]> = new Subject<Setting[]>();
+
     public player: typeof YT;
     public namespace: Socket;
 
     private lang = LangManager;
 
-    constructor(private http: HttpClient, private alertService: AlertService) {}
+    constructor(private http: HttpClient, private alertService: AlertService) {
+        this.ownerChange.subscribe((val) => this.owner = val);
+        this.clientsChange.subscribe((val) => this.clients = val);
+        this.settingsChange.subscribe((val) => this.settings = val);
+    }
 
     /**
      * Creates a room with provided RoomCreationData

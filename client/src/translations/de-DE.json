@@ -26,6 +26,7 @@
   "PLAYLIST_VIDEO_ADDED_TITLE": "Video zur Playlist hinzugefügt!",
   "PLAYLIST_VIDEO_STARTED_FROM_SEARCH_MESSAGE": "Du hast ein neues zauberhaftes Video hinzugefügt. Gut gemacht!",
   "PLAYLIST_VIDEO_STARTED_FROM_SEARCH_TITLE": "Neues Video geladen!",
+  "ROOM_CLIENT_LIST_TITLE": "v i e w e r",
   "ROOM_OWNER_DIALOG_REQUEST_ACCEPT": "Klar, sicher!",
   "ROOM_OWNER_DIALOG_REQUEST_DECLINE": "Nein..?!",
   "ROOM_OWNER_DIALOG_REQUEST_MESSAGE": "Jemand - %s - fragt nach deinen Besitzrechten. Möchtest Du sie %s übergeben?",

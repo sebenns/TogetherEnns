@@ -18,10 +18,11 @@ import {RoomService} from '../../services/room.service';
 export class RoomComponent implements OnInit, OnDestroy
 {
     public lang = LangManager;
+    public toggleClientList: boolean = true;
     private readonly oldTitle: string;
 
     constructor(private route: ActivatedRoute, private router: Router, private alertService: AlertService,
-                private titleService: Title, private room: RoomService)
+                private titleService: Title, public room: RoomService)
     {
         this.oldTitle = this.titleService.getTitle();
     }
@@ -66,7 +67,7 @@ export class RoomComponent implements OnInit, OnDestroy
     // EventHandler for an OwnerChangeEvent
     public onOwnerChangeEvent(owner: Client): void
     {
-        this.room.owner = owner;
+        this.room.ownerChange.next(owner);
         this.alertService.success(
             this.lang.get('ROOM_OWNER_HAS_CHANGED_TITLE'),
             this.lang.get('ROOM_OWNER_HAS_CHANGED_MESSAGE', this.room.owner.name),
@@ -91,7 +92,7 @@ export class RoomComponent implements OnInit, OnDestroy
     private handleClientChange(payload: RoomEvent): void
     {
         this.setClientList(payload.clientList);
-        this.room.owner = new Client(payload.owner?.name).setSocket(payload.owner?.socketId);
+        this.room.ownerChange.next(new Client(payload.owner?.name).setSocket(payload.owner?.socketId));
     }
 
     // EventHandler for requesting owner
@@ -153,7 +154,7 @@ export class RoomComponent implements OnInit, OnDestroy
     {
         const clients: Client[] = [];
         clientList.forEach((c) => clients.push(new Client(c.name).setSocket(c.socketId).setData(c.data)));
-        this.room.clients = clients;
+        this.room.clientsChange.next(clients);
     }
 
     // Handles rate limitations in the room
