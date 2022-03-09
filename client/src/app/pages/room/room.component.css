@@ -73,19 +73,11 @@
 .floating-client-list.active {
   height: 300px;
 }
-.floating-client-list:hover {
-  background: #8e0031;
-}
-.floating-client-list:hover .client-list-content {
-  border-left: 10px solid #8e0031;
-}
 .floating-client-list .client-list-content {
   background: #171a1c;
   border-left: 10px solid #5b001f;
-  padding: 10px 0 0 10px;
   height: 100%;
   overflow-y: scroll;
-  transition: border-left-color 0.3s ease-out;
   -ms-overflow-style: none;
   scrollbar-width: none;
 }

@@ -1,5 +1,14 @@
 <div class="client-list">
-    <span class="d-block" *ngFor="let client of clientList">
-        {{client.name}}
-    </span>
+    <ul class="list-group">
+        <li class="list-group-item list-group-item-action" *ngFor="let client of clientList">
+            <div class="row">
+                <div class="col-1 me-2">
+                    <span class="material-icons" *ngIf="client.socketId === owner.socketId">record_voice_over</span>
+                </div>
+                <div class="col">
+                    {{client.name}}
+                </div>
+            </div>
+        </li>
+    </ul>
 </div>

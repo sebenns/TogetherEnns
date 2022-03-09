@@ -1,7 +1,6 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {RoomService} from '../../services/room.service';
 import {Client} from '../../interfaces/Client';
-import {io} from 'socket.io-client';
 
 @Component({
     selector   : 'app-client-list',
@@ -20,9 +19,15 @@ export class ClientListComponent implements OnInit, OnDestroy
     public ngOnInit(): void
     {
         this.room.clientsChange.subscribe((clientList: Client[]) => this.clientList = clientList);
-        this.room.ownerChange.subscribe((owner: Client) => this.owner = owner);
 
-        console.log(io);
+        // Sort owner to top on every value change of owner
+        this.room.ownerChange.subscribe((owner: Client) =>
+        {
+            this.owner = owner
+            this.clientList.sort((a: Client, b: Client) =>
+                a.socketId === owner.socketId ? -1 : b.socketId === owner.socketId ? 1 : 0
+            )
+        });
     }
 
     public ngOnDestroy()
