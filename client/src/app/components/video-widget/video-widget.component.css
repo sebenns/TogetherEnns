@@ -31,11 +31,11 @@
   opacity: 1;
 }
 .video-overview .btn-primary span {
-  background: transparent !important;
+  background: transparent;
 }
 .video-overview .btn-primary span:active {
   border: 0 !important;
-  background: transparent !important;
+  background: transparent;
 }
 .video-overview .small-widget-icon {
   position: absolute;
@@ -48,6 +48,11 @@
 .video-overview .small-widget-icon span {
   font-size: 10pt !important;
   vertical-align: 0;
+}
+.video-overview .small-widget-buttons .te-tooltip {
+  left: initial;
+  right: -10px;
+  top: 50px;
 }
 .video-overview .delete {
   top: -5px;
@@ -63,11 +68,20 @@
   top: 50%;
   transform: translate(0, -50%);
 }
+.video-overview .left .te-tooltip {
+  width: 100px;
+  left: 40px;
+}
 .video-overview .right {
   position: absolute;
   right: -5px;
   top: 50%;
   transform: translate(0, -50%);
+}
+.video-overview .right .te-tooltip {
+  width: 100px;
+  left: initial;
+  right: 40px;
 }
 .video-overview .bottom {
   position: absolute;
@@ -75,9 +89,21 @@
   left: 50%;
   transform: translate(-50%, 0);
 }
+.video-overview .bottom .te-tooltip {
+  transform: initial;
+  left: calc(-50px + 50%);
+  top: 35px;
+  width: 100px;
+}
 .video-overview .play-btn {
   max-width: 70px !important;
   min-width: 70px !important;
+}
+.video-overview .play-btn .te-tooltip {
+  transform: initial;
+  left: -25%;
+  top: 35px;
+  width: 100px;
 }
 .video-overview button {
   max-height: 40%;

@@ -3,6 +3,7 @@ import {RoomService} from '../../services/room.service';
 import {Video, VideoWidgetEvent} from './video-widget.interface';
 import {EVENTS} from '../../app.events';
 import {VideoEvent, VideoStateChangeEvent} from '../video-player/video-player.interface';
+import {LangManager} from '../../../utils/LangManager';
 
 @Component({
     selector   : 'app-video-widget',
@@ -11,6 +12,8 @@ import {VideoEvent, VideoStateChangeEvent} from '../video-player/video-player.in
 })
 export class VideoWidgetComponent implements OnInit
 {
+    public lang = LangManager;
+
     public playlist: Video[] = [];
     public selectedVideo: Video;
 
