@@ -41,17 +41,18 @@
 }
 
 .language-switcher :first-child {
-  border-top-left-radius: 5px;
-  border-bottom-left-radius: 5px;
+  border-top-left-radius: 3px;
+  border-bottom-left-radius: 3px;
   border-right: none !important;
 }
 .language-switcher :last-child {
-  border-top-right-radius: 5px;
-  border-bottom-right-radius: 5px;
+  border-top-right-radius: 3px;
+  border-bottom-right-radius: 3px;
   border-left: none !important;
 }
 .language-switcher .language {
-  background: #8e0031;
+  opacity: 0.5;
+  background: #5b001f;
   transition: all 0.3s ease-in-out;
   border: 2px solid #5b001f;
   padding: 1px 15px;
@@ -61,11 +62,12 @@
   transition: background-color 0.3s ease-in-out;
 }
 .language-switcher .active {
-  background: #5b001f;
+  opacity: 1;
+  background: #8e0031;
   transition: all 0.3s ease-in-out;
 }
 .language-switcher .active:hover {
-  background: #5b001f;
+  background: #8e0031;
 }
 .language-switcher span {
   font-size: 10pt;
