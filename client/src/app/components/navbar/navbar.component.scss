@@ -44,34 +44,42 @@
       padding: 0 12px;
     }
   }
+
+  .te-tooltip {
+    transform: initial;
+    left: -50%;
+    top: 40px;
+  }
 }
 
 .language-switcher {
   :first-child {
-    border-top-left-radius: 5px;
-    border-bottom-left-radius: 5px;
+    border-top-left-radius: 3px;
+    border-bottom-left-radius: 3px;
     border-right: none !important;
   }
 
   :last-child {
-    border-top-right-radius: 5px;
-    border-bottom-right-radius: 5px;
+    border-top-right-radius: 3px;
+    border-bottom-right-radius: 3px;
     border-left: none !important;
   }
 
   .language {
+    opacity: 0.5;
     background: map_get(map_get($root, accent), 10);
     transition: all 0.3s ease-in-out;
-    border: 2px solid map_get(map_get($root, accent), 20);
+    border: 2px solid map_get(map_get($root, accent), 10);
     padding: 1px 15px;
 
     &:hover {
-      background: map_get(map_get($root, accent), 20);
+      background: map_get(map_get($root, accent), 10);
       transition: background-color 0.3s ease-in-out;
     }
   }
 
   .active {
+    opacity: 1;
     background: map_get(map_get($root, accent), 20);
     transition: all 0.3s ease-in-out;
 

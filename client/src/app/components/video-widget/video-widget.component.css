@@ -4,14 +4,12 @@
 .video-overview .material-icons {
   font-size: 10pt;
 }
-.video-overview .animation {
-  min-width: 100%;
-}
 .video-overview .img-thumbnail {
+  object-fit: cover;
   background-color: #28000e;
   border-color: #5b001f;
-  border-width: 4px;
-  box-shadow: 0 -1px 10 #212427;
+  border-width: 3px;
+  box-shadow: 0 -2px 1px #0c0d0e;
 }
 .video-overview img {
   min-width: 100%;
@@ -33,23 +31,28 @@
   opacity: 1;
 }
 .video-overview .btn-primary span {
-  background: transparent !important;
+  background: transparent;
 }
 .video-overview .btn-primary span:active {
   border: 0 !important;
-  background: transparent !important;
+  background: transparent;
 }
 .video-overview .small-widget-icon {
   position: absolute;
-  min-width: 20px !important;
-  max-width: 20px !important;
-  min-height: 20px !important;
-  max-height: 20px !important;
+  min-width: 30px !important;
+  max-width: 30px !important;
+  min-height: 30px !important;
+  max-height: 30px !important;
   padding: 0 !important;
 }
 .video-overview .small-widget-icon span {
-  font-size: 7pt !important;
-  vertical-align: 5px;
+  font-size: 10pt !important;
+  vertical-align: 0;
+}
+.video-overview .small-widget-buttons .te-tooltip {
+  left: initial;
+  right: -10px;
+  top: 50px;
 }
 .video-overview .delete {
   top: -5px;
@@ -57,7 +60,7 @@
 }
 .video-overview .external {
   top: -5px;
-  right: 27px;
+  right: 35px;
 }
 .video-overview .left {
   position: absolute;
@@ -65,11 +68,20 @@
   top: 50%;
   transform: translate(0, -50%);
 }
+.video-overview .left .te-tooltip {
+  width: 100px;
+  left: 40px;
+}
 .video-overview .right {
   position: absolute;
   right: -5px;
   top: 50%;
   transform: translate(0, -50%);
+}
+.video-overview .right .te-tooltip {
+  width: 100px;
+  left: initial;
+  right: 40px;
 }
 .video-overview .bottom {
   position: absolute;
@@ -77,12 +89,24 @@
   left: 50%;
   transform: translate(-50%, 0);
 }
+.video-overview .bottom .te-tooltip {
+  transform: initial;
+  left: calc(-50px + 50%);
+  top: 35px;
+  width: 100px;
+}
 .video-overview .play-btn {
   max-width: 70px !important;
   min-width: 70px !important;
 }
+.video-overview .play-btn .te-tooltip {
+  transform: initial;
+  left: -25%;
+  top: 35px;
+  width: 100px;
+}
 .video-overview button {
-  max-height: 50%;
+  max-height: 40%;
   text-align: center;
   box-shadow: 0 -1px 5px #5b001f;
   padding: 0 8px !important;

@@ -1,3 +1,17 @@
+.client-list {
+  padding: 5px;
+}
 
+.list-group .material-icons {
+  font-size: 18px;
+  line-height: -20px;
+  padding-top: 2px;
+}
+.list-group .list-group-item {
+  background: transparent;
+  color: #bac0c5;
+  padding: 5px 10px;
+  font-size: 11pt;
+}
 
 /*# sourceMappingURL=client-list.component.css.map */

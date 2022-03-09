@@ -19,29 +19,32 @@ export class SettingsPanelComponent implements OnInit
     public notStorage = new LocalStorage('notification');
     public settings: Setting[] = [
         {
-            title: 'ROOM_SETTINGS_OWNER_ONLY',
-            img  : 'grade',
-            value: false,
-            fn   : this.toggleSetting.bind(this),
-            perm : {
+            title    : 'ROOM_SETTINGS_OWNER_ONLY',
+            img      : 'voice_over_off',
+            activeImg: 'record_voice_over',
+            value    : false,
+            fn       : this.toggleSetting.bind(this),
+            perm     : {
                 id  : Permission.OnlyOwner,
                 set : PermLevel.OnlyOwner,
                 view: PermLevel.All
             }
         },
         {
-            title: 'ROOM_SETTINGS_SYNC_VIDEO',
-            img  : 'sync',
-            value: false,
-            fn   : this.syncVideo.bind(this),
-            perm : {
-                set : PermLevel.All,
+            title    : 'ROOM_SETTINGS_AUTOPLAY_VIDEO',
+            img      : 'play_disabled',
+            activeImg: 'play_arrow',
+            value    : false,
+            fn       : this.toggleSetting.bind(this),
+            perm     : {
+                id  : Permission.AutoPilot,
+                set : PermLevel.OnlyOwner,
                 view: PermLevel.All
             }
         },
         {
             title: 'ROOM_SETTINGS_LOOP_VIDEO',
-            img  : 'all_inclusive',
+            img  : 'repeat',
             value: false,
             fn   : this.toggleSetting.bind(this),
             perm : {
@@ -51,13 +54,12 @@ export class SettingsPanelComponent implements OnInit
             }
         },
         {
-            title: 'ROOM_SETTINGS_AUTOPLAY_VIDEO',
-            img  : 'snowmobile',
+            title: 'ROOM_SETTINGS_SYNC_VIDEO',
+            img  : 'ondemand_video',
             value: false,
-            fn   : this.toggleSetting.bind(this),
+            fn   : this.syncVideo.bind(this),
             perm : {
-                id  : Permission.AutoPilot,
-                set : PermLevel.OnlyOwner,
+                set : PermLevel.All,
                 view: PermLevel.All
             }
         },
@@ -71,11 +73,12 @@ export class SettingsPanelComponent implements OnInit
             }
         },
         {
-            title: 'ROOM_SETTINGS_DISABLE_REQUESTS',
-            img  : 'do_not_touch',
-            value: false,
-            fn   : this.toggleSetting.bind(this),
-            perm : {
+            title    : 'ROOM_SETTINGS_DISABLE_REQUESTS',
+            img      : 'back_hand',
+            activeImg: 'do_not_touch',
+            value    : false,
+            fn       : this.toggleSetting.bind(this),
+            perm     : {
                 id  : Permission.BlockRequestOwner,
                 set : PermLevel.OnlyOwner,
                 view: PermLevel.OnlyOwner
@@ -98,7 +101,7 @@ export class SettingsPanelComponent implements OnInit
 
     ngOnInit(): void
     {
-        this.room.settings = this.settings;
+        this.room.settingsChange.next(this.settings);
         this.listenOnEvents();
     }
 

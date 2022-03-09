@@ -66,7 +66,8 @@ export class VideoPlayerComponent implements OnInit
             const {videoId, currentTime, state} = stateChangeEvent;
 
             this.player.loadVideoById(videoId, currentTime);
-            this.reactOnVideoState(this.room.checkSetting(Permission.AutoPilot) ? VideoState.STARTED : state);
+            this.reactOnVideoState(this.room.checkSetting(Permission.AutoPilot) && state !== VideoState.STOPPED ?
+                VideoState.STARTED : state);
             this.listenOnSocketEvents();
         });
     }
