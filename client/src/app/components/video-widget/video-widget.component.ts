@@ -4,6 +4,8 @@ import {Video, VideoWidgetEvent} from './video-widget.interface';
 import {EVENTS} from '../../app.events';
 import {VideoEvent, VideoStateChangeEvent} from '../video-player/video-player.interface';
 import {LangManager} from '../../../utils/LangManager';
+import {Permission} from '../settings-panel/settings.interfaces';
+import {AlertService} from '../../services/alert.service';
 
 @Component({
     selector   : 'app-video-widget',
@@ -17,7 +19,7 @@ export class VideoWidgetComponent implements OnInit
     public playlist: Video[] = [];
     public selectedVideo: Video;
 
-    constructor(private room: RoomService) { }
+    constructor(private room: RoomService, private alert: AlertService) { }
 
     ngOnInit(): void
     {
@@ -34,13 +36,21 @@ export class VideoWidgetComponent implements OnInit
     // Handles button click on "remove btn", removes the current selected video from playlist
     public onRemoveVideo(): void
     {
+        if (!this.checkWidgetPermissions()) return;
         const payload: VideoEvent = {id: this.selectedVideo.id, state: null, initiator: this.room.namespace.id};
         this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_REMOVE_FROM_PLAYLIST, payload);
+
+        this.alert.info(
+            this.lang.get('VIDEO_WIDGET_REMOVED_VIDEO_TITLE'),
+            this.lang.get('VIDEO_WIDGET_REMOVED_VIDEO_MESSAGE'),
+            10
+        );
     }
 
     // Handles button click on "play btn", plays the current selected video instantly
     public onPlayVideo(): void
     {
+        if (!this.checkWidgetPermissions()) return;
         const payload: VideoStateChangeEvent = {
             initiator  : this.room.namespace.id,
             id         : this.selectedVideo.id,
@@ -62,5 +72,19 @@ export class VideoWidgetComponent implements OnInit
                 this.selectedVideo = this.playlist[0];
             }
         );
+    }
+
+    public checkWidgetPermissions(): boolean
+    {
+        if (this.room.checkSetting(Permission.OnlyOwner) && this.room.namespace.id !== this.room.owner.socketId)
+        {
+            this.alert.error(
+                this.lang.get('VIDEO_WIDGET_NO_PERMISSIONS_TITLE'),
+                this.lang.get('VIDEO_WIDGET_NO_PERMISSIONS_MESSAGE'),
+                10
+            );
+            return false;
+        }
+        return true;
     }
 }
