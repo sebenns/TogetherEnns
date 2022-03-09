@@ -12,10 +12,12 @@
                        aria-label="YouTube Search">
                 <button class="btn btn-primary" type="button" [disabled]="!isYouTubeUrlValid"
                         (click)="onPlayVideo()">
-                    <span class="material-icons d-block">play_arrow</span></button>
+                    <span class="material-icons d-block">play_arrow</span>
+                    <span class="te-tooltip">{{lang.get("NAVBAR_BTN_PLAY_HOVER")}}</span></button>
                 <button class="btn btn-primary" type="button" [disabled]="!isYouTubeUrlValid"
                         (click)="onAddToPlaylist()">
-                    <span class="material-icons d-block">playlist_add</span></button>
+                    <span class="material-icons d-block">playlist_add</span>
+                    <span class="te-tooltip">{{lang.get("NAVBAR_BTN_PLAYLIST_HOVER")}}</span></button>
             </div>
         </div>
         <div class="language-switcher justify-content-end pointer">
