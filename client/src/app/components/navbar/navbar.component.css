@@ -36,8 +36,9 @@
   padding: 0 12px;
 }
 .youtube-input .te-tooltip {
+  transform: initial;
   left: -50%;
-  top: 60px;
+  top: 40px;
 }
 
 .language-switcher :first-child {
