@@ -99,6 +99,7 @@
     border-left: 10px solid map_get(map_get($root, accent), 10);
     height: 100%;
     overflow-y: scroll;
+    overflow-x: hidden;
 
     -ms-overflow-style: none; // IE & Edge
     scrollbar-width: none; // Firefox

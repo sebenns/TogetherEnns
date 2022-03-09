@@ -82,7 +82,12 @@ export class NavbarComponent
         const parser = new YouTubeParser(this.youTubeUrl);
         if (!parser.isValid()) return null;
 
-        const info: { videoId: string; currentTime: number } = {videoId: '', currentTime: 0};
+        const info: { initiator: string; videoId: string; currentTime: number } = {
+            initiator  : '',
+            videoId    : '',
+            currentTime: 0
+        };
+        info.initiator = this.room.namespace.id;
         info.videoId = parser.getId();
         info.currentTime = parser.getStartAtSecond() ?? 0;
 

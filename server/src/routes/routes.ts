@@ -13,10 +13,6 @@ const routes = {
         default: "/room/",
         create : "/create/"
     },
-    user: {
-        default : "/user/",
-        nickname: "/nickname/"
-    },
     app : {
         static: "*",
         all   : "/",
@@ -24,7 +20,6 @@ const routes = {
 };
 
 const api = express.Router();
-const user = express.Router();
 const room = express.Router();
 
 export const loadRoutes = (app: Express): void =>
@@ -32,7 +27,6 @@ export const loadRoutes = (app: Express): void =>
     // Mounting following routes on api
     app.use(routes.api, api);
     api.use(routes.room.default, room);
-    api.use(routes.user.default, user);
 
     /**
      * @api {post} Accepts a room object with id, owner data and creates it - if it doesn't already exist.

@@ -78,8 +78,8 @@ export class RoomComponent implements OnInit, OnDestroy
     // EventListener for this component
     private listenOnEvents(): void
     {
-        this.room.namespace.on(EVENTS.ROOM.CLIENT_JOINED_ROOM, this.handleClientChange.bind(this));
-        this.room.namespace.on(EVENTS.ROOM.CLIENT_LEFT_ROOM, this.handleClientChange.bind(this));
+        this.room.namespace.on(EVENTS.ROOM.CLIENT_JOINED_ROOM, this.handleClientMovements.bind(this));
+        this.room.namespace.on(EVENTS.ROOM.CLIENT_LEFT_ROOM, this.handleClientMovements.bind(this));
         this.room.namespace.on(EVENTS.ROOM.CLIENT_LIST_UPDATE, (payload: RoomEvent) => this.setClientList(payload.clientList));
         this.room.namespace.on(EVENTS.ROOM.CLIENT_REQUESTS_OWNER, this.handleRequestOwner.bind(this));
         this.room.namespace.on(EVENTS.ROOM.CLIENT_GRANTS_OWNER, this.handleGrantOwner.bind(this));
@@ -88,8 +88,8 @@ export class RoomComponent implements OnInit, OnDestroy
         this.room.namespace.on('disconnect', this.handleDisconnected.bind(this));
     }
 
-    // EventHandler for clientChanges during RoomEvents
-    private handleClientChange(payload: RoomEvent): void
+    // EventHandler for clientMovements during RoomEvents
+    private handleClientMovements(payload: RoomEvent): void
     {
         this.setClientList(payload.clientList);
         this.room.ownerChange.next(new Client(payload.owner?.name).setSocket(payload.owner?.socketId));
