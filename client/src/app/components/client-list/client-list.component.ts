@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {RoomService} from '../../services/room.service';
 import {Client} from '../../interfaces/Client';
 
@@ -7,7 +7,7 @@ import {Client} from '../../interfaces/Client';
     templateUrl: './client-list.component.html',
     styleUrls  : ['./client-list.component.scss']
 })
-export class ClientListComponent implements OnInit, OnDestroy
+export class ClientListComponent implements OnInit
 {
 
     public clientList: Client[] = [];
@@ -18,20 +18,21 @@ export class ClientListComponent implements OnInit, OnDestroy
 
     public ngOnInit(): void
     {
-        this.room.clientsChange.subscribe((clientList: Client[]) => this.clientList = clientList);
-
-        // Sort owner to top on every value change of owner
+        this.room.clientsChange.subscribe((clientList: Client[]) =>
+        {
+            this.clientList = clientList
+            this.clientList.sort(this.sortByOwner.bind(this));
+        });
         this.room.ownerChange.subscribe((owner: Client) =>
         {
-            this.owner = owner;
-            this.clientList.sort((a: Client, b: Client) =>
-                a.socketId === owner.socketId ? -1 : b.socketId === owner.socketId ? 1 : 0
-            );
+            this.owner = owner
+            this.clientList.sort(this.sortByOwner.bind(this));
         });
     }
 
-    public ngOnDestroy()
+    // Sort function to sort an existent owner on top of the list.
+    private sortByOwner(a: Client, b: Client): number
     {
-        this.room.clientsChange.unsubscribe();
+        return a.socketId === this.owner?.socketId ? -1 : b.socketId === this.owner?.socketId ? 1 : 0
     }
 }
