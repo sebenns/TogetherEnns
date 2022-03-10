@@ -22,6 +22,9 @@ export class VideoPlayerComponent implements OnInit
 
     public ngOnInit(): void
     {
+        const settingsModalElement = document.getElementById('client-settings-modal');
+        settingsModalElement.addEventListener('hidden.bs.modal', () => this.initPlayer(), {once: true});
+
         if (window['YT'])
         {
             return;
@@ -31,9 +34,6 @@ export class VideoPlayerComponent implements OnInit
         tag.src = 'https://www.youtube.com/iframe_api';
         const firstScriptTag: HTMLScriptElement = document.getElementsByTagName('script')[0];
         firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-
-        const settingsModalElement = document.getElementById('client-settings-modal');
-        settingsModalElement.addEventListener('hidden.bs.modal', () => this.initPlayer(), {once: true});
     }
 
     // Initializes Youtube Iframe video after code has been downloaded
