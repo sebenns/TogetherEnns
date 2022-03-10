@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {AfterViewInit, Component, OnDestroy, OnInit} from '@angular/core';
 import {LangManager} from '../../../utils/LangManager';
 import {ActivatedRoute, Router} from '@angular/router';
 import {Client} from '../../interfaces/Client';
@@ -10,12 +10,14 @@ import {DialogCallbacks} from '../../interfaces/Toast';
 import {Title} from '@angular/platform-browser';
 import {RoomService} from '../../services/room.service';
 
+declare const bootstrap;
+
 @Component({
     selector   : 'app-room',
     templateUrl: './room.component.html',
     styleUrls  : ['./room.component.scss']
 })
-export class RoomComponent implements OnInit, OnDestroy
+export class RoomComponent implements OnInit, AfterViewInit, OnDestroy
 {
     public lang = LangManager;
     public toggleClientList = true;
@@ -58,6 +60,12 @@ export class RoomComponent implements OnInit, OnDestroy
         });
     }
 
+    public ngAfterViewInit(): void {
+        const clientSettingsElement = document.getElementById('client-settings-modal');
+        const modalInstance = new bootstrap.Modal(clientSettingsElement);
+        modalInstance.show();
+    }
+
     public ngOnDestroy(): void
     {
         if (this.room.namespace) this.room.namespace.disconnect();
@@ -78,8 +86,8 @@ export class RoomComponent implements OnInit, OnDestroy
     // EventListener for this component
     private listenOnEvents(): void
     {
-        this.room.namespace.on(EVENTS.ROOM.CLIENT_JOINED_ROOM, this.handleClientChange.bind(this));
-        this.room.namespace.on(EVENTS.ROOM.CLIENT_LEFT_ROOM, this.handleClientChange.bind(this));
+        this.room.namespace.on(EVENTS.ROOM.CLIENT_JOINED_ROOM, this.handleClientMovements.bind(this));
+        this.room.namespace.on(EVENTS.ROOM.CLIENT_LEFT_ROOM, this.handleClientMovements.bind(this));
         this.room.namespace.on(EVENTS.ROOM.CLIENT_LIST_UPDATE, (payload: RoomEvent) => this.setClientList(payload.clientList));
         this.room.namespace.on(EVENTS.ROOM.CLIENT_REQUESTS_OWNER, this.handleRequestOwner.bind(this));
         this.room.namespace.on(EVENTS.ROOM.CLIENT_GRANTS_OWNER, this.handleGrantOwner.bind(this));
@@ -88,8 +96,8 @@ export class RoomComponent implements OnInit, OnDestroy
         this.room.namespace.on('disconnect', this.handleDisconnected.bind(this));
     }
 
-    // EventHandler for clientChanges during RoomEvents
-    private handleClientChange(payload: RoomEvent): void
+    // EventHandler for clientMovements during RoomEvents
+    private handleClientMovements(payload: RoomEvent): void
     {
         this.setClientList(payload.clientList);
         this.room.ownerChange.next(new Client(payload.owner?.name).setSocket(payload.owner?.socketId));

@@ -2,7 +2,6 @@ import {Component, OnInit} from '@angular/core';
 import {EVENTS} from '../../app.events';
 import {VideoState, VideoStateChangeEvent} from './video-player.interface';
 import {RoomService} from '../../services/room.service';
-import {AnimationOptions} from 'ngx-lottie';
 import {Permission} from '../settings-panel/settings.interfaces';
 
 declare const YT;
@@ -17,8 +16,6 @@ const SYNC_DELAY = 2;
 export class VideoPlayerComponent implements OnInit
 {
     public videoLayer = true;
-    public playAnim: AnimationOptions = {path: '/assets/animations/pulsing_play_button.json'};
-
     private player: typeof YT;
 
     constructor(private room: RoomService) { }
@@ -34,6 +31,9 @@ export class VideoPlayerComponent implements OnInit
         tag.src = 'https://www.youtube.com/iframe_api';
         const firstScriptTag: HTMLScriptElement = document.getElementsByTagName('script')[0];
         firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        const settingsModalElement = document.getElementById('client-settings-modal');
+        settingsModalElement.addEventListener('hidden.bs.modal', () => this.initPlayer(), {once: true});
     }
 
     // Initializes Youtube Iframe video after code has been downloaded

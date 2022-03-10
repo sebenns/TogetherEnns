@@ -175,6 +175,7 @@ export class VideoPlayerListener implements Listener
     {
         const currVideo: Video = this.room.videoManager.getCurrentVideo();
         const client: Client = this.room.getClientBy(stateChangeEvent.initiator);
+        if (this.room.checkSetting(Permission.OnlyOwner) && !this.room.clientIsOwner(client)) return;
 
         // Loops the video
         if (this.room.checkSetting(Permission.LoopVideo))

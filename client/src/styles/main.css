@@ -231,19 +231,19 @@ body {
 .btn-primary {
   background-color: #c10042;
   color: white;
-  border: 1px solid #8e0031;
+  border: 1px solid #28000e;
 }
 .btn-primary.disabled, .btn-primary:disabled {
-  background-color: #c10042 !important;
-  border: 1px solid #8e0031 !important;
+  background-color: #8e0031 !important;
+  border: 1px solid #28000e !important;
 }
 .btn-primary:hover {
-  background-color: #8e0031;
-  border: 1px solid #8e0031;
+  background-color: #c10042;
+  border: 1px solid #28000e;
 }
 .btn-primary:focus, .btn-primary :active {
-  background-color: #8e0031;
-  border: 1px solid #8e0031;
+  background-color: #c10042;
+  border: 1px solid #c10042;
 }
 
 .btn-secondary {

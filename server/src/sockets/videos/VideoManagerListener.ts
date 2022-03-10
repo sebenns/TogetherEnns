@@ -5,6 +5,8 @@ import {Client} from '../clients/Client';
 import {EVENTS} from '../events';
 import {VideoEvent, VideoStateChangeEvent} from './VideoHandler.interfaces';
 import {Video, YTVideo} from './Video';
+import {RoomEvent} from '../rooms/RoomListener';
+import {Permission} from '../settings/Setting';
 
 interface VideoManagerEvent
 {
@@ -39,6 +41,9 @@ export class VideoManagerListener implements Listener
      */
     private handleNextVideo(videoEvent: VideoStateChangeEvent): void
     {
+        const client: Client = this.room.getClientBy(videoEvent.initiator);
+        if (this.room.checkSetting(Permission.OnlyOwner) && !this.room.clientIsOwner(client)) return;
+
         const {videoId, currentTime, id} = videoEvent;
 
         const video: YTVideo = new YTVideo(videoId, currentTime);
@@ -47,6 +52,7 @@ export class VideoManagerListener implements Listener
         this.room.videoManager.setCurrentVideo(video);
         if (id) this.room.videoManager.removeVideoFromPlaylist(id);
         this.handleEmitPlaylist();
+        this.handleUnreadyClients();
 
         this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_LOAD_NEXT_VIDEO, videoEvent);
     }
@@ -71,6 +77,9 @@ export class VideoManagerListener implements Listener
      */
     private handleRemoveFromPlaylist(videoEvent: VideoEvent): void
     {
+        const client: Client = this.room.getClientBy(videoEvent.initiator);
+        if (this.room.checkSetting(Permission.OnlyOwner) && !this.room.clientIsOwner(client)) return;
+
         const {id} = videoEvent;
         if (id === undefined) return;
 
@@ -86,5 +95,16 @@ export class VideoManagerListener implements Listener
     {
         const payload: VideoManagerEvent = {playlist: this.room.videoManager.playlist};
         this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_GET_PLAYLIST, payload);
+    }
+
+    /**
+     * Emits a CLIENT_LIST_UPDATE to all connected with false-set ready state.
+     * @payload {RoomEvent} RoomEvent containing the clientList to update.
+     */
+    private handleUnreadyClients(): void
+    {
+        this.room.clients.forEach((client: Client) => client.data.ready = false);
+        const roomEvent: RoomEvent = {clientList: this.room.getClientList()};
+        this.room.namespace.emit(EVENTS.ROOM.CLIENT_LIST_UPDATE, roomEvent);
     }
 }

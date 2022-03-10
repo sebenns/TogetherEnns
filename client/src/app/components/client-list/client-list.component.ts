@@ -20,12 +20,12 @@ export class ClientListComponent implements OnInit
     {
         this.room.clientsChange.subscribe((clientList: Client[]) =>
         {
-            this.clientList = clientList
+            this.clientList = clientList;
             this.clientList.sort(this.sortByOwner.bind(this));
         });
         this.room.ownerChange.subscribe((owner: Client) =>
         {
-            this.owner = owner
+            this.owner = owner;
             this.clientList.sort(this.sortByOwner.bind(this));
         });
     }
@@ -33,6 +33,6 @@ export class ClientListComponent implements OnInit
     // Sort function to sort an existent owner on top of the list.
     private sortByOwner(a: Client, b: Client): number
     {
-        return a.socketId === this.owner?.socketId ? -1 : b.socketId === this.owner?.socketId ? 1 : 0
+        return a.socketId === this.owner?.socketId ? -1 : b.socketId === this.owner?.socketId ? 1 : 0;
     }
 }

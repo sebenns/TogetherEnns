@@ -6,10 +6,10 @@
 }
 .video-overview .img-thumbnail {
   object-fit: cover;
-  background-color: #28000e;
+  background-color: #5b001f;
   border-color: #5b001f;
   border-width: 3px;
-  box-shadow: 0 -2px 1px #0c0d0e;
+  box-shadow: 0 -1px 1px #0c0d0e;
 }
 .video-overview img {
   min-width: 100%;

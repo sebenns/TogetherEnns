@@ -7,6 +7,7 @@ import {YouTubeParser} from '../../../utils/YouTubeParser';
 import {RoomService} from '../../services/room.service';
 import {EVENTS} from '../../app.events';
 import {AlertService} from '../../services/alert.service';
+import {Permission} from '../settings-panel/settings.interfaces';
 
 @Component({
     selector   : 'app-navbar',
@@ -69,6 +70,16 @@ export class NavbarComponent
         this.youTubeUrl = '';
         this.isYouTubeUrlValid = false;
 
+        if (this.room.checkSetting(Permission.OnlyOwner) && this.room.namespace.id !== this.room.owner.socketId)
+        {
+            this.alert.error(
+                this.lang.get('PLAYLIST_VIDEO_STARTED_FROM_SEARCH_DENIED_TITLE'),
+                this.lang.get('PLAYLIST_VIDEO_STARTED_FROM_SEARCH_DENIED_MESSAGE'),
+                10
+            );
+            return;
+        }
+
         this.alert.info(
             this.lang.get('PLAYLIST_VIDEO_STARTED_FROM_SEARCH_TITLE'),
             this.lang.get('PLAYLIST_VIDEO_STARTED_FROM_SEARCH_MESSAGE'),
@@ -82,7 +93,12 @@ export class NavbarComponent
         const parser = new YouTubeParser(this.youTubeUrl);
         if (!parser.isValid()) return null;
 
-        const info: { videoId: string; currentTime: number } = {videoId: '', currentTime: 0};
+        const info: { initiator: string; videoId: string; currentTime: number } = {
+            initiator  : '',
+            videoId    : '',
+            currentTime: 0
+        };
+        info.initiator = this.room.namespace.id;
         info.videoId = parser.getId();
         info.currentTime = parser.getStartAtSecond() ?? 0;
 

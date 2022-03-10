@@ -1,4 +1,7 @@
 export const EVENTS = {
+    CLIENT       : {
+        CLIENT_CHANGED_NAME: 'client_changed_name',
+    },
     ROOM         : {
         CLIENT_JOINED_ROOM    : 'client_joined_room',
         CLIENT_LEFT_ROOM      : 'client_left_room',
@@ -6,7 +9,6 @@ export const EVENTS = {
         CLIENT_REQUESTS_OWNER : 'client_requests_owner',
         CLIENT_REFUSES_REQUEST: 'client_refuses_request',
         CLIENT_GRANTS_OWNER   : 'client_grants_owner',
-        CLIENT_CHANGED_NAME   : 'client_changed_name',
     },
     SETTING      : {
         INITIALIZED_SETTINGS: 'settings_initialize',

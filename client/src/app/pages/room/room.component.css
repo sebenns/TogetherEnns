@@ -78,6 +78,7 @@
   border-left: 10px solid #5b001f;
   height: 100%;
   overflow-y: scroll;
+  overflow-x: hidden;
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
