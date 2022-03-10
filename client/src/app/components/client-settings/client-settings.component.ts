@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, OnInit} from '@angular/core';
+import {AfterViewInit, Component, OnDestroy, OnInit} from '@angular/core';
 import {AnimationOptions} from 'ngx-lottie';
 import {LangManager} from '../../../utils/LangManager';
 import {RoomService} from '../../services/room.service';
@@ -7,6 +7,7 @@ import {EVENTS} from '../../app.events';
 import {ClientData, RoomEvent} from '../../pages/room/room.interfaces';
 import {LocalStorage} from '../../../utils/LocalStorage';
 import {SpecialChar, Util} from '../../../utils/Utils';
+import {Subscription} from 'rxjs';
 
 declare const bootstrap;
 
@@ -15,7 +16,7 @@ declare const bootstrap;
     templateUrl: './client-settings.component.html',
     styleUrls  : ['./client-settings.component.scss']
 })
-export class ClientSettingsComponent implements OnInit, AfterViewInit
+export class ClientSettingsComponent implements OnInit, AfterViewInit, OnDestroy
 {
     public lang = LangManager;
     public playAnim: AnimationOptions = {path: '/assets/animations/play_button.json'};
@@ -24,18 +25,24 @@ export class ClientSettingsComponent implements OnInit, AfterViewInit
     private nickStorage = new LocalStorage('nickname');
 
     private modalElement: HTMLElement;
+    private clientListSubscription: Subscription;
 
     constructor(private room: RoomService) { }
 
     public ngOnInit(): void
     {
-        this.room.clientsChange.subscribe((clientList: Client[]) =>
+        this.clientListSubscription = this.room.clientsChange.subscribe((clientList: Client[]) =>
         {
             const self: Client = clientList.find((c: Client) => c.socketId === this.room.namespace.id);
             this.nickname = self.name;
         });
 
         this.listenOnEvents();
+    }
+
+    public ngOnDestroy()
+    {
+        this.clientListSubscription.unsubscribe();
     }
 
     public ngAfterViewInit(): void
