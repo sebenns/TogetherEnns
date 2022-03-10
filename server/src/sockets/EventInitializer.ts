@@ -4,6 +4,7 @@ import {SettingListener} from './settings/SettingListener';
 import {Socket} from 'socket.io';
 import {VideoPlayerListener} from './videos/VideoPlayerListener';
 import {VideoManagerListener} from './videos/VideoManagerListener';
+import {ClientListener} from './clients/ClientListener';
 
 // Listener interface for SocketListener
 export interface Listener
@@ -18,6 +19,7 @@ export class EventInitializer
     private readonly listener: { new(room) }[] = [
         RoomListener,
         SettingListener,
+        ClientListener,
         VideoPlayerListener,
         VideoManagerListener
     ];

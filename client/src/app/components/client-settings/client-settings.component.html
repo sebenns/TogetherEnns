@@ -1,1 +1,32 @@
-<p>client-settings works!</p>
+<div class="modal fade-in-slow" id="client-settings-modal" data-bs-backdrop="static" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header d-block text-center">
+                <span class="close material-icons pointer" (click)="hideModalWindow()">close</span>
+                <div class="title-icon m-auto m-md-0" lottie [options]="playAnim"
+                     (animationCreated)="$event.loop = false;"></div>
+                <h5 class="modal-title montserrat text-primary display-5">TogetherEnns</h5>
+                <h3 class="modal-subtitle montserrat display-6">Give your time sense</h3>
+            </div>
+            <div class="modal-body">
+                <div class="nickname">
+                    <div class="row pt-3 justify-content-center">
+                        <div class="col-9">
+                            <span class="material-icons">create</span>
+                            <input type="text" class="form-control" (keydown.enter)="onChangeNickname()"
+                                   [(ngModel)]="nickname" maxlength="24">
+                            <div class="modal-title montserrat text-primary fw-bold">
+                                {{lang.get(getEasterEggNickResponsee())}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-primary" (click)="onChangeNickname()">
+                    {{lang.get("CLIENT_SETTINGS_BTN_CONTINUE")}}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

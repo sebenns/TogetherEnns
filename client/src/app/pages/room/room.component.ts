@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {AfterViewInit, Component, OnDestroy, OnInit} from '@angular/core';
 import {LangManager} from '../../../utils/LangManager';
 import {ActivatedRoute, Router} from '@angular/router';
 import {Client} from '../../interfaces/Client';
@@ -10,12 +10,14 @@ import {DialogCallbacks} from '../../interfaces/Toast';
 import {Title} from '@angular/platform-browser';
 import {RoomService} from '../../services/room.service';
 
+declare const bootstrap;
+
 @Component({
     selector   : 'app-room',
     templateUrl: './room.component.html',
     styleUrls  : ['./room.component.scss']
 })
-export class RoomComponent implements OnInit, OnDestroy
+export class RoomComponent implements OnInit, AfterViewInit, OnDestroy
 {
     public lang = LangManager;
     public toggleClientList = true;
@@ -56,6 +58,12 @@ export class RoomComponent implements OnInit, OnDestroy
         {
             handleError(e);
         });
+    }
+
+    public ngAfterViewInit(): void {
+        const clientSettingsElement = document.getElementById('client-settings-modal');
+        const modalInstance = new bootstrap.Modal(clientSettingsElement);
+        modalInstance.show();
     }
 
     public ngOnDestroy(): void

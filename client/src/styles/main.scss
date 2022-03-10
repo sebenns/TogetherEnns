@@ -18,21 +18,21 @@ body {
 .btn-primary {
   background-color: map_get(map_get($root, accent), 30);
   color: map_get(map_get($root, tints), 100);
-  border: 1px solid map_get(map_get($root, accent), 20);
+  border: 1px solid map_get(map_get($root, accent), 0);
 
   &.disabled, &:disabled {
-    background-color: map_get(map_get($root, accent), 30) !important;
-    border: 1px solid map_get(map_get($root, accent), 20) !important;
+    background-color: map_get(map_get($root, accent), 20) !important;
+    border: 1px solid map_get(map_get($root, accent), 0) !important;
   }
 
   &:hover {
-    background-color: map_get(map_get($root, accent), 20);
-    border: 1px solid map_get(map_get($root, accent), 20);
+    background-color: map_get(map_get($root, accent), 30);
+    border: 1px solid map_get(map_get($root, accent), 0);
   }
 
   &:focus, :active {
-    background-color: map_get(map_get($root, accent), 20);
-    border: 1px solid map_get(map_get($root, accent), 20);
+    background-color: map_get(map_get($root, accent), 30);
+    border: 1px solid map_get(map_get($root, accent), 30);
   }
 }
 

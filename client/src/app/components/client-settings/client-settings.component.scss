@@ -1,0 +1,140 @@
+@import '../../../styles/dark-theme';
+@import "../../../../node_modules/bootstrap/scss/functions";
+@import "../../../../node_modules/bootstrap/scss/variables";
+@import "../../../../node_modules/bootstrap/scss/mixins/_breakpoints";
+
+.modal-content {
+  background: transparent;
+}
+
+.modal-header {
+  border-left: 4px solid;
+  border-right: 4px solid;
+  border-top: 6px solid;
+  border-color: map_get(map_get($root, accent), 20);
+  background-color: map_get(map_get($root, tints), 10);
+
+  padding: 30px 30px 10px 30px;
+  position: relative;
+
+  .modal-subtitle {
+    font-size: 20pt;
+    position: relative;
+    left: 60px;
+    top: -5px;
+  }
+
+  .title-icon {
+    position: absolute;
+    width: 80px;
+    right: 28px;
+    top: 10px;
+  }
+
+  .close {
+    position: absolute;
+    right: -25px;
+    top: -25px;
+    background: map_get(map_get($root, accent), 20);
+    padding: 10px;
+    border-radius: 100%;
+    border: 2px solid map_get(map_get($root, accent), 20);
+    transition: background-color .3s ease-in-out;
+
+    &:hover {
+      background: map_get(map_get($root, accent), 30);
+    }
+  }
+}
+
+.modal-body {
+  border-radius: 0 !important;
+  border-left: 4px solid;
+  border-right: 4px solid;
+  border-bottom: 3px solid;
+  border-color: map_get(map_get($root, accent), 20);
+  background-color: map_get(map_get($root, tints), 10);
+  padding: 0 20px 30px 20px;
+
+  .nickname {
+    .material-icons {
+      position: absolute;
+      right: 40px;
+      top: 27px;
+      opacity: 0.5;
+    }
+
+    .modal-title {
+      padding-top: 10px;
+      font-size: 14pt;
+      text-align: center;
+    }
+
+    .form-control {
+      background: transparent;
+      color: map_get(map_get($root, tints), 90);
+      border-top: 0;
+      border-right: 0;
+      border-left: 0;
+      text-align: center;
+      border-bottom: 1px solid map_get(map_get($root, tints), 70);
+      font-size: 20pt;
+
+      &:focus, &:active {
+        box-shadow: none !important;
+      }
+    }
+  }
+}
+
+.modal-footer {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent !important;
+
+  .btn-primary {
+    border-radius: 0;
+    margin: 0;
+    padding: 10px 30px;
+    background-color: map_get(map_get($root, accent), 20);
+    color: map_get(map_get($root, tints), 100);
+    border: 1px solid map_get(map_get($root, accent), 20);
+
+    &:hover {
+      background-color: map_get(map_get($root, accent), 30);
+      border: 1px solid map_get(map_get($root, accent), 30);
+    }
+
+    &:focus, :active {
+      background-color: map_get(map_get($root, accent), 20);
+      border: 1px solid map_get(map_get($root, accent), 20);
+      box-shadow: none;
+    }
+
+    &:after {
+      top: -6px;
+      right: 130px;
+      position: absolute;
+      content: "";
+      border-left: 34px solid transparent;
+      border-right: 34px solid transparent;
+      border-top: 34px solid map_get(map_get($root, accent), 10);
+      z-index: -1;
+      transform: rotate(135deg);
+    }
+
+    &:before {
+      top: -6px;
+      left: 130px;
+      position: absolute;
+      content: "";
+      border-left: 34px solid transparent;
+      border-right: 34px solid transparent;
+      border-top: 34px solid map_get(map_get($root, accent), 10);
+      z-index: -1;
+      transform: rotate(-135deg);
+    }
+  }
+}

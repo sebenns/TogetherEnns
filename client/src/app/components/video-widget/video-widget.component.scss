@@ -12,10 +12,10 @@
 
   .img-thumbnail {
     object-fit: cover;
-    background-color: map_get(map_get($root, accent), 0);
+    background-color: map_get(map_get($root, accent), 10);
     border-color: map_get(map_get($root, accent), 10);
     border-width: 3px;
-    box-shadow: 0 -2px 1px map_get(map_get($root, tints), 0);
+    box-shadow: 0 -1px 1px map_get(map_get($root, tints), 0);
   }
 
   img {
