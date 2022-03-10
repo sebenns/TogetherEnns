@@ -20,7 +20,7 @@ export class ClientSettingsComponent implements OnInit, AfterViewInit
     public lang = LangManager;
     public playAnim: AnimationOptions = {path: '/assets/animations/play_button.json'};
 
-    public nickname: string = "";
+    public nickname = '';
     private nickStorage = new LocalStorage('nickname');
 
     private modalElement: HTMLElement;
@@ -43,16 +43,10 @@ export class ClientSettingsComponent implements OnInit, AfterViewInit
         this.modalElement = document.getElementById('client-settings-modal');
     }
 
-    // Listener for client settings events
-    private listenOnEvents(): void
-    {
-        this.room.namespace.on(EVENTS.CLIENT.CLIENT_CHANGED_NAME, this.handleChangedNickname.bind(this));
-    }
-
     // Handles nickname input and emits an event to the server
     public onChangeNickname(): void
     {
-        if (this.nickname === "") return;
+        if (this.nickname === '') return;
 
         this.nickname.slice(0, 24);
         this.nickname = Util.replaceSpecialChars(this.nickname, SpecialChar.all);
@@ -63,15 +57,6 @@ export class ClientSettingsComponent implements OnInit, AfterViewInit
         this.hideModalWindow();
     }
 
-    // Changes the current nickname received by event
-    private handleChangedNickname(payload: RoomEvent): void
-    {
-        const clientData: ClientData = payload.client;
-        const client: Client = this.room.clients.find((c: Client) => c.socketId === clientData.socketId);
-        client?.setName(clientData.name);
-        this.room.clientsChange.next(this.room.clients);
-    }
-
     // Hides the modal window
     public hideModalWindow(): void
     {
@@ -79,24 +64,40 @@ export class ClientSettingsComponent implements OnInit, AfterViewInit
         modal.hide();
     }
 
-    public getEasterEggNickResponsee(): string
+    // Easter egg responses for nickname change
+    public getEasterEggNickResponse(): string
     {
         switch (this.nickname?.toLowerCase())
         {
-            case "":
-                return "CLIENT_SETTINGS_NICKNAME_ERR"
-            case "sebb":
-                return "CLIENT_SETTINGS_NICKNAME_SEBB"
-            case "yusako":
-                return "CLIENT_SETTINGS_NICKNAME_YUSAKO"
-            case "gramma":
-                return "CLIENT_SETTINGS_NICKNAME_GRAMMA"
-            case "togetherenns":
-                return "CLIENT_SETTINGS_NICKNAME_TOGETHERENNS"
-            case "synox":
-                return "CLIENT_SETTINGS_NICKNAME_SYNOX"
+            case '':
+                return 'CLIENT_SETTINGS_NICKNAME_ERR';
+            case 'sebb':
+                return 'CLIENT_SETTINGS_NICKNAME_SEBB';
+            case 'yusako':
+                return 'CLIENT_SETTINGS_NICKNAME_YUSAKO';
+            case 'gramma':
+                return 'CLIENT_SETTINGS_NICKNAME_GRAMMA';
+            case 'togetherenns':
+                return 'CLIENT_SETTINGS_NICKNAME_TOGETHERENNS';
+            case 'synox':
+                return 'CLIENT_SETTINGS_NICKNAME_SYNOX';
             default:
-                return "CLIENT_SETTINGS_NICKNAME_LABEL"
+                return 'CLIENT_SETTINGS_NICKNAME_LABEL';
         }
+    }
+
+    // Listener for client settings events
+    private listenOnEvents(): void
+    {
+        this.room.namespace.on(EVENTS.CLIENT.CLIENT_CHANGED_NAME, this.handleChangedNickname.bind(this));
+    }
+
+    // Changes the current nickname received by event
+    private handleChangedNickname(payload: RoomEvent): void
+    {
+        const clientData: ClientData = payload.client;
+        const client: Client = this.room.clients.find((c: Client) => c.socketId === clientData.socketId);
+        client?.setName(clientData.name);
+        this.room.clientsChange.next(this.room.clients);
     }
 }

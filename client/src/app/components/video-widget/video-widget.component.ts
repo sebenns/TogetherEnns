@@ -74,7 +74,8 @@ export class VideoWidgetComponent implements OnInit
         );
     }
 
-    public checkWidgetPermissions(): boolean
+    // Checks permissions for the video widget
+    private checkWidgetPermissions(): boolean
     {
         if (this.room.checkSetting(Permission.OnlyOwner) && this.room.namespace.id !== this.room.owner.socketId)
         {

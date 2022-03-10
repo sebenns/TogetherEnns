@@ -34,7 +34,7 @@ export class ClientListener implements Listener
      * @emits CLIENT_CHANGED_NAME Sending updated client data to all clients.
      * @payload {client} Updated client data.
      */
-    public handleClientChangedName(payload: RoomEvent, client: Client)
+    public handleClientChangedName(payload: RoomEvent, client: Client): void
     {
         const clientData: ClientData = payload.client;
         const connectedClient = this.room.getClientBy(null, client.id);

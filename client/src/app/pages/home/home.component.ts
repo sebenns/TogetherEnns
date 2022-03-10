@@ -19,7 +19,7 @@ export class HomeComponent implements OnInit
     // Remove possible modal-backdrops due to bugs during a session
     public ngOnInit(): void
     {
-        const possibleBackdrops: NodeListOf<HTMLElement> = document.querySelectorAll(".modal-backdrop");
+        const possibleBackdrops: NodeListOf<HTMLElement> = document.querySelectorAll('.modal-backdrop');
         possibleBackdrops.forEach((node: HTMLElement) => node.remove());
     }
 
