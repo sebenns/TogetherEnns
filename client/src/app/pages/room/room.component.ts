@@ -21,6 +21,7 @@ export class RoomComponent implements OnInit, AfterViewInit, OnDestroy
 {
     public lang = LangManager;
     public toggleClientList = true;
+
     private readonly oldTitle: string;
 
     constructor(private route: ActivatedRoute, private router: Router, private alertService: AlertService,
@@ -44,7 +45,7 @@ export class RoomComponent implements OnInit, AfterViewInit, OnDestroy
 
         try
         {
-            const roomId: string = this.route.snapshot.paramMap.get('id');
+            const roomId: string = this.route.snapshot.paramMap.get('id')?.toLowerCase();
             this.room.namespace = io(`/${roomId}`);
             this.listenOnEvents();
             this.titleService.setTitle(`Together in ${roomId}`);

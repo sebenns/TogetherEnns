@@ -17,7 +17,7 @@ export class RoomGuard implements CanActivate
     async canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Promise<boolean>
     {
         const nickname: string = this.nickStorage.getItems() ?? Util.generatedUName();
-        const roomId: string = route.paramMap.get('id');
+        const roomId: string = route.paramMap.get('id')?.toLowerCase();
         const roomData: RoomRequestData = {id: roomId, owner: {name: nickname}};
 
         const receivedId: string = await this.roomService.createRoom(roomData) as string;

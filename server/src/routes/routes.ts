@@ -42,6 +42,7 @@ export const loadRoutes = (app: Express): void =>
         if (!room.owner?.name || !room.id || Util.checkSpecialChars(room.id, SpecialChar.all))
             return res.status(400).json({error: 'Invalid Parameters.'});
 
+        room.id = room.id.toLowerCase();
         room.owner = new Client(req.session.id).setName(room.owner.name);
         if (!RoomHandler.roomIdAlreadyExists(room.id)) room.id = RoomHandler.createRoom(room).id;
 
