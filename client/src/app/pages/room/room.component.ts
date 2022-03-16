@@ -45,8 +45,8 @@ export class RoomComponent implements OnInit, AfterViewInit, OnDestroy
 
         try
         {
-            const roomId: string = this.route.snapshot.paramMap.get('id')?.toLowerCase();
-            this.room.namespace = io(`/${roomId}`);
+            const roomId: string = this.route.snapshot.paramMap.get('id');
+            this.room.namespace = io(`/${roomId?.toLowerCase()}`);
             this.listenOnEvents();
             this.titleService.setTitle(`Together in ${roomId}`);
         }
