@@ -10,12 +10,20 @@ export class LocalStorage
      */
     public getItems(): any
     {
-        const items: any = JSON.parse(localStorage.getItem(this.key));
-        if (items === null || items === undefined)
+        try
         {
+            const items: any = JSON.parse(localStorage.getItem(this.key));
+            if (items === null || items === undefined)
+            {
+                return null;
+            }
+            return items;
+        }
+        catch (e)
+        {
+            console.error('Could not parse items from localStorage.');
             return null;
         }
-        return items;
     }
 
     /**

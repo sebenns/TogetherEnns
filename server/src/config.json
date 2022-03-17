@@ -11,5 +11,60 @@
     "MAG_AGE": 86400000,
     "RESAVE": true,
     "ROLLING": true
+  },
+  "BOTS": {
+    "CACHED_DAYS": 365,
+    "ALLOWED": [
+      "discordbot",
+      "googlebot",
+      "baiduspider",
+      "facebookexternalhit",
+      "twitterbot",
+      "rogerbot",
+      "linkedinbot",
+      "embedly|quora\\ link\\ preview",
+      "howyoubot",
+      "outbrain",
+      "pinterest",
+      "slackbot",
+      "vkShare",
+      "W3C_Validator"
+    ],
+    "SENTENCES": [
+      "Darling, I wanna spend my time with you in %s!",
+      "%s is open! It's time to change the world!",
+      "Wibbly, wobbly, timey, wimey, Tardis has landed in %s.",
+      "It's time to test your reflexes! %s waits.",
+      "If %s must be unwritten, let it be unwritten.",
+      "What can I say, except %s? It's okay, it's okay to welcome!",
+      "What's the worst that can happen in %s?",
+      "I love watch2gether, but I am still in %s, sorry bro!",
+      "Does it even make sense to sit in %s?",
+      "Konichiwa, Hello, Hallo, Ni hao. I am waitin' in %s for you!",
+      "Born in blood. Stained in red. Bound by love. %s.",
+      "Like broken angels, wingless, cast from heaven's gate. %s.",
+      "Tumble down again, %s. Fa la la la la la!",
+      "One brings shadow, one brings the %s.",
+      "Hark! Temptation rings! %s is ready for you!",
+      "Children of the land answer this: %s",
+      "If we can't protect %s, you can be damn sure we'll avenge it!",
+      "If we're going to win this fight, some of us might have to lose %s.",
+      "%s is flying, we're fighting an army of robots, and I have a bow and arrow. None of this makes sense.",
+      "These guys come from %s, Captain. They're basically Gods.",
+      "Hey you! Your savior is here! Sittin' in %s",
+      "Now if you'll excuse me, I have to destroy %s.",
+      "You were made to be ruled. In the end, you will always watch videos with me in %s.",
+      "Wherever you decide to be, that's were you belong. Psst.. %s.",
+      "You gotta do stuff for people beyond just yourself if you wanna watch videos in %s.",
+      "Whip 'em, %s! It's already time, hehe.",
+      "Yeah? Well, too bad for you - I'm done runnin' away from %s"
+    ],
+    "IMAGES": [
+      "togetherenns_embed_var_1",
+      "togetherenns_embed_var_2",
+      "togetherenns_embed_var_3",
+      "togetherenns_embed_var_4",
+      "togetherenns_embed_var_5"
+    ]
   }
 }
