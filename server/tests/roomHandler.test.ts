@@ -50,7 +50,7 @@ describe('RoomHandler', () =>
                 });
             expect(res.statusCode).toEqual(201);
             expect(RoomHandler.rooms.length).toBeGreaterThan(0);
-            expect(RoomHandler.rooms.find((r: Room) => r.id === 'MyLovelyRoom')).toBeTruthy();
+            expect(RoomHandler.rooms.find((r: Room) => r.id === 'MyLovelyRoom'.toLowerCase())).toBeTruthy();
         });
 
         it('should fail to create a new room without room in request', async () =>

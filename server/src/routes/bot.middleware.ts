@@ -13,7 +13,7 @@ export const botMiddleware = (req: Request, res: Response, next: NextFunction): 
 {
     const botList: string[] = CFG.BOTS.ALLOWED as string[];
     const currAgent: string = req.get('User-Agent')?.toLowerCase();
-    const isAgentBot: string = botList.find((botAgent: string) => currAgent.search(botAgent) !== -1);
+    const isAgentBot: string = botList.find((botAgent: string) => currAgent?.search(botAgent) !== -1);
 
     if (currAgent && isAgentBot) return handleBotRequest(req, res);
     return next();
