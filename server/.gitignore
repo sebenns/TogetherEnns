@@ -1,8 +1,10 @@
 # See http://help.github.com/ignore-files/ for more about ignoring files.
 
+# ignore cached index file in Renderer
+/src/**/renderer/index.html
+
 # ignore docs due to autogen
 /docs
-/cache
 
 # js files
 *.js
