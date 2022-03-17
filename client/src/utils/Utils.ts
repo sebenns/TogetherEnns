@@ -1,4 +1,10 @@
-import {adjectives, animals, colors, uniqueNamesGenerator} from 'unique-names-generator';
+import {adjectives, colors, uniqueNamesGenerator} from 'unique-names-generator';
+
+const ffDictionary = [
+    'Paladin', 'Warrior', 'DarkKnight', 'Gunbreaker', 'WhiteMage', 'Scholar', 'Astrologian', 'Sage', 'Monk', 'Dragoon',
+    'Ninja', 'Samurai', 'Reaper', 'Bard', 'Machinist', 'Dancer', 'BlackMage', 'Summoner', 'RedMage', 'BlueMage',
+    'Thancred', 'Yshtola', 'Alisaie', 'Alphinaud', 'Zenos', 'Gaius', 'EmetSelch', 'Hytholodaeus', 'Venat', 'Urianger'
+];
 
 export enum SpecialChar
 {
@@ -66,7 +72,7 @@ export class Util
     public static generatedUName(): string
     {
         return uniqueNamesGenerator({
-            dictionaries: [colors, adjectives, animals],
+            dictionaries: [colors, adjectives, ffDictionary],
             separator   : '',
             length      : 3,
             style       : 'capital'

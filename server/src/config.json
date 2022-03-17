@@ -11,5 +11,35 @@
     "MAG_AGE": 86400000,
     "RESAVE": true,
     "ROLLING": true
+  },
+  "BOTS": {
+    "ALLOWED": [
+      "discordbot",
+      "googlebot",
+      "baiduspider",
+      "facebookexternalhit",
+      "twitterbot",
+      "rogerbot",
+      "linkedinbot",
+      "embedly|quora\\ link\\ preview",
+      "howyoubot",
+      "outbrain",
+      "pinterest",
+      "slackbot",
+      "vkShare",
+      "W3C_Validator"
+    ],
+    "SENTENCES": [
+      "Darling, I wanna spend my time with you in %s!",
+      "$s is open! It's time to change the world!",
+      "Wibbly, wobbly, timey, wimey, Tardis has landed in %s.",
+      "It's time to test your reflexes! %s waits.",
+      "If %s must be unwritten, let it be unwritten.",
+      "What can I say, except %s? It's okay, it's okay to welcome!",
+      "What's the worst that can happen in %s?",
+      "I love watch2gether, but I am still in %s, sorry bro!",
+      "Does it even make sense to sit in %s?",
+      "Konichiwa, Hello, Hallo, Ni hao. I am waitin' in %s for you!"
+    ]
   }
 }
