@@ -3,10 +3,8 @@
   "compilerOptions": {
     "resolveJsonModule": true,
     "module": "commonjs",
+    "skipLibCheck": true,
     "target": "es5",
     "sourceMap": true
-  },
-  "exclude": [
-    "node_modules"
-  ]
+  }
 }
