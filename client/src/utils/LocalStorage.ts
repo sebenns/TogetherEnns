@@ -21,7 +21,7 @@ export class LocalStorage
         }
         catch (e)
         {
-            console.error("Could not parse items from localStorage.");
+            console.error('Could not parse items from localStorage.');
             return null;
         }
     }

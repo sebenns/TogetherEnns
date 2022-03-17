@@ -4,6 +4,7 @@ import * as path from "path";
 import {RoomCreateData, RoomHandler} from '../sockets/rooms/RoomHandler';
 import {Client} from '../sockets/clients/Client';
 import {SpecialChar, Util} from '../utils/Utils';
+import {botMiddleware} from './bot.middleware';
 
 const appPath: string = path.resolve(__dirname, '..', '..', '..', 'client', 'dist', 'tg-app');
 
@@ -24,6 +25,9 @@ const room = express.Router();
 
 export const loadRoutes = (app: Express): void =>
 {
+    // Mounting Middlewares on top
+    app.use(botMiddleware);
+
     // Mounting following routes on api
     app.use(routes.api, api);
     api.use(routes.room.default, room);
