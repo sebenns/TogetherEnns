@@ -10,7 +10,6 @@ export class Renderer
 
     /**
      * Generates a response html-string for te-rooms containing Open Graph & Open Embed data
-     * @param {string} hostName Current host for retrieving images of room-embed
      * @param {string} roomName Room name which will be used in the generation process
      * @returns {string} Generated html string
      */
