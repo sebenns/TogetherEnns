@@ -10,11 +10,10 @@ export class Renderer
 
     /**
      * Generates a response html-string for te-rooms containing Open Graph & Open Embed data
-     * @param {string} hostName Current host for retrieving images of room-embed
      * @param {string} roomName Room name which will be used in the generation process
      * @returns {string} Generated html string
      */
-    public static generateRoomFile(hostName: string, roomName: string): string
+    public static generateRoomFile(roomName: string): string
     {
         const roomFilePath: string = path.resolve(__dirname, 'room.html');
 
@@ -27,7 +26,7 @@ export class Renderer
 
             let roomFile: string = fs.readFileSync(roomFilePath, 'utf-8');
             roomFile = roomFile.replace('RoomDescription', sprintf(randomSentence, roomName));
-            roomFile = roomFile.replace('RoomImage', `https://${hostName}/assets/embeds/${randomImage}.png`);
+            roomFile = roomFile.replace('RoomImage', `https://togetherenns.de/assets/embeds/${randomImage}.png`);
 
             return roomFile;
         }

@@ -34,7 +34,7 @@ export class ClientSettingsComponent implements OnInit, AfterViewInit, OnDestroy
         this.clientListSubscription = this.room.clientsChange.subscribe((clientList: Client[]) =>
         {
             const self: Client = clientList.find((c: Client) => c.socketId === this.room.namespace.id);
-            this.nickname = self.name;
+            if (this.nickname === '') this.nickname = self.name;
         });
 
         this.listenOnEvents();

@@ -35,7 +35,7 @@ async function handleBotRequest(req: Request, res: Response): Promise<Response>
         {
             const roomName: string = paths.shift();
             if (!roomName) return res.status(400).send('');
-            const roomFile: string = Renderer.generateRoomFile(req.hostname, roomName);
+            const roomFile: string = Renderer.generateRoomFile(roomName);
 
             res.set('Cache-control', 'public, max-age=600');
             return res.status(200).send(roomFile);
