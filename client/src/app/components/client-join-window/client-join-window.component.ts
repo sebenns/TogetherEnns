@@ -13,10 +13,10 @@ declare const bootstrap;
 
 @Component({
     selector   : 'app-client-settings',
-    templateUrl: './client-settings.component.html',
-    styleUrls  : ['./client-settings.component.scss']
+    templateUrl: './client-join-window.component.html',
+    styleUrls  : ['./client-join-window.component.scss']
 })
-export class ClientSettingsComponent implements OnInit, AfterViewInit, OnDestroy
+export class ClientJoinWindowComponent implements OnInit, AfterViewInit, OnDestroy
 {
     public lang = LangManager;
     public playAnim: AnimationOptions = {path: '/assets/animations/play_button.json'};
