@@ -105,7 +105,7 @@ export class AppComponent implements OnInit
             },
             {
                 name   : 'twitter:image',
-                content: 'https://togetherenns.de/assets/embeds/togetherenns_embed_var_1.png'
+                content: 'https://togetherenns.de/assets/embeds/togetherenns_embed_var_3.png'
             },
             {
                 name   : 'twitter:site',

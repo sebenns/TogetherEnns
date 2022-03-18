@@ -12,7 +12,6 @@ import {HttpClientModule} from '@angular/common/http';
 import {ToastsComponent} from './components/toasts/toasts.component';
 import {SettingsPanelComponent} from './components/settings-panel/settings-panel.component';
 import {ClientJoinWindowComponent} from './components/client-join-window/client-join-window.component';
-import {VideoManagerComponent} from './components/video-manager/video-manager.component';
 import {ClientListComponent} from './components/client-list/client-list.component';
 import {NavbarComponent} from './components/navbar/navbar.component';
 import {FormsModule} from '@angular/forms';
@@ -29,7 +28,6 @@ export const playerFactory = () => player;
         ToastsComponent,
         SettingsPanelComponent,
         ClientJoinWindowComponent,
-        VideoManagerComponent,
         ClientListComponent,
         NavbarComponent,
         VideoWidgetComponent,
