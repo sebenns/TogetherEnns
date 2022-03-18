@@ -21,7 +21,7 @@ export class ClientJoinWindowComponent implements OnInit, AfterViewInit, OnDestr
     public lang = LangManager;
     public playAnim: AnimationOptions = {path: '/assets/animations/play_button.json'};
 
-    public nickname = '';
+    public nickname;
     private nickStorage = new LocalStorage('nickname');
 
     private modalElement: HTMLElement;
@@ -34,7 +34,7 @@ export class ClientJoinWindowComponent implements OnInit, AfterViewInit, OnDestr
         this.clientListSubscription = this.room.clientsChange.subscribe((clientList: Client[]) =>
         {
             const self: Client = clientList.find((c: Client) => c.socketId === this.room.namespace.id);
-            if (this.nickname === '') this.nickname = self.name;
+            if (this.nickname === undefined) this.nickname = self.name;
         });
 
         this.listenOnEvents();
@@ -74,23 +74,20 @@ export class ClientJoinWindowComponent implements OnInit, AfterViewInit, OnDestr
     // Easter egg responses for nickname change
     public getEasterEggNickResponse(): string
     {
-        switch (this.nickname?.toLowerCase())
+        const availableNameEggs: string[] = ['sebb', 'yusako', 'gramma', 'togetherenns', 'synox', 'rippchen', 'gaius',
+            'thancred', 'hyper', 'reptil', 'ahri', 'jinx', 'riven', 'orianna', 'cat'];
+
+        if (availableNameEggs.includes(this.nickname?.toLowerCase()))
         {
-            case '':
-                return 'CLIENT_SETTINGS_NICKNAME_ERR';
-            case 'sebb':
-                return 'CLIENT_SETTINGS_NICKNAME_SEBB';
-            case 'yusako':
-                return 'CLIENT_SETTINGS_NICKNAME_YUSAKO';
-            case 'gramma':
-                return 'CLIENT_SETTINGS_NICKNAME_GRAMMA';
-            case 'togetherenns':
-                return 'CLIENT_SETTINGS_NICKNAME_TOGETHERENNS';
-            case 'synox':
-                return 'CLIENT_SETTINGS_NICKNAME_SYNOX';
-            default:
-                return 'CLIENT_SETTINGS_NICKNAME_LABEL';
+            return `CLIENT_SETTINGS_NICKNAME_${this.nickname?.toUpperCase()}`;
         }
+
+        if (this.nickname === '')
+        {
+            return 'CLIENT_SETTINGS_NICKNAME_ERR';
+        }
+
+        return 'CLIENT_SETTINGS_NICKNAME_LABEL';
     }
 
     // Listener for client settings events

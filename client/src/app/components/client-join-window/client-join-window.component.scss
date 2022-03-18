@@ -18,28 +18,41 @@
   position: relative;
 
   .modal-subtitle {
-    font-size: 20pt;
-    position: relative;
+    font-size: 15pt;
     left: 60px;
     top: -5px;
+
+    @include media-breakpoint-up(sm) {
+      font-size: 20pt;
+      position: relative;
+    }
   }
 
   .title-icon {
     position: absolute;
-    width: 80px;
-    right: 28px;
+    width: 60px;
+    right: 20px;
     top: 10px;
+
+    @include media-breakpoint-up(sm) {
+      width: 80px;
+      right: 28px;
+    }
   }
 
   .close {
     position: absolute;
-    right: -25px;
+    right: -20px;
     top: -25px;
     background: map_get(map_get($root, accent), 20);
     padding: 10px;
     border-radius: 100%;
     border: 2px solid map_get(map_get($root, accent), 20);
     transition: background-color .3s ease-in-out;
+
+    @include media-breakpoint-up(sm) {
+      right: -25px;
+    }
 
     &:hover {
       background: map_get(map_get($root, accent), 30);
@@ -123,6 +136,10 @@
       border-top: 34px solid map_get(map_get($root, accent), 10);
       z-index: -1;
       transform: rotate(135deg);
+
+      @include media-breakpoint-down(sm) {
+        display: none;
+      }
     }
 
     &:before {
@@ -135,6 +152,10 @@
       border-top: 34px solid map_get(map_get($root, accent), 10);
       z-index: -1;
       transform: rotate(-135deg);
+
+      @include media-breakpoint-down(sm) {
+        display: none;
+      }
     }
   }
 }
