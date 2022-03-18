@@ -43,11 +43,12 @@ export class SettingsPanelComponent implements OnInit
             }
         },
         {
-            title: 'ROOM_SETTINGS_LOOP_VIDEO',
-            img  : 'repeat',
-            value: false,
-            fn   : this.toggleSetting.bind(this),
-            perm : {
+            title    : 'ROOM_SETTINGS_LOOP_VIDEO',
+            img      : 'repeat',
+            activeImg: 'repeat_on',
+            value    : false,
+            fn       : this.toggleSetting.bind(this),
+            perm     : {
                 id  : Permission.LoopVideo,
                 set : PermLevel.OnlyOwner,
                 view: PermLevel.All
