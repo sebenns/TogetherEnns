@@ -9,7 +9,6 @@ export const EVENTS = {
         CLIENT_REQUESTS_OWNER : 'client_requests_owner',
         CLIENT_REFUSES_REQUEST: 'client_refuses_request',
         CLIENT_GRANTS_OWNER   : 'client_grants_owner',
-        CLIENT_CHANGED_NAME   : 'client_changed_name',
     },
     SETTING      : {
         INITIALIZED_SETTINGS: 'settings_initialize',
@@ -26,6 +25,7 @@ export const EVENTS = {
         CLIENT_GET_VIDEO     : 'client_get_video',
     },
     VIDEO_MANAGER: {
+        MANAGER_GET_HISTORY         : 'manager_get_history',
         MANAGER_GET_PLAYLIST        : 'manager_get_playlist',
         MANAGER_LOAD_NEXT_VIDEO     : 'manager_load_next_video',
         MANAGER_ADD_TO_PLAYLIST     : 'manager_add_to_playlist',

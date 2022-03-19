@@ -16,6 +16,7 @@ import {ClientListComponent} from './components/client-list/client-list.componen
 import {NavbarComponent} from './components/navbar/navbar.component';
 import {FormsModule} from '@angular/forms';
 import {VideoWidgetComponent} from './components/video-widget/video-widget.component';
+import {PlaylistCanvasComponent} from './components/playlist-canvas/playlist-canvas.component';
 
 export const playerFactory = () => player;
 
@@ -31,6 +32,7 @@ export const playerFactory = () => player;
         ClientListComponent,
         NavbarComponent,
         VideoWidgetComponent,
+        PlaylistCanvasComponent,
     ],
     imports: [
         BrowserModule,

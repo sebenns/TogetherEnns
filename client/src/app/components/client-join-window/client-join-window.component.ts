@@ -27,13 +27,13 @@ export class ClientJoinWindowComponent implements OnInit, AfterViewInit, OnDestr
     private modalElement: HTMLElement;
     private clientListSubscription: Subscription;
 
-    constructor(private room: RoomService) { }
+    constructor(private roomService: RoomService) { }
 
     public ngOnInit(): void
     {
-        this.clientListSubscription = this.room.clientsChange.subscribe((clientList: Client[]) =>
+        this.clientListSubscription = this.roomService.clientsChange.subscribe((clientList: Client[]) =>
         {
-            const self: Client = clientList.find((c: Client) => c.socketId === this.room.namespace.id);
+            const self: Client = clientList.find((c: Client) => c.socketId === this.roomService.namespace.id);
             if (this.nickname === undefined) this.nickname = self.name;
         });
 
@@ -59,8 +59,8 @@ export class ClientJoinWindowComponent implements OnInit, AfterViewInit, OnDestr
         this.nickname = Util.replaceSpecialChars(this.nickname, SpecialChar.all);
         this.nickStorage.setItems(this.nickname);
 
-        const payload: RoomEvent = {client: {name: this.nickname, data: null, socketId: this.room.namespace.id}};
-        this.room.namespace.emit(EVENTS.CLIENT.CLIENT_CHANGED_NAME, payload);
+        const payload: RoomEvent = {client: {name: this.nickname, data: null, socketId: this.roomService.namespace.id}};
+        this.roomService.namespace.emit(EVENTS.CLIENT.CLIENT_CHANGED_NAME, payload);
         this.hideModalWindow();
     }
 
@@ -93,15 +93,15 @@ export class ClientJoinWindowComponent implements OnInit, AfterViewInit, OnDestr
     // Listener for client settings events
     private listenOnEvents(): void
     {
-        this.room.namespace.on(EVENTS.CLIENT.CLIENT_CHANGED_NAME, this.handleChangedNickname.bind(this));
+        this.roomService.namespace.on(EVENTS.CLIENT.CLIENT_CHANGED_NAME, this.handleChangedNickname.bind(this));
     }
 
     // Changes the current nickname received by event
     private handleChangedNickname(payload: RoomEvent): void
     {
         const clientData: ClientData = payload.client;
-        const client: Client = this.room.clients.find((c: Client) => c.socketId === clientData.socketId);
+        const client: Client = this.roomService.clients.find((c: Client) => c.socketId === clientData.socketId);
         client?.setName(clientData.name);
-        this.room.clientsChange.next(this.room.clients);
+        this.roomService.clientsChange.next(this.roomService.clients);
     }
 }

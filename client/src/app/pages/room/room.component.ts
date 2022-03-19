@@ -25,7 +25,7 @@ export class RoomComponent implements OnInit, AfterViewInit, OnDestroy
     private readonly oldTitle: string;
 
     constructor(private route: ActivatedRoute, private router: Router, private alertService: AlertService,
-                private titleService: Title, public room: RoomService)
+                private titleService: Title, public roomService: RoomService)
     {
         this.oldTitle = this.titleService.getTitle();
     }
@@ -46,7 +46,7 @@ export class RoomComponent implements OnInit, AfterViewInit, OnDestroy
         try
         {
             const roomId: string = this.route.snapshot.paramMap.get('id');
-            this.room.namespace = io(`/${roomId?.toLowerCase()}`);
+            this.roomService.namespace = io(`/${roomId?.toLowerCase()}`);
             this.listenOnEvents();
             this.titleService.setTitle(`Together in ${roomId}`);
         }
@@ -55,13 +55,14 @@ export class RoomComponent implements OnInit, AfterViewInit, OnDestroy
             handleError(e);
         }
 
-        this.room.namespace.on('connect_error', (e) =>
+        this.roomService.namespace.on('connect_error', (e) =>
         {
             handleError(e);
         });
     }
 
-    public ngAfterViewInit(): void {
+    public ngAfterViewInit(): void
+    {
         const clientSettingsElement = document.getElementById('client-settings-modal');
         const modalInstance = new bootstrap.Modal(clientSettingsElement);
         modalInstance.show();
@@ -69,17 +70,26 @@ export class RoomComponent implements OnInit, AfterViewInit, OnDestroy
 
     public ngOnDestroy(): void
     {
-        if (this.room.namespace) this.room.namespace.disconnect();
+        if (this.roomService.namespace) this.roomService.namespace.disconnect();
         this.titleService.setTitle(this.oldTitle);
+    }
+
+    // Shows the playlist canvas
+    public togglePlaylistCanvas(): void
+    {
+        const playlistCanvas: HTMLElement = document.getElementById('playlistCanvas');
+        let canvasInstance = bootstrap.Offcanvas.getInstance(playlistCanvas);
+        if (!canvasInstance) canvasInstance = new bootstrap.Offcanvas(playlistCanvas);
+        canvasInstance?.show();
     }
 
     // EventHandler for an OwnerChangeEvent
     public onOwnerChangeEvent(owner: Client): void
     {
-        this.room.ownerChange.next(owner);
+        this.roomService.ownerChange.next(owner);
         this.alertService.success(
             this.lang.get('ROOM_OWNER_HAS_CHANGED_TITLE'),
-            this.lang.get('ROOM_OWNER_HAS_CHANGED_MESSAGE', this.room.owner.name),
+            this.lang.get('ROOM_OWNER_HAS_CHANGED_MESSAGE', this.roomService.owner.name),
             10
         );
     }
@@ -87,21 +97,21 @@ export class RoomComponent implements OnInit, AfterViewInit, OnDestroy
     // EventListener for this component
     private listenOnEvents(): void
     {
-        this.room.namespace.on(EVENTS.ROOM.CLIENT_JOINED_ROOM, this.handleClientMovements.bind(this));
-        this.room.namespace.on(EVENTS.ROOM.CLIENT_LEFT_ROOM, this.handleClientMovements.bind(this));
-        this.room.namespace.on(EVENTS.ROOM.CLIENT_LIST_UPDATE, (payload: RoomEvent) => this.setClientList(payload.clientList));
-        this.room.namespace.on(EVENTS.ROOM.CLIENT_REQUESTS_OWNER, this.handleRequestOwner.bind(this));
-        this.room.namespace.on(EVENTS.ROOM.CLIENT_GRANTS_OWNER, this.handleGrantOwner.bind(this));
-        this.room.namespace.on(EVENTS.ROOM.CLIENT_REFUSES_REQUEST, this.handleRefusesRequest.bind(this));
-        this.room.namespace.on(EVENTS.RATE_LIMIT.EXCEEDED, this.handleRateLimited.bind(this));
-        this.room.namespace.on('disconnect', this.handleDisconnected.bind(this));
+        this.roomService.namespace.on(EVENTS.ROOM.CLIENT_JOINED_ROOM, this.handleClientMovements.bind(this));
+        this.roomService.namespace.on(EVENTS.ROOM.CLIENT_LEFT_ROOM, this.handleClientMovements.bind(this));
+        this.roomService.namespace.on(EVENTS.ROOM.CLIENT_LIST_UPDATE, (payload: RoomEvent) => this.setClientList(payload.clientList));
+        this.roomService.namespace.on(EVENTS.ROOM.CLIENT_REQUESTS_OWNER, this.handleRequestOwner.bind(this));
+        this.roomService.namespace.on(EVENTS.ROOM.CLIENT_GRANTS_OWNER, this.handleGrantOwner.bind(this));
+        this.roomService.namespace.on(EVENTS.ROOM.CLIENT_REFUSES_REQUEST, this.handleRefusesRequest.bind(this));
+        this.roomService.namespace.on(EVENTS.RATE_LIMIT.EXCEEDED, this.handleRateLimited.bind(this));
+        this.roomService.namespace.on('disconnect', this.handleDisconnected.bind(this));
     }
 
     // EventHandler for clientMovements during RoomEvents
     private handleClientMovements(payload: RoomEvent): void
     {
         this.setClientList(payload.clientList);
-        this.room.ownerChange.next(new Client(payload.owner?.name).setSocket(payload.owner?.socketId));
+        this.roomService.ownerChange.next(new Client(payload.owner?.name).setSocket(payload.owner?.socketId));
     }
 
     // EventHandler for requesting owner
@@ -113,11 +123,11 @@ export class RoomComponent implements OnInit, AfterViewInit, OnDestroy
         const callbacks: DialogCallbacks = {
             success: {
                 title: this.lang.get('ROOM_OWNER_DIALOG_REQUEST_ACCEPT'),
-                fn   : () => this.room.namespace.emit(EVENTS.ROOM.CLIENT_GRANTS_OWNER, clientData),
+                fn   : () => this.roomService.namespace.emit(EVENTS.ROOM.CLIENT_GRANTS_OWNER, clientData),
             },
             error  : {
                 title: this.lang.get('ROOM_OWNER_DIALOG_REQUEST_DECLINE'),
-                fn   : () => this.room.namespace.emit(EVENTS.ROOM.CLIENT_REFUSES_REQUEST, clientData)
+                fn   : () => this.roomService.namespace.emit(EVENTS.ROOM.CLIENT_REFUSES_REQUEST, clientData)
             },
         };
 
@@ -163,7 +173,7 @@ export class RoomComponent implements OnInit, AfterViewInit, OnDestroy
     {
         const clients: Client[] = [];
         clientList.forEach((c) => clients.push(new Client(c.name).setSocket(c.socketId).setData(c.data)));
-        this.room.clientsChange.next(clients);
+        this.roomService.clientsChange.next(clients);
     }
 
     // Handles rate limitations in the room

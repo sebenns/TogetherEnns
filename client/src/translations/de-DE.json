@@ -40,6 +40,7 @@
   "VIDEO_WIDGET_BTN_FIRST_VIDEO": "Erstes Video",
   "VIDEO_WIDGET_BTN_LAST_VIDEO": "Letztes Video",
   "VIDEO_WIDGET_BTN_PLAY_VIDEO": "Video abspielen",
+  "ROOM_MENU_BTN_PLAYLIST": "Playlist",
   "VIDEO_WIDGET_REMOVED_VIDEO_TITLE" : "Video entfernt",
   "VIDEO_WIDGET_REMOVED_VIDEO_MESSAGE": "Das Video wurde erfolgreich aus der Playlist verbannt.",
   "VIDEO_WIDGET_NO_PERMISSIONS_TITLE": "Du hast keine Recht.",

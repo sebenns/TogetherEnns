@@ -26,13 +26,14 @@ body {
   }
 
   &:hover {
-    background-color: map_get(map_get($root, accent), 30);
+    background-color: map_get(map_get($root, accent), 40);
     border: 1px solid map_get(map_get($root, accent), 0);
   }
 
   &:focus, :active {
-    background-color: map_get(map_get($root, accent), 30);
-    border: 1px solid map_get(map_get($root, accent), 30);
+    background-color: map_get(map_get($root, accent), 40);
+    border: 1px solid map_get(map_get($root, accent), 40);
+    box-shadow: none !important;
   }
 }
 

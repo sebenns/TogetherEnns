@@ -3,6 +3,12 @@
 @import "../../../../node_modules/bootstrap/scss/variables";
 @import "../../../../node_modules/bootstrap/scss/mixins/_breakpoints";
 
+.video-widget {
+  margin-bottom: 35px;
+  position: relative;
+  z-index: 2;
+}
+
 .video-overview {
   position: relative;
 
@@ -13,9 +19,11 @@
   .img-thumbnail {
     object-fit: cover;
     background-color: map_get(map_get($root, accent), 10);
-    border-color: map_get(map_get($root, accent), 10);
-    border-width: 3px;
-    box-shadow: 0 -1px 1px map_get(map_get($root, tints), 0);
+    border-color: map_get(map_get($root, accent), 0);
+    border-radius: 0;
+    border-width: 2px;
+    border-left: 0;
+    border-right: 0;
   }
 
   img {
@@ -28,11 +36,12 @@
     transition: all .3s ease-in-out;
 
     &:hover {
-      background-color: map_get(map_get($root, accent), 25) !important;
+      background-color: map_get(map_get($root, accent), 30) !important;
     }
 
     &:active {
       background-color: map_get(map_get($root, accent), 30) !important;
+      border-color: map_get(map_get($root, accent), 30) !important;
     }
 
     &:disabled, &.disabled

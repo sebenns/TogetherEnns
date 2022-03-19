@@ -18,16 +18,16 @@ export class ClientListComponent implements OnInit, OnDestroy
     private clientListSubscription: Subscription;
     private ownerSubscription: Subscription;
 
-    constructor(private room: RoomService) {}
+    constructor(private roomService: RoomService) {}
 
     public ngOnInit(): void
     {
-        this.clientListSubscription = this.room.clientsChange.subscribe((clientList: Client[]) =>
+        this.clientListSubscription = this.roomService.clientsChange.subscribe((clientList: Client[]) =>
         {
             this.clientList = clientList;
             this.clientList.sort(this.sortByOwner.bind(this));
         });
-        this.ownerSubscription = this.room.ownerChange.subscribe((owner: Client) =>
+        this.ownerSubscription = this.roomService.ownerChange.subscribe((owner: Client) =>
         {
             this.owner = owner;
             this.clientList.sort(this.sortByOwner.bind(this));

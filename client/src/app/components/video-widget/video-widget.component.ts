@@ -1,30 +1,43 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import {RoomService} from '../../services/room.service';
-import {Video, VideoWidgetEvent} from './video-widget.interface';
+import {VideoWidgetEvent} from './video-widget.interface';
 import {EVENTS} from '../../app.events';
 import {VideoEvent, VideoStateChangeEvent} from '../video-player/video-player.interface';
 import {LangManager} from '../../../utils/LangManager';
 import {Permission} from '../settings-panel/settings.interfaces';
 import {AlertService} from '../../services/alert.service';
+import {PlaylistService, Video} from '../../services/playlist.service';
+import {Subscription} from 'rxjs';
 
 @Component({
     selector   : 'app-video-widget',
     templateUrl: './video-widget.component.html',
     styleUrls  : ['./video-widget.component.scss']
 })
-export class VideoWidgetComponent implements OnInit
+export class VideoWidgetComponent implements OnInit, OnDestroy
 {
     public lang = LangManager;
 
     public playlist: Video[] = [];
+    public playlistSubscription: Subscription;
     public selectedVideo: Video;
 
-    constructor(private room: RoomService, private alert: AlertService) { }
+    constructor(private roomService: RoomService, private playlistService: PlaylistService, private alert: AlertService) { }
 
-    ngOnInit(): void
+    public ngOnInit(): void
     {
-        this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_GET_PLAYLIST);
+        this.roomService.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_GET_PLAYLIST);
+        this.playlistSubscription = this.playlistService.playlistChange.subscribe((playlist: Video[]) =>
+        {
+            this.playlist = playlist;
+            this.selectedVideo = this.playlist[0];
+        });
         this.initWidgetListener();
+    }
+
+    public ngOnDestroy(): void
+    {
+        this.playlistSubscription.unsubscribe();
     }
 
     // Handles button click on "external btn", opens external web page in a new window
@@ -37,8 +50,8 @@ export class VideoWidgetComponent implements OnInit
     public onRemoveVideo(): void
     {
         if (!this.checkWidgetPermissions()) return;
-        const payload: VideoEvent = {id: this.selectedVideo.id, state: null, initiator: this.room.namespace.id};
-        this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_REMOVE_FROM_PLAYLIST, payload);
+        const payload: VideoEvent = {id: this.selectedVideo.id, state: null, initiator: this.roomService.namespace.id};
+        this.roomService.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_REMOVE_FROM_PLAYLIST, payload);
 
         this.alert.info(
             this.lang.get('VIDEO_WIDGET_REMOVED_VIDEO_TITLE'),
@@ -52,32 +65,27 @@ export class VideoWidgetComponent implements OnInit
     {
         if (!this.checkWidgetPermissions()) return;
         const payload: VideoStateChangeEvent = {
-            initiator  : this.room.namespace.id,
+            initiator  : this.roomService.namespace.id,
             id         : this.selectedVideo.id,
             videoId    : this.selectedVideo.youtubeId,
             state      : null,
             currentTime: this.selectedVideo.currentTime,
             speed      : this.selectedVideo.speed
         };
-        this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_LOAD_NEXT_VIDEO, payload);
+        this.roomService.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_LOAD_NEXT_VIDEO, payload);
     }
 
     // Set ups listener to listen on video manager events thrown via sockets
     private initWidgetListener(): void
     {
-        this.room.namespace.on(EVENTS.VIDEO_MANAGER.MANAGER_GET_PLAYLIST,
-            (payload: VideoWidgetEvent) =>
-            {
-                this.playlist = payload.playlist;
-                this.selectedVideo = this.playlist[0];
-            }
-        );
+        this.roomService.namespace.on(EVENTS.VIDEO_MANAGER.MANAGER_GET_PLAYLIST,
+            (payload: VideoWidgetEvent) => this.playlistService.playlistChange.next(payload.playlist));
     }
 
     // Checks permissions for the video widget
     private checkWidgetPermissions(): boolean
     {
-        if (this.room.checkSetting(Permission.OnlyOwner) && this.room.namespace.id !== this.room.owner.socketId)
+        if (this.roomService.checkSetting(Permission.OnlyOwner) && this.roomService.namespace.id !== this.roomService.owner.socketId)
         {
             this.alert.error(
                 this.lang.get('VIDEO_WIDGET_NO_PERMISSIONS_TITLE'),

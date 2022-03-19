@@ -14,6 +14,15 @@
             <div class="bg-dark position-fixed min-vh-100 w-auto d-flex flex-column">
                 <app-video-widget></app-video-widget>
 
+                <div class="menu-buttons mx-4 px-2">
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-primary rounded-3" (click)="togglePlaylistCanvas()">
+                            <span class="material-icons align-middle">playlist_play</span>
+                            <span class="te-tooltip">{{lang.get("ROOM_MENU_BTN_PLAYLIST")}}</span>
+                        </button>
+                    </div>
+                </div>
+
                 <div class="floating-client-list" [class.active]="toggleClientList">
                     <div class="header-bar row justify-content-around pointer"
                          (click)="toggleClientList = !toggleClientList">
@@ -21,7 +30,7 @@
                             <span class="material-icons">groups</span>
                         </div>
                         <div class="col-6 pt-1 text-center">
-                            <span class="viewer-count">{{room.clients.length}}</span>
+                            <span class="viewer-count">{{roomService.clients.length}}</span>
                             {{lang.get("ROOM_CLIENT_LIST_TITLE")}}
                         </div>
                         <div class="col-2 pt-1 text-end">
@@ -38,4 +47,4 @@
 </div>
 
 <app-client-settings></app-client-settings>
-
+<app-playlist-canvas></app-playlist-canvas>
