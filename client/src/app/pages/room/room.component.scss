@@ -94,6 +94,10 @@
     height: 300px;
   }
 
+  .viewer-count {
+    padding-right: 7px;
+  }
+
   .client-list-content {
     background: map_get(map_get($root, tints), 10);
     border-left: 10px solid map_get(map_get($root, accent), 10);

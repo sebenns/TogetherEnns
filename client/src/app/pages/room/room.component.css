@@ -73,6 +73,9 @@
 .floating-client-list.active {
   height: 300px;
 }
+.floating-client-list .viewer-count {
+  padding-right: 7px;
+}
 .floating-client-list .client-list-content {
   background: #171a1c;
   border-left: 10px solid #5b001f;
