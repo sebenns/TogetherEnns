@@ -8,6 +8,7 @@ import {Video, VideoState, YTVideo} from './Video';
 import {RoomEvent} from '../rooms/RoomListener';
 import {RateLimiterMemory, RateLimiterRes} from 'rate-limiter-flexible';
 import {Permission} from '../settings/Setting';
+import {Util} from '../../utils/Utils';
 
 export class VideoPlayerListener implements Listener
 {
@@ -192,8 +193,12 @@ export class VideoPlayerListener implements Listener
 
         // Check if a new video is waiting in the playlist
         const video: YTVideo = this.room.videoManager.getNextVideo() as YTVideo;
-        const playlist: Video[] = this.room.videoManager.playlist;
         if (!video) return;
+        const playlists: { playlist: Video[], history: Video[] } = {
+            playlist: Util.deepClone(this.room.videoManager.playlist),
+            history : Util.deepClone(this.room.videoManager.history)
+        };
+
         const payload: VideoStateChangeEvent = {
             videoId    : video.youtubeId,
             currentTime: video.currentTime,
@@ -202,6 +207,6 @@ export class VideoPlayerListener implements Listener
             initiator  : stateChangeEvent.initiator
         };
         this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_LOAD_NEXT_VIDEO, payload);
-        this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_GET_PLAYLIST, {playlist});
+        this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_GET_PLAYLIST, playlists);
     }
 }

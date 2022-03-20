@@ -78,8 +78,11 @@ export class VideoWidgetComponent implements OnInit, OnDestroy
     // Set ups listener to listen on video manager events thrown via sockets
     private initWidgetListener(): void
     {
-        this.roomService.namespace.on(EVENTS.VIDEO_MANAGER.MANAGER_GET_PLAYLIST,
-            (payload: VideoWidgetEvent) => this.playlistService.playlistChange.next(payload.playlist));
+        this.roomService.namespace.on(EVENTS.VIDEO_MANAGER.MANAGER_GET_PLAYLIST, (payload: VideoWidgetEvent) =>
+        {
+            this.playlistService.playlistChange.next(payload.playlist)
+            if (payload.history !== undefined) this.playlistService.historyChange.next(payload.history);
+        });
     }
 
     // Checks permissions for the video widget

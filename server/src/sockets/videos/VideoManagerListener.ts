@@ -7,10 +7,12 @@ import {VideoEvent, VideoStateChangeEvent} from './VideoHandler.interfaces';
 import {Video, YTVideo} from './Video';
 import {RoomEvent} from '../rooms/RoomListener';
 import {Permission} from '../settings/Setting';
+import {Util} from '../../utils/Utils';
 
 interface VideoManagerEvent
 {
     playlist?: Video[]
+    history?: Video[]
 }
 
 export class VideoManagerListener implements Listener
@@ -93,7 +95,10 @@ export class VideoManagerListener implements Listener
      */
     private handleEmitPlaylist(): void
     {
-        const payload: VideoManagerEvent = {playlist: this.room.videoManager.playlist};
+        const payload: VideoManagerEvent = {
+            playlist: Util.deepClone(this.room.videoManager.playlist),
+            history : Util.deepClone(this.room.videoManager.history)
+        };
         this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_GET_PLAYLIST, payload);
     }
 
