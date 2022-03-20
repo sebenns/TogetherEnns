@@ -62,6 +62,7 @@
 
 .floating-client-list {
   position: absolute;
+  z-index: 5;
   bottom: 48px;
   right: 0;
   height: 40px;
@@ -94,16 +95,16 @@
   z-index: 1;
 }
 .menu-buttons .btn-primary {
-  background-color: #5b001f;
+  background-color: #8e0031;
   color: white;
   border: 1px solid #28000e;
 }
 .menu-buttons .btn-primary:hover {
-  background-color: #8e0031;
+  background-color: #c10042;
   border: 1px solid #28000e;
 }
 .menu-buttons .btn-primary:focus, .menu-buttons .btn-primary :active {
-  background-color: #5b001f;
+  background-color: #8e0031;
 }
 .menu-buttons .btn-primary:focus .material-icons, .menu-buttons .btn-primary :active .material-icons {
   border: none;

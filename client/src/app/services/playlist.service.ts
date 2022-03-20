@@ -31,9 +31,9 @@ export class PlaylistService
 
     constructor()
     {
-        this.playlistChange.subscribe((val) => this.playlist = val);
-        this.historyChange.subscribe((val) => this.history = val);
-        this.customPlaylistsChange.subscribe((val) =>
+        this.playlistChange.subscribe((val: Video[]) => this.playlist = val);
+        this.historyChange.subscribe((val: Video[]) => this.history = val);
+        this.customPlaylistsChange.subscribe((val: CustomPlaylist) =>
         {
             const customPlaylist = this.customPlaylists.find((playlist: CustomPlaylist) => playlist.id === val.id);
             if (customPlaylist) customPlaylist.playlist = val.playlist;

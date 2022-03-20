@@ -32,10 +32,11 @@ export class RoomService
 
     private lang = LangManager;
 
-    constructor(private http: HttpClient, private alertService: AlertService) {
-        this.ownerChange.subscribe((val) => this.owner = val);
-        this.clientsChange.subscribe((val) => this.clients = val);
-        this.settingsChange.subscribe((val) => this.settings = val);
+    constructor(private http: HttpClient, private alertService: AlertService)
+    {
+        this.ownerChange.subscribe((val: Client) => this.owner = val);
+        this.clientsChange.subscribe((val: Client[]) => this.clients = val);
+        this.settingsChange.subscribe((val: Setting[]) => this.settings = val);
     }
 
     /**

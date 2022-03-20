@@ -81,6 +81,7 @@
 
 .floating-client-list {
   position: absolute;
+  z-index: 5;
   bottom: 48px;
   right: 0;
   height: 40px;
@@ -119,17 +120,17 @@
   z-index: 1;
 
   .btn-primary {
-    background-color: map_get(map_get($root, accent), 10);
+    background-color: map_get(map_get($root, accent), 20);
     color: map_get(map_get($root, tints), 100);
     border: 1px solid map_get(map_get($root, accent), 0);
 
     &:hover {
-      background-color: map_get(map_get($root, accent), 20);
+      background-color: map_get(map_get($root, accent), 30);
       border: 1px solid map_get(map_get($root, accent), 0);
     }
 
     &:focus, :active {
-      background-color: map_get(map_get($root, accent), 10);
+      background-color: map_get(map_get($root, accent), 20);
 
       .material-icons {
         border: none;

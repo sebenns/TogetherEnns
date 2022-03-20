@@ -1,0 +1,110 @@
+@import '../../../styles/dark-theme';
+@import "../../../../node_modules/bootstrap/scss/functions";
+@import "../../../../node_modules/bootstrap/scss/variables";
+@import "../../../../node_modules/bootstrap/scss/mixins/_breakpoints";
+
+.offcanvas {
+  background-color: map_get(map_get($root, accent), 10);
+  border-top: 5px solid map_get(map_get($root, accent), 0);
+
+  .offcanvas-header {
+    border-bottom: 1px solid map_get(map_get($root, tints), 10);
+    padding: 8px;
+
+    .tab-menu {
+      position: absolute;
+      top: -12px;
+      left: 0;
+      padding: 0 20px;
+    }
+
+    .btn-primary {
+      padding: 5px 20px;
+      background-color: map_get(map_get($root, accent), 10);
+      color: map_get(map_get($root, tints), 100);
+      border: 1px solid map_get(map_get($root, accent), 0);
+      border-bottom-width: 2px;
+
+      &:hover {
+        background-color: map_get(map_get($root, accent), 20);
+        border: 1px solid map_get(map_get($root, accent), 0);
+        border-bottom-width: 2px;
+      }
+
+      &:focus, :active, &.active {
+        background-color: map_get(map_get($root, accent), 20);
+        border: 1px solid map_get(map_get($root, accent), 0);
+        border-bottom-width: 2px;
+
+        .material-icons {
+          border: none;
+          background: transparent;
+        }
+      }
+    }
+  }
+
+  .offcanvas-body {
+    background: map_get(map_get($root, tints), 20);
+    padding-top: 30px;
+
+    .rendered-playlist {
+      min-height: 100%;
+      overflow-x: hidden;
+
+      .btn-primary {
+        &.left, &.right {
+          min-height: 150px;
+          padding: 6px 2px;
+        }
+
+        background-color: map_get(map_get($root, accent), 10);
+        color: map_get(map_get($root, tints), 100);
+        border: 1px solid map_get(map_get($root, accent), 0);
+
+        &:hover {
+          background-color: map_get(map_get($root, accent), 20);
+          border: 1px solid map_get(map_get($root, accent), 0);
+        }
+
+        &:active {
+          background-color: map_get(map_get($root, accent), 10);
+          border: 1px solid map_get(map_get($root, accent), 0);
+
+          .material-icons {
+            border: none;
+            background: transparent;
+          }
+        }
+      }
+    }
+
+    .rendered-videos {
+      overflow-x: scroll;
+      background-color: map_get(map_get($root, tints), 10);
+      border-right: 2px solid;
+      border-left: 2px solid;
+      border-top: 1px solid;
+      border-bottom: 1px solid;
+      border-color: map_get(map_get($root, tints), 0);
+      padding-left: 20px;
+      padding-right: 20px;
+
+      -ms-overflow-style: none; // IE & Edge
+      scrollbar-width: none; // Firefox
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      .empty-playlist {
+        font-size: 20pt;
+      }
+
+      .img-thumbnail {
+        background: map_get(map_get($root, accent), 10);
+        border: 1px solid map_get(map_get($root, accent), 0);
+      }
+    }
+  }
+}

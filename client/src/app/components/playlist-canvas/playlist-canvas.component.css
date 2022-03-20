@@ -1,3 +1,89 @@
-
+.offcanvas {
+  background-color: #5b001f;
+  border-top: 5px solid #28000e;
+}
+.offcanvas .offcanvas-header {
+  border-bottom: 1px solid #171a1c;
+  padding: 8px;
+}
+.offcanvas .offcanvas-header .tab-menu {
+  position: absolute;
+  top: -12px;
+  left: 0;
+  padding: 0 20px;
+}
+.offcanvas .offcanvas-header .btn-primary {
+  padding: 5px 20px;
+  background-color: #5b001f;
+  color: white;
+  border: 1px solid #28000e;
+  border-bottom-width: 2px;
+}
+.offcanvas .offcanvas-header .btn-primary:hover {
+  background-color: #8e0031;
+  border: 1px solid #28000e;
+  border-bottom-width: 2px;
+}
+.offcanvas .offcanvas-header .btn-primary:focus, .offcanvas .offcanvas-header .btn-primary :active, .offcanvas .offcanvas-header .btn-primary.active {
+  background-color: #8e0031;
+  border: 1px solid #28000e;
+  border-bottom-width: 2px;
+}
+.offcanvas .offcanvas-header .btn-primary:focus .material-icons, .offcanvas .offcanvas-header .btn-primary :active .material-icons, .offcanvas .offcanvas-header .btn-primary.active .material-icons {
+  border: none;
+  background: transparent;
+}
+.offcanvas .offcanvas-body {
+  background: #212427;
+  padding-top: 30px;
+}
+.offcanvas .offcanvas-body .rendered-playlist {
+  min-height: 100%;
+  overflow-x: hidden;
+}
+.offcanvas .offcanvas-body .rendered-playlist .btn-primary {
+  background-color: #5b001f;
+  color: white;
+  border: 1px solid #28000e;
+}
+.offcanvas .offcanvas-body .rendered-playlist .btn-primary.left, .offcanvas .offcanvas-body .rendered-playlist .btn-primary.right {
+  min-height: 150px;
+  padding: 6px 2px;
+}
+.offcanvas .offcanvas-body .rendered-playlist .btn-primary:hover {
+  background-color: #8e0031;
+  border: 1px solid #28000e;
+}
+.offcanvas .offcanvas-body .rendered-playlist .btn-primary:active {
+  background-color: #5b001f;
+  border: 1px solid #28000e;
+}
+.offcanvas .offcanvas-body .rendered-playlist .btn-primary:active .material-icons {
+  border: none;
+  background: transparent;
+}
+.offcanvas .offcanvas-body .rendered-videos {
+  overflow-x: scroll;
+  background-color: #171a1c;
+  border-right: 2px solid;
+  border-left: 2px solid;
+  border-top: 1px solid;
+  border-bottom: 1px solid;
+  border-color: #0c0d0e;
+  padding-left: 20px;
+  padding-right: 20px;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.offcanvas .offcanvas-body .rendered-videos::-webkit-scrollbar {
+  display: none;
+}
+.offcanvas .offcanvas-body .rendered-videos .empty-playlist {
+  font-size: 20pt;
+}
+.offcanvas .offcanvas-body .rendered-videos .img-thumbnail {
+  background: #5b001f;
+  border: 1px solid #28000e;
+}
 
 /*# sourceMappingURL=playlist-canvas.component.css.map */
