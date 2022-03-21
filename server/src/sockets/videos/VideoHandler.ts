@@ -10,7 +10,15 @@ export class VideoHandler
 
     constructor()
     {
-        this.playlist = [];
+        this.playlist = [new YTVideo('hmpJqJLsR48'),
+            new YTVideo('qNIhngowViI'),
+            new YTVideo('zx1bsuOvOGw'),
+            new YTVideo('a2Aq00n2PIs'),
+            new YTVideo('QF-PvlyheVc'),
+            new YTVideo('D7MMMNTQ7H0'),
+            new YTVideo('D7MMMNTQ7H0'),
+            new YTVideo('hmpJqJLsR48'),
+        ];
         this.history = [];
     }
 

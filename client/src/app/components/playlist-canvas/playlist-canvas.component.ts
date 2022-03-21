@@ -18,7 +18,7 @@ export class PlaylistCanvasComponent implements OnInit, OnDestroy, AfterViewInit
     @ViewChildren('video') renderedVideosItems: ElementRef[];
 
     public renderedVideos: Video[] = [];
-    public selectedTabIndex: number = 0;
+    public selectedTabIndex = 0;
 
     public lang = LangManager;
 
@@ -118,7 +118,7 @@ export class PlaylistCanvasComponent implements OnInit, OnDestroy, AfterViewInit
         this.renderedVideosItems.forEach((ref: ElementRef) =>
         {
             ref.nativeElement.classList.remove('active');
-        })
+        });
     }
 
     // DroppedEvent for video dragging

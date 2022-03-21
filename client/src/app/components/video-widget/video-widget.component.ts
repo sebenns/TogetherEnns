@@ -80,7 +80,7 @@ export class VideoWidgetComponent implements OnInit, OnDestroy
     {
         this.roomService.namespace.on(EVENTS.VIDEO_MANAGER.MANAGER_GET_PLAYLIST, (payload: VideoWidgetEvent) =>
         {
-            this.playlistService.playlistChange.next(payload.playlist)
+            this.playlistService.playlistChange.next(payload.playlist);
             if (payload.history !== undefined) this.playlistService.historyChange.next(payload.history);
         });
     }
