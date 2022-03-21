@@ -15,16 +15,16 @@
         <button class="btn btn-primary h-100 me-1 left"
                 (click)="this.selectedVideo = this.playlist[this.playlist.indexOf(this.selectedVideo) - 1]"
                 [disabled]="!selectedVideo || this.playlist.indexOf(selectedVideo) === 0">
-            <span class="material-icons">fast_rewind</span>
+            <span class="material-icons">chevron_left</span>
             <span class="te-tooltip">{{lang.get("VIDEO_WIDGET_BTN_PREVIOUS_VIDEO")}}</span>
         </button>
-        <img class="img-fluid img-thumbnail"
+        <img class="img-fluid img-thumbnail user-select-none"
              [src]="selectedVideo ? 'https://img.youtube.com/vi/'+ selectedVideo?.youtubeId +'/hqdefault.jpg' : '/assets/images/placeholder_video.png'"
              alt="Video Thumbnail"/>
         <button class="btn btn-primary h-100 ms-1 right"
                 (click)="this.selectedVideo = this.playlist[this.playlist.indexOf(this.selectedVideo) + 1]"
                 [disabled]="!selectedVideo || this.playlist.indexOf(selectedVideo) === playlist.length - 1">
-            <span class="material-icons">fast_forward</span>
+            <span class="material-icons">chevron_right</span>
             <span class="te-tooltip">{{lang.get("VIDEO_WIDGET_BTN_NEXT_VIDEO")}}</span>
         </button>
         <div class="btn-group bottom" role="group">

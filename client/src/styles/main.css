@@ -277,6 +277,10 @@ body {
   cursor: pointer;
 }
 
+.pointer-move {
+  cursor: move;
+}
+
 .modal-content {
   background: #282c2f;
 }

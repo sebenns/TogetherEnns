@@ -1,6 +1,6 @@
 export const EVENTS = {
     CLIENT       : {
-        CLIENT_CHANGED_NAME: 'client_changed_name'
+        CLIENT_CHANGED_NAME: 'client_changed_name',
     },
     ROOM         : {
         CLIENT_JOINED_ROOM    : 'client_joined_room',

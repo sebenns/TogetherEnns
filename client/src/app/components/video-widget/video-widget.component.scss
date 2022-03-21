@@ -32,11 +32,13 @@
 
   .btn-primary {
     background-color: map_get(map_get($root, accent), 20) !important;
+    border-color: map_get(map_get($root, accent), 20) !important;
     color: map_get(map_get($root, tints), 100);
     transition: all .3s ease-in-out;
 
     &:hover {
       background-color: map_get(map_get($root, accent), 30) !important;
+      border-color: map_get(map_get($root, accent), 30) !important;
     }
 
     &:active {
@@ -63,6 +65,7 @@
 
   .small-widget-icon {
     position: absolute;
+    z-index: 1;
     min-width: 30px !important;
     max-width: 30px !important;
     min-height: 30px !important;

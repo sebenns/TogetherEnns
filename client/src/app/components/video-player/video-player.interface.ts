@@ -20,7 +20,7 @@ export interface VideoStateChangeEvent extends VideoEvent
     speed: number;
 }
 
-export interface VideoSeekEvent extends VideoEvent
+export interface VideoSwapEvent extends VideoEvent
 {
-    seekedTime: number;
+    swapWithId: string;
 }

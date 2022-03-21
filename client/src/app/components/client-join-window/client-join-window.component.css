@@ -31,7 +31,7 @@
 @media (min-width: 576px) {
   .modal-header .title-icon {
     width: 80px;
-    right: 28px;
+    right: 20px;
   }
 }
 .modal-header .close {

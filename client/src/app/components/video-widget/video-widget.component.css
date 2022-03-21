@@ -24,11 +24,13 @@
 }
 .video-overview .btn-primary {
   background-color: #8e0031 !important;
+  border-color: #8e0031 !important;
   color: white;
   transition: all 0.3s ease-in-out;
 }
 .video-overview .btn-primary:hover {
   background-color: #c10042 !important;
+  border-color: #c10042 !important;
 }
 .video-overview .btn-primary:active {
   background-color: #c10042 !important;
@@ -48,6 +50,7 @@
 }
 .video-overview .small-widget-icon {
   position: absolute;
+  z-index: 1;
   min-width: 30px !important;
   max-width: 30px !important;
   min-height: 30px !important;

@@ -3,7 +3,7 @@ import {Room} from '../rooms/Room';
 import {Socket} from 'socket.io';
 import {Client} from '../clients/Client';
 import {EVENTS} from '../events';
-import {VideoEvent, VideoStateChangeEvent} from './VideoHandler.interfaces';
+import {VideoEvent, VideoStateChangeEvent, VideoSwapEvent} from './VideoHandler.interfaces';
 import {Video, YTVideo} from './Video';
 import {RoomEvent} from '../rooms/RoomListener';
 import {Permission} from '../settings/Setting';
@@ -32,6 +32,7 @@ export class VideoManagerListener implements Listener
         socket.on(EVENTS.VIDEO_MANAGER.MANAGER_LOAD_NEXT_VIDEO, this.handleNextVideo.bind(this));
         socket.on(EVENTS.VIDEO_MANAGER.MANAGER_ADD_TO_PLAYLIST, this.handleAddToPlaylist.bind(this));
         socket.on(EVENTS.VIDEO_MANAGER.MANAGER_REMOVE_FROM_PLAYLIST, this.handleRemoveFromPlaylist.bind(this));
+        socket.on(EVENTS.VIDEO_MANAGER.MANAGER_SWAP_VIDEO_POSITIONS, this.handleSwapVideosInPlaylist.bind(this));
         socket.on(EVENTS.VIDEO_MANAGER.MANAGER_GET_PLAYLIST, this.handleEmitPlaylist.bind(this));
     }
 
@@ -86,6 +87,22 @@ export class VideoManagerListener implements Listener
         if (id === undefined) return;
 
         this.room.videoManager.removeVideoFromPlaylist(id);
+        this.handleEmitPlaylist();
+    }
+
+    /**
+     * Emits an MANAGER_GET_PLAYLIST event after swapping videos in the playlist
+     * @param {VideoSwapEvent} videoEvent containing information about the videos to swap
+     */
+    private handleSwapVideosInPlaylist(videoEvent: VideoSwapEvent): void
+    {
+        const client: Client = this.room.getClientBy(videoEvent.initiator);
+        if (this.room.checkSetting(Permission.OnlyOwner) && !this.room.clientIsOwner(client)) return;
+
+        const {id, swapWithId} = videoEvent;
+        if (id === undefined || swapWithId === undefined) return;
+
+        this.room.videoManager.swapVideosInPlaylist(id, swapWithId);
         this.handleEmitPlaylist();
     }
 

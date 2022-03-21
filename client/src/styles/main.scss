@@ -70,6 +70,10 @@ body {
   cursor: pointer;
 }
 
+.pointer-move {
+  cursor: move;
+}
+
 .modal-content {
   background: map_get(map_get($root, tints), 30);
 

@@ -75,12 +75,12 @@ export class RoomComponent implements OnInit, AfterViewInit, OnDestroy
     }
 
     // Shows the playlist canvas
-    public togglePlaylistCanvas(): void
+    public onTogglePlaylistCanvas(): void
     {
         const playlistCanvas: HTMLElement = document.getElementById('playlistCanvas');
         let canvasInstance = bootstrap.Offcanvas.getInstance(playlistCanvas);
         if (!canvasInstance) canvasInstance = new bootstrap.Offcanvas(playlistCanvas);
-        canvasInstance?.show();
+        canvasInstance?.toggle();
     }
 
     // EventHandler for an OwnerChangeEvent

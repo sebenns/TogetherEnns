@@ -1,7 +1,11 @@
-import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild, ViewChildren} from '@angular/core';
 import {PlaylistService, Video} from '../../services/playlist.service';
 import {Subscription} from 'rxjs';
 import {LangManager} from '../../../utils/LangManager';
+import {RoomService} from '../../services/room.service';
+import {Permission} from '../settings-panel/settings.interfaces';
+import {VideoEvent, VideoStateChangeEvent, VideoSwapEvent} from '../video-player/video-player.interface';
+import {EVENTS} from '../../app.events';
 
 @Component({
     selector   : 'app-playlist-canvas',
@@ -11,11 +15,14 @@ import {LangManager} from '../../../utils/LangManager';
 export class PlaylistCanvasComponent implements OnInit, OnDestroy, AfterViewInit
 {
     @ViewChild('renderedVideosContainer') renderedVideosContainer: ElementRef;
+    @ViewChildren('video') renderedVideosItems: ElementRef[];
 
     public renderedVideos: Video[] = [];
     public selectedTabIndex: number = 0;
 
     public lang = LangManager;
+
+    public draggingVideo: Video;
 
     private playlist: Video[] = [];
     private history: Video[] = [];
@@ -23,7 +30,7 @@ export class PlaylistCanvasComponent implements OnInit, OnDestroy, AfterViewInit
     private playlistSubscription: Subscription;
     private historySubscription: Subscription;
 
-    constructor(private playlistService: PlaylistService) { }
+    constructor(private playlistService: PlaylistService, private roomService: RoomService) { }
 
     public ngOnInit(): void
     {
@@ -54,22 +61,154 @@ export class PlaylistCanvasComponent implements OnInit, OnDestroy, AfterViewInit
         });
     }
 
-    // Updates the current rendered videos in the canvas
-    public updateRenderedVideos(): void
+    public videoTrackBy(index: number, video: Video): string
     {
-        this.renderedVideos = this.selectedTabIndex === 0 ? this.playlist : this.history;
+        return video.id;
+    }
+
+    // Swaps the provided video with the previous one in the rendered list
+    public onSwapWithPrevious(video: Video): void
+    {
+        const previousIndex = this.renderedVideos.indexOf(video) - 1;
+        if (previousIndex > -1) this.swapVideos(video, this.renderedVideos[previousIndex]);
+    }
+
+    // Swaps the provided video with the next one in the rendered list
+    public onSwapWithNext(video: Video): void
+    {
+        const nextIndex = this.renderedVideos.indexOf(video) + 1;
+        if (nextIndex < this.renderedVideos.length) this.swapVideos(video, this.renderedVideos[nextIndex]);
+    }
+
+    // DragStartEvent for video dragging
+    public onVideoDragStart($event: DragEvent, draggingVideo: Video): void
+    {
+        this.draggingVideo = draggingVideo;
+        const parentContainer: HTMLElement = ($event.target as HTMLElement).closest('.video');
+        const imageElement: HTMLImageElement = parentContainer.querySelector('img');
+        $event.dataTransfer.setDragImage(imageElement, imageElement.width / 2, imageElement.height / 2);
+        this.renderedVideosItems.forEach((ref: ElementRef) =>
+        {
+            if (ref.nativeElement === parentContainer) return;
+            ref.nativeElement.classList.add('dropzone');
+        });
+    }
+
+    // DragEndEvent for video dragging
+    public onVideoDragEnd(): void
+    {
+        this.draggingVideo = undefined;
+        this.renderedVideosItems.forEach((ref: ElementRef) =>
+        {
+            ref.nativeElement.classList.remove('dropzone');
+        });
+    }
+
+    // DragEnterEvent for video dragging
+    public onVideoDragEnter($event: DragEvent): void
+    {
+        $event.preventDefault();
+        const parentContainer: HTMLElement = ($event.target as HTMLElement).closest('.video');
+        parentContainer.classList.add('active');
+    }
+
+    // DragLeveEvent for video dragging
+    public onVideoDragLeave(): void
+    {
+        this.renderedVideosItems.forEach((ref: ElementRef) =>
+        {
+            ref.nativeElement.classList.remove('active');
+        })
+    }
+
+    // DroppedEvent for video dragging
+    public onVideoDropped(dropZone: Video): void
+    {
+        this.renderedVideosItems.forEach((ref: ElementRef) =>
+        {
+            ref.nativeElement.classList.remove('active');
+            ref.nativeElement.classList.remove('dropzone');
+        });
+
+        if (dropZone.id !== this.draggingVideo.id) this.swapVideos(this.draggingVideo, dropZone);
+        this.draggingVideo = undefined;
+    }
+
+    // Handles button click on "external btn", opens external web page in a new window
+    public onOpenExternal(clickedVideo: Video): void
+    {
+        window.open(`https://www.youtube.com/watch?v=${clickedVideo.youtubeId}`, '_blank');
+    }
+
+    // Handles button click on "remove btn", removes the current selected video from playlist
+    public onRemoveVideo(clickedVideo: Video): void
+    {
+        if (!this.hasPermission()) return;
+        this.renderedVideos.splice(this.renderedVideos.indexOf(clickedVideo), 1);
+        const payload: VideoEvent = {id: clickedVideo.id, state: null, initiator: this.roomService.namespace.id};
+        this.roomService.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_REMOVE_FROM_PLAYLIST, payload);
+    }
+
+    // Handles button click on "play btn", plays the current selected video instantly
+    public onPlayVideo(clickedVideo: Video): void
+    {
+        if (!this.hasPermission()) return;
+        this.renderedVideos.splice(this.renderedVideos.indexOf(clickedVideo), 1);
+        const payload: VideoStateChangeEvent = {
+            initiator  : this.roomService.namespace.id,
+            id         : clickedVideo.id,
+            videoId    : clickedVideo.youtubeId,
+            state      : null,
+            currentTime: clickedVideo.currentTime,
+            speed      : clickedVideo.speed
+        };
+        this.roomService.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_LOAD_NEXT_VIDEO, payload);
     }
 
     // Changes the current tabIndex and updates the rendered videos in the canvas
-    public changeTabIndex(tabIndex: number): void
+    public onChangeTabIndex(tabIndex: number): void
     {
         this.selectedTabIndex = tabIndex;
         this.updateRenderedVideos();
     }
 
     // Scrolls the rendered-videos container by given input
-    public scrollRenderedVideosContainer(deltaY: number): void
+    public onScrollRenderedVideosContainer(deltaY: number): void
     {
         this.renderedVideosContainer.nativeElement.scrollLeft += Math.ceil(deltaY);
+    }
+
+    // Checks if the current user has permission to use an action
+    public hasPermission(): boolean
+    {
+        return !this.roomService.checkSetting(Permission.OnlyOwner)
+            || this.roomService.namespace.id === this.roomService.owner.socketId;
+    }
+
+    // Updates the current rendered videos in the canvas
+    public updateRenderedVideos(): void
+    {
+        this.renderedVideos = this.selectedTabIndex === 0 ? this.playlist : this.history;
+    }
+
+    // EventEmitter for swapping videos
+    public swapVideos(video: Video, toSwapWith: Video): void
+    {
+        if (!this.hasPermission()) return;
+
+        const videoIndex = this.renderedVideos.indexOf(video);
+        const swapWithIndex = this.renderedVideos.indexOf(toSwapWith);
+
+        const temp: Video = this.renderedVideos[swapWithIndex];
+        this.renderedVideos[swapWithIndex] = video;
+        this.renderedVideos[videoIndex] = temp;
+
+        const payload: VideoSwapEvent = {
+            id        : video.id,
+            initiator : this.roomService.namespace.id,
+            state     : null,
+            swapWithId: toSwapWith.id
+        };
+        this.roomService.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_SWAP_VIDEO_POSITIONS, payload);
     }
 }
