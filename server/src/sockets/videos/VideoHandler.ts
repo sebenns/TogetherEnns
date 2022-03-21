@@ -29,20 +29,25 @@ export class VideoHandler
     // Swaps the position of a video with the position of another video
     public swapVideosInPlaylist(videoId: string, swapVideoId: string): void
     {
-        const pos: number = this.playlist.findIndex((v: Video) => v.id === videoId);
-        const swapTo: number = this.playlist.findIndex((v: Video) => v.id === swapVideoId);
+        const playlist: Video[] = this.getPlaylistByVideoId(videoId);
+        if (playlist.length === 0) return;
 
-        const temp: Video = this.playlist[pos];
-        this.playlist[pos] = this.playlist[swapTo];
-        this.playlist[swapTo] = temp;
+        const pos: number = playlist.findIndex((v: Video) => v.id === videoId);
+        const swapTo: number = playlist.findIndex((v: Video) => v.id === swapVideoId);
+
+        const temp: Video = playlist[pos];
+        playlist[pos] = playlist[swapTo];
+        playlist[swapTo] = temp;
     }
 
     // Removes provided videoId from current playlist
     public removeVideoFromPlaylist(videoId: string): boolean
     {
-        const videoToRemove: number = this.playlist.findIndex((v: Video) => v.id === videoId);
+        const playlist: Video[] = this.getPlaylistByVideoId(videoId);
+        const videoToRemove = playlist.findIndex((v: Video) => v.id === videoId);
+
         if (videoToRemove < 0) return false;
-        this.playlist.splice(videoToRemove, 1);
+        playlist.splice(videoToRemove, 1);
         return true;
     }
 
@@ -111,5 +116,13 @@ export class VideoHandler
     public shufflePlaylist(): void
     {
         this.playlist.sort(() => Math.random() - 0.5);
+    }
+
+    // Retrieves the playlist containing the provided videoId
+    private getPlaylistByVideoId(videoId: string): Video[]
+    {
+        if (this.playlist.find((v) => v.id === videoId)) return this.playlist;
+        if (this.history.find((v) => v.id === videoId)) return this.history;
+        return [];
     }
 }
