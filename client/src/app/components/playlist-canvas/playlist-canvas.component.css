@@ -129,10 +129,12 @@
   top: 50px;
 }
 .offcanvas .offcanvas-body .rendered-videos .video .delete {
+  z-index: 2;
   top: -12px;
   right: 0;
 }
 .offcanvas .offcanvas-body .rendered-videos .video .external {
+  z-index: 2;
   top: -12px;
   right: 35px;
 }

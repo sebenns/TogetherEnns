@@ -192,7 +192,8 @@ export class VideoPlayerListener implements Listener
         currVideo.finish();
 
         // Check if a new video is waiting in the playlist
-        const video: YTVideo = this.room.videoManager.getNextVideo() as YTVideo;
+        const isShuffled: boolean = this.room.checkSetting(Permission.ShufflePlaylist);
+        const video: YTVideo = this.room.videoManager.getNextVideo(isShuffled) as YTVideo;
         if (!video) return;
         const playlists: { playlist: Video[], history: Video[] } = {
             playlist: Util.deepClone(this.room.videoManager.playlist),

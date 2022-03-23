@@ -167,11 +167,13 @@
         }
 
         .delete {
+          z-index: 2;
           top: -12px;
           right: 0;
         }
 
         .external {
+          z-index: 2;
           top: -12px;
           right: 35px;
         }

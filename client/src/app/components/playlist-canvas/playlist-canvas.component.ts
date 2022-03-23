@@ -144,7 +144,6 @@ export class PlaylistCanvasComponent implements OnInit, OnDestroy, AfterViewInit
     public onRemoveVideo(clickedVideo: Video): void
     {
         if (!this.hasPermission()) return;
-        this.renderedVideos.splice(this.renderedVideos.indexOf(clickedVideo), 1);
         const payload: VideoEvent = {id: clickedVideo.id, state: null, initiator: this.roomService.namespace.id};
         this.roomService.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_REMOVE_FROM_PLAYLIST, payload);
     }
@@ -153,15 +152,21 @@ export class PlaylistCanvasComponent implements OnInit, OnDestroy, AfterViewInit
     public onPlayVideo(clickedVideo: Video): void
     {
         if (!this.hasPermission()) return;
-        this.renderedVideos.splice(this.renderedVideos.indexOf(clickedVideo), 1);
+        const isFromHistory = this.history.indexOf(clickedVideo) > -1;
         const payload: VideoStateChangeEvent = {
             initiator  : this.roomService.namespace.id,
-            id         : clickedVideo.id,
             videoId    : clickedVideo.youtubeId,
             state      : null,
             currentTime: clickedVideo.currentTime,
             speed      : clickedVideo.speed
         };
+
+        if (!isFromHistory)
+        {
+            this.renderedVideos.splice(this.renderedVideos.indexOf(clickedVideo), 1);
+            payload.id = clickedVideo.id;
+        }
+
         this.roomService.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_LOAD_NEXT_VIDEO, payload);
     }
 

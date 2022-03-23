@@ -25,13 +25,17 @@ export class VideoHandler
     // Adds a provided video to current playlist
     public addVideoToPlaylist(video: Video): void
     {
+        if (this.playlist.length > 99) this.playlist.pop();
         this.playlist.push(video);
     }
 
     // Adds a video to current history
     public addVideoToHistory(video: Video): void
     {
+        this.currentVideo.finish();
+        this.currentVideo.reset();
         this.history.unshift(video);
+        if (this.history.length > 99) this.history.pop();
     }
 
     // Swaps the position of a video with the position of another video
@@ -103,27 +107,15 @@ export class VideoHandler
     }
 
     // Returns the next video, adds it to history and removes it from currentPlaylist
-    public getNextVideo(): Video
+    public getNextVideo(isRandom: boolean = false): Video
     {
         if (this.playlist.length < 1) return;
         if (this.currentVideo) this.addVideoToHistory(this.currentVideo);
-        this.currentVideo = this.playlist[0];
-        this.removeVideoFromPlaylist(this.playlist[0].id);
+
+        this.currentVideo = this.playlist[isRandom ? Math.floor(Math.random() * this.playlist.length) : 0];
+        this.removeVideoFromPlaylist(this.currentVideo.id);
 
         return this.getCurrentVideo();
-    }
-
-    // Returns a video from the current history
-    public getVideoFromHistory(videoId: string): Video
-    {
-        if (this.history.length === 0) return this.getCurrentVideo();
-        return this.history.find((v: Video) => v.id === videoId);
-    }
-
-    // Shuffles the current playlist
-    public shufflePlaylist(): void
-    {
-        this.playlist.sort(() => Math.random() - 0.5);
     }
 
     // Retrieves the playlist containing the provided videoId

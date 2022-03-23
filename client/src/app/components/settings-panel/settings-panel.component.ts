@@ -206,7 +206,8 @@ export class SettingsPanelComponent implements OnInit
         {
             for (const setting of payload)
             {
-                this.settings.find((s: Setting) => s.perm?.id === setting.id).value = setting.value;
+                const settingToUpdate: Setting = this.settings.find((s: Setting) => s.perm?.id === setting.id);
+                if (settingToUpdate) settingToUpdate.value = setting.value;
             }
         });
 
