@@ -22,6 +22,61 @@ export class VideoHandler
         this.history = [];
     }
 
+    // Returns true if the current playlist is empty
+    public isPlaylistEmpty(): boolean
+    {
+        return this.playlist.length === 0;
+    }
+
+    // Clears the current playlist
+    public clearPlaylist(): void
+    {
+        this.playlist = [];
+    }
+
+    // Clears the current history
+    public clearHistory(): void
+    {
+        this.history = [];
+    }
+
+    // Clears the current video
+    public clearCurrentVideo(): void
+    {
+        this.currentVideo = undefined;
+    }
+
+    // Returns the current video
+    public getCurrentVideo(): Video
+    {
+        if (!this.currentVideo)
+        {
+            if (this.isPlaylistEmpty())
+            {
+                this.currentVideo = new YTVideo(DEFAULT_VIDEO);
+            }
+            else
+            {
+                this.getNextVideo();
+            }
+        }
+        return this.currentVideo;
+    }
+
+    // Sets the current video and moves the old to the history
+    public setCurrentVideo(video: Video): void
+    {
+        if (!this.currentVideo)
+        {
+            this.currentVideo = video;
+        }
+        else
+        {
+            this.addVideoToHistory(this.currentVideo);
+            this.currentVideo = video;
+        }
+    }
+
     // Adds a provided video to current playlist
     public addVideoToPlaylist(video: Video): void
     {
@@ -63,57 +118,23 @@ export class VideoHandler
         return true;
     }
 
-    // Clears the current playlist
-    public clearPlaylist(): void
+    // Replenishes current playlist with videos from history
+    public restorePlaylistFromHistory(): void
     {
-        this.playlist = [];
-    }
-
-    // Clears the current history
-    public clearHistory(): void
-    {
-        this.history = [];
-    }
-
-    // Returns the current video
-    public getCurrentVideo(): Video
-    {
-        if (!this.currentVideo)
-        {
-            if (this.playlist.length === 0)
-            {
-                this.currentVideo = new YTVideo(DEFAULT_VIDEO);
-            }
-            else
-            {
-                this.getNextVideo();
-            }
-        }
-        return this.currentVideo;
-    }
-
-    // Sets the current video and moves the old to the history
-    public setCurrentVideo(video: Video): void
-    {
-        if (!this.currentVideo)
-        {
-            this.currentVideo = video;
-        }
-        else
-        {
-            this.addVideoToHistory(this.currentVideo);
-            this.currentVideo = video;
-        }
+        this.addVideoToHistory(this.getCurrentVideo());
+        this.clearCurrentVideo();
+        this.history.reverse();
+        this.history.forEach((video: Video) => this.addVideoToPlaylist(video));
+        this.clearHistory();
     }
 
     // Returns the next video, adds it to history and removes it from currentPlaylist
     public getNextVideo(isRandom: boolean = false): Video
     {
-        if (this.playlist.length < 1) return;
-        if (this.currentVideo) this.addVideoToHistory(this.currentVideo);
-
-        this.currentVideo = this.playlist[isRandom ? Math.floor(Math.random() * this.playlist.length) : 0];
-        this.removeVideoFromPlaylist(this.currentVideo.id);
+        if (this.isPlaylistEmpty()) return;
+        const nextVideo: Video = this.playlist[isRandom ? Math.floor(Math.random() * this.playlist.length) : 0];
+        this.setCurrentVideo(nextVideo);
+        this.removeVideoFromPlaylist(this.getCurrentVideo().id);
 
         return this.getCurrentVideo();
     }
