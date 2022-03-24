@@ -10,13 +10,20 @@
                     </button>
                     <button type="button" class="btn btn-primary" [class.active]="selectedTabIndex === 1"
                             (click)="onChangeTabIndex(1)">
-                        {{lang.get("PLAYLIST_CANVAS_TAB_HISTORY")}}
+                        {{lang.get(isPlaylistLooped ? "PLAYLIST_CANVAS_TAB_QUEUE" : "PLAYLIST_CANVAS_TAB_HISTORY")}}
                     </button>
                 </div>
             </div>
-            <button type="button" class="btn btn-primary" data-bs-dismiss="offcanvas">
-                <span class="material-icons align-middle" data-bs-dismiss="offcanvas">close</span>
-            </button>
+            <div class="btn-group" role="group">
+                <button type="button" class="btn btn-primary delete" (click)="onClearPlaylist()">
+                    <span class="material-icons align-middle">{{selectedTabIndex === 0 ? "delete" : "auto_delete"}}</span>
+                    <span class="te-tooltip">{{lang.get(selectedTabIndex === 0 ? "PLAYLIST_CANVAS_BTN_DELETE_PLAYLIST" :
+                        isPlaylistLooped ? "PLAYLIST_CANVAS_BTN_DELETE_QUEUE" : "PLAYLIST_CANVAS_BTN_DELETE_HISTORY")}}</span>
+                </button>
+                <button type="button" class="btn btn-primary" data-bs-dismiss="offcanvas">
+                    <span class="material-icons align-middle" data-bs-dismiss="offcanvas">close</span>
+                </button>
+            </div>
         </div>
     </div>
     <div class="offcanvas-body">
@@ -75,10 +82,13 @@
                                         <span class="material-icons">playlist_add</span>
                                     </button>
                                 </ng-container>
-                                <span class="d-block video-order" [class.pointer-move]="hasPermission() && selectedTabIndex === 0"
+                                <span class="d-block video-order"
+                                      [class.pointer-move]="hasPermission() && selectedTabIndex === 0"
                                       [draggable]="hasPermission() && selectedTabIndex === 0"
                                       (dragstart)="onVideoDragStart($event, video)"
-                                      (dragend)="onVideoDragEnd()">#{{i + 1}}</span>
+                                      (dragend)="onVideoDragEnd()">
+                                    {{isPlaylistShuffled && selectedTabIndex === 0 ? "?" : "#" + (i + 1)}}
+                                </span>
                             </div>
                             <img class="img-fluid img-thumbnail pointer"
                                  src="https://img.youtube.com/vi/{{video.youtubeId}}/hqdefault.jpg"

@@ -3,9 +3,10 @@ import {PlaylistService, Video} from '../../services/playlist.service';
 import {Subscription} from 'rxjs';
 import {LangManager} from '../../../utils/LangManager';
 import {RoomService} from '../../services/room.service';
-import {Permission} from '../settings-panel/settings.interfaces';
+import {Permission, SettingData} from '../settings-panel/settings.interfaces';
 import {VideoEvent, VideoStateChangeEvent, VideoSwapEvent} from '../video-player/video-player.interface';
 import {EVENTS} from '../../app.events';
+import {PlaylistCanvasEvent} from './playlist-canvas.interface';
 
 @Component({
     selector   : 'app-playlist-canvas',
@@ -23,12 +24,15 @@ export class PlaylistCanvasComponent implements OnInit, OnDestroy, AfterViewInit
     public lang = LangManager;
 
     public draggingVideo: Video;
+    public isPlaylistShuffled = false;
+    public isPlaylistLooped = false;
 
     private playlist: Video[] = [];
     private history: Video[] = [];
 
     private playlistSubscription: Subscription;
     private historySubscription: Subscription;
+    private settingsSubscription: Subscription;
 
     constructor(private playlistService: PlaylistService, private roomService: RoomService) { }
 
@@ -44,12 +48,26 @@ export class PlaylistCanvasComponent implements OnInit, OnDestroy, AfterViewInit
             this.history = history;
             this.updateRenderedVideos();
         });
+        this.settingsSubscription = this.roomService.settingsChange.subscribe((settings: SettingData[]) =>
+        {
+            settings.forEach((s: SettingData) =>
+            {
+                switch (s.id)
+                {
+                    case Permission.ShufflePlaylist:
+                        return this.isPlaylistShuffled = s.value;
+                    case Permission.LoopPlaylist:
+                        return this.isPlaylistLooped = s.value;
+                }
+            });
+        });
     }
 
     public ngOnDestroy(): void
     {
         this.playlistSubscription.unsubscribe();
         this.historySubscription.unsubscribe();
+        this.settingsSubscription.unsubscribe();
     }
 
     public ngAfterViewInit(): void
@@ -64,6 +82,18 @@ export class PlaylistCanvasComponent implements OnInit, OnDestroy, AfterViewInit
     public videoTrackBy(index: number, video: Video): string
     {
         return video.id;
+    }
+
+    // Clears the playlist depending on the selectedTab
+    public onClearPlaylist(): void
+    {
+        if (!this.hasPermission()) return;
+
+        const playlistEvent: PlaylistCanvasEvent = {
+            initiator   : this.roomService.namespace.id,
+            clearHistory: this.selectedTabIndex === 1,
+        };
+        this.roomService.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_CLEAR_PLAYLIST, playlistEvent);
     }
 
     // Swaps the provided video with the previous one in the rendered list
@@ -153,8 +183,8 @@ export class PlaylistCanvasComponent implements OnInit, OnDestroy, AfterViewInit
     {
         if (!this.hasPermission()) return;
         const payload: VideoEvent = {
-            videoId  : clickedVideo.youtubeId,
-            state    : null,
+            videoId: clickedVideo.youtubeId,
+            state  : null,
 
             initiator: this.roomService.namespace.id
         };

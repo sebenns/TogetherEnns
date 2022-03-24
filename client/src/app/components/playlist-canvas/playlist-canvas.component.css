@@ -7,6 +7,12 @@
   border-bottom: 1px solid #171a1c;
   padding: 8px;
 }
+.offcanvas .offcanvas-header .delete .te-tooltip {
+  transform: initial;
+  left: calc(-50% + 10px);
+  top: 45px;
+  width: 100px !important;
+}
 .offcanvas .offcanvas-header .tab-menu {
   position: absolute;
   top: -12px;
@@ -23,13 +29,17 @@
   background-color: #8e0031;
   border: 1px solid #28000e;
 }
-.offcanvas .offcanvas-header .btn-primary:focus, .offcanvas .offcanvas-header .btn-primary :active, .offcanvas .offcanvas-header .btn-primary.active {
-  background-color: #8e0031;
+.offcanvas .offcanvas-header .btn-primary:active {
+  background-color: #5b001f;
   border: 1px solid #28000e;
 }
-.offcanvas .offcanvas-header .btn-primary:focus .material-icons, .offcanvas .offcanvas-header .btn-primary :active .material-icons, .offcanvas .offcanvas-header .btn-primary.active .material-icons {
+.offcanvas .offcanvas-header .btn-primary:active .material-icons {
   border: none;
   background: transparent;
+}
+.offcanvas .offcanvas-header .btn-primary.active {
+  background-color: #8e0031;
+  border: 1px solid #28000e;
 }
 .offcanvas .offcanvas-body {
   background: #212427;
@@ -86,6 +96,7 @@
   border-radius: 0;
   user-drag: none;
   -webkit-user-drag: none;
+  pointer-events: none;
 }
 .offcanvas .offcanvas-body .rendered-videos .video {
   position: relative;

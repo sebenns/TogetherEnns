@@ -11,8 +11,10 @@ import {Util} from '../../utils/Utils';
 
 interface VideoManagerEvent
 {
-    playlist?: Video[]
-    history?: Video[]
+    initiator?: string;
+    playlist?: Video[];
+    history?: Video[];
+    clearHistory?: boolean;
 }
 
 export class VideoManagerListener implements Listener
@@ -34,6 +36,7 @@ export class VideoManagerListener implements Listener
         socket.on(EVENTS.VIDEO_MANAGER.MANAGER_REMOVE_FROM_PLAYLIST, this.handleRemoveFromPlaylist.bind(this));
         socket.on(EVENTS.VIDEO_MANAGER.MANAGER_SWAP_VIDEO_POSITIONS, this.handleSwapVideosInPlaylist.bind(this));
         socket.on(EVENTS.VIDEO_MANAGER.MANAGER_GET_PLAYLIST, this.handleEmitPlaylist.bind(this));
+        socket.on(EVENTS.VIDEO_MANAGER.MANAGER_CLEAR_PLAYLIST, this.handleClearPlaylist.bind(this));
     }
 
     /**
@@ -128,5 +131,20 @@ export class VideoManagerListener implements Listener
         this.room.clients.forEach((client: Client) => client.data.ready = false);
         const roomEvent: RoomEvent = {clientList: this.room.getClientList()};
         this.room.namespace.emit(EVENTS.ROOM.CLIENT_LIST_UPDATE, roomEvent);
+    }
+
+
+    /**
+     * Emits a MANAGER_GET_PLAYLIST to all connected clients after clearing either the history or the current playlist
+     * @param {VideoManagerEvent} videoManagerEvent VideoManagerEvent containing the initiator and playlist boolean to clear
+     */
+    private handleClearPlaylist(videoManagerEvent: VideoManagerEvent): void
+    {
+        const client: Client = this.room.getClientBy(videoManagerEvent.initiator);
+        if (this.room.checkSetting(Permission.OnlyOwner) && !this.room.clientIsOwner(client)) return;
+
+        if (videoManagerEvent.clearHistory) this.room.videoManager.clearHistory();
+        else this.room.videoManager.clearPlaylist();
+        this.handleEmitPlaylist();
     }
 }

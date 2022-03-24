@@ -12,6 +12,15 @@
     border-bottom: 1px solid map_get(map_get($root, tints), 10);
     padding: 8px;
 
+    .delete {
+      .te-tooltip {
+        transform: initial;
+        left: calc(-50% + 10px);
+        top: 45px;
+        width: 100px !important;
+      }
+    }
+
     .tab-menu {
       position: absolute;
       top: -12px;
@@ -30,14 +39,19 @@
         border: 1px solid map_get(map_get($root, accent), 0);
       }
 
-      &:focus, :active, &.active {
-        background-color: map_get(map_get($root, accent), 20);
+      &:active {
+        background-color: map_get(map_get($root, accent), 10);
         border: 1px solid map_get(map_get($root, accent), 0);
 
         .material-icons {
           border: none;
           background: transparent;
         }
+      }
+
+      &.active {
+        background-color: map_get(map_get($root, accent), 20);
+        border: 1px solid map_get(map_get($root, accent), 0);
       }
     }
   }
@@ -107,6 +121,7 @@
         border-radius: 0;
         user-drag: none;
         -webkit-user-drag: none;
+        pointer-events: none;
       }
 
       .video {
