@@ -117,6 +117,15 @@
   top: 35px;
   width: 100px;
 }
+.video-overview .skip-btn {
+  max-width: 100px !important;
+  min-width: 100px !important;
+}
+.video-overview .skip-btn .te-tooltip {
+  transform: initial;
+  top: 35px;
+  width: 100px;
+}
 .video-overview button {
   max-height: 40%;
   text-align: center;

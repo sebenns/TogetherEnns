@@ -111,7 +111,7 @@ export class SettingsPanelComponent implements OnInit, OnDestroy
                 const settingToUpdate: Setting = this.settings.find((s: Setting) => s.perm?.id === setting.id);
                 if (settingToUpdate) settingToUpdate.value = setting.value;
             }
-        })
+        });
         this.listenOnEvents();
     }
 

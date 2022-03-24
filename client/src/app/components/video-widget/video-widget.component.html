@@ -1,12 +1,14 @@
 <div class="video-widget mt-4">
     <div class="video-overview m-0 px-2 mx-4 d-flex align-items-center justify-content-center">
         <div class="small-widget-buttons">
-            <button class="btn btn-primary rounded-circle small-widget-icon delete" *ngIf="selectedVideo"
+            <button class="btn btn-primary rounded-circle small-widget-icon delete"
+                    *ngIf="selectedVideo && !isPlaylistShuffled"
                     (click)="onRemoveVideo()">
                 <span class="material-icons">close</span>
                 <span class="te-tooltip">{{lang.get("VIDEO_WIDGET_BTN_CLOSE")}}</span>
             </button>
-            <button class="btn btn-primary rounded-circle small-widget-icon external" *ngIf="selectedVideo"
+            <button class="btn btn-primary rounded-circle small-widget-icon external"
+                    *ngIf="selectedVideo && !isPlaylistShuffled"
                     (click)="onOpenExternal()">
                 <span class="material-icons">open_in_new</span>
                 <span class="te-tooltip">{{lang.get("VIDEO_WIDGET_BTN_EXTERNAL")}}</span>
@@ -14,38 +16,50 @@
         </div>
         <button class="btn btn-primary h-100 me-1 left"
                 (click)="this.selectedVideo = this.playlist[this.playlist.indexOf(this.selectedVideo) - 1]"
-                [disabled]="!selectedVideo || this.playlist.indexOf(selectedVideo) === 0">
+                [disabled]="isPlaylistShuffled || !selectedVideo || this.playlist.indexOf(selectedVideo) === 0">
             <span class="material-icons">chevron_left</span>
             <span class="te-tooltip">{{lang.get("VIDEO_WIDGET_BTN_PREVIOUS_VIDEO")}}</span>
         </button>
         <img class="img-fluid img-thumbnail user-select-none"
-             [src]="selectedVideo ? 'https://img.youtube.com/vi/'+ selectedVideo?.youtubeId +'/hqdefault.jpg' : '/assets/images/placeholder_video.png'"
+             [src]="isPlaylistShuffled && (this.playlist.length > 0 || isPlaylistLooped) ? '/assets/images/placeholder_shuffled.png' :
+             selectedVideo ? 'https://img.youtube.com/vi/'+ selectedVideo?.youtubeId +'/hqdefault.jpg' :
+             '/assets/images/placeholder_video.png'"
              alt="Video Thumbnail"/>
         <button class="btn btn-primary h-100 ms-1 right"
                 (click)="this.selectedVideo = this.playlist[this.playlist.indexOf(this.selectedVideo) + 1]"
-                [disabled]="!selectedVideo || this.playlist.indexOf(selectedVideo) === playlist.length - 1">
+                [disabled]="isPlaylistShuffled || !selectedVideo || this.playlist.indexOf(selectedVideo) === playlist.length - 1">
             <span class="material-icons">chevron_right</span>
             <span class="te-tooltip">{{lang.get("VIDEO_WIDGET_BTN_NEXT_VIDEO")}}</span>
         </button>
         <div class="btn-group bottom" role="group">
-            <button type="button" class="btn btn-primary"
-                    (click)="this.selectedVideo = this.playlist[0]"
-                    [disabled]="!selectedVideo || this.playlist.indexOf(selectedVideo) === 0">
-                <span class="material-icons">first_page</span>
-                <span class="te-tooltip">{{lang.get("VIDEO_WIDGET_BTN_FIRST_VIDEO")}}</span>
-            </button>
-            <button type="button" class="btn btn-primary play-btn"
-                    [disabled]="!selectedVideo || !playlist[this.playlist.indexOf(selectedVideo)]"
-                    (click)="onPlayVideo()">
-                <span class="material-icons">play_arrow</span>
-                <span class="te-tooltip">{{lang.get("VIDEO_WIDGET_BTN_PLAY_VIDEO")}}</span>
-            </button>
-            <button type="button" class="btn btn-primary"
-                    (click)="this.selectedVideo = this.playlist[this.playlist.length - 1]"
-                    [disabled]="!selectedVideo || this.playlist.indexOf(selectedVideo) === playlist.length - 1">
-                <span class="material-icons">last_page</span>
-                <span class="te-tooltip">{{lang.get("VIDEO_WIDGET_BTN_LAST_VIDEO")}}</span>
-            </button>
+            <ng-container *ngIf="isPlaylistShuffled">
+                <button type="button" class="btn btn-primary skip-btn"
+                        [disabled]="!isPlaylistLooped && this.playlist.length === 0"
+                        (click)="onNextVideo()">
+                    <span class="material-icons">{{ isVideoLooped ? "replay" : "fast_forward"}}</span>
+                    <span class="te-tooltip">{{lang.get(isVideoLooped ? "VIDEO_WIDGET_BTN_LOOP_VIDEO" : "VIDEO_WIDGET_BTN_SKIP_VIDEO")}}</span>
+                </button>
+            </ng-container>
+            <ng-container *ngIf="!isPlaylistShuffled">
+                <button type="button" class="btn btn-primary"
+                        (click)="this.selectedVideo = this.playlist[0]"
+                        [disabled]="isPlaylistShuffled || !selectedVideo || this.playlist.indexOf(selectedVideo) === 0">
+                    <span class="material-icons">first_page</span>
+                    <span class="te-tooltip">{{lang.get("VIDEO_WIDGET_BTN_FIRST_VIDEO")}}</span>
+                </button>
+                <button type="button" class="btn btn-primary play-btn"
+                        [disabled]="!selectedVideo || !playlist[this.playlist.indexOf(selectedVideo)]"
+                        (click)="onPlayVideo()">
+                    <span class="material-icons">play_arrow</span>
+                    <span class="te-tooltip">{{lang.get("VIDEO_WIDGET_BTN_PLAY_VIDEO")}}</span>
+                </button>
+                <button type="button" class="btn btn-primary"
+                        (click)="this.selectedVideo = this.playlist[this.playlist.length - 1]"
+                        [disabled]="isPlaylistShuffled || !selectedVideo || this.playlist.indexOf(selectedVideo) === playlist.length - 1">
+                    <span class="material-icons">last_page</span>
+                    <span class="te-tooltip">{{lang.get("VIDEO_WIDGET_BTN_LAST_VIDEO")}}</span>
+                </button>
+            </ng-container>
         </div>
     </div>
 </div>

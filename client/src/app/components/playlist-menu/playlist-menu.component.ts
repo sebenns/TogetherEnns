@@ -65,7 +65,7 @@ export class PlaylistMenuComponent implements OnInit, OnDestroy
                 const settingToUpdate = this.settings.find((s) => s.perm?.id === setting.id);
                 if (settingToUpdate) settingToUpdate.value = setting.value;
             }
-        })
+        });
     }
 
     public ngOnDestroy(): void

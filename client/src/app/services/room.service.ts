@@ -91,9 +91,9 @@ export class RoomService
         switch (permLevel)
         {
             case PermLevel.OnlyOwner:
-                return this.namespace.id === this.owner.socketId
+                return this.namespace.id === this.owner.socketId;
             case PermLevel.OnlyUser:
-                return this.namespace.id !== this.owner.socketId
+                return this.namespace.id !== this.owner.socketId;
         }
         return true;
     }

@@ -2,9 +2,9 @@ import {Component, OnDestroy, OnInit} from '@angular/core';
 import {RoomService} from '../../services/room.service';
 import {VideoWidgetEvent} from './video-widget.interface';
 import {EVENTS} from '../../app.events';
-import {VideoEvent, VideoStateChangeEvent} from '../video-player/video-player.interface';
+import {VideoEvent, VideoState, VideoStateChangeEvent} from '../video-player/video-player.interface';
 import {LangManager} from '../../../utils/LangManager';
-import {Permission} from '../settings-panel/settings.interfaces';
+import {Permission, SettingData} from '../settings-panel/settings.interfaces';
 import {AlertService} from '../../services/alert.service';
 import {PlaylistService, Video} from '../../services/playlist.service';
 import {Subscription} from 'rxjs';
@@ -18,8 +18,13 @@ export class VideoWidgetComponent implements OnInit, OnDestroy
 {
     public lang = LangManager;
 
+    public isPlaylistShuffled = false;
+    public isPlaylistLooped = false;
+    public isVideoLooped = false;
+
     public playlist: Video[] = [];
     public playlistSubscription: Subscription;
+    public settingsSubscription: Subscription;
     public selectedVideo: Video;
 
     constructor(private roomService: RoomService, private playlistService: PlaylistService, private alert: AlertService) { }
@@ -32,12 +37,28 @@ export class VideoWidgetComponent implements OnInit, OnDestroy
             this.playlist = playlist;
             this.selectedVideo = this.playlist[0];
         });
+        this.settingsSubscription = this.roomService.settingsChange.subscribe((settings: SettingData[]) =>
+        {
+            settings.forEach((s: SettingData) =>
+            {
+                switch (s.id)
+                {
+                    case Permission.ShufflePlaylist:
+                        return this.isPlaylistShuffled = s.value;
+                    case Permission.LoopVideo:
+                        return this.isVideoLooped = s.value;
+                    case Permission.LoopPlaylist:
+                        return this.isPlaylistLooped = s.value;
+                }
+            });
+        });
         this.initWidgetListener();
     }
 
     public ngOnDestroy(): void
     {
         this.playlistSubscription.unsubscribe();
+        this.settingsSubscription.unsubscribe();
     }
 
     // Handles button click on "external btn", opens external web page in a new window
@@ -73,6 +94,20 @@ export class VideoWidgetComponent implements OnInit, OnDestroy
             speed      : this.selectedVideo.speed
         };
         this.roomService.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_LOAD_NEXT_VIDEO, payload);
+    }
+
+    // Handles the 'on-next-video' feature if playlist is shuffled
+    public onNextVideo(): void
+    {
+        if (!this.checkWidgetPermissions()) return;
+
+        const stateChangeEvent: VideoStateChangeEvent = {
+            initiator  : this.roomService.namespace.id,
+            state      : VideoState.ENDED,
+            currentTime: undefined,
+            speed      : undefined
+        };
+        this.roomService.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_FINISHED_VIDEO, stateChangeEvent);
     }
 
     // Set ups listener to listen on video manager events thrown via sockets

@@ -80,6 +80,8 @@
   "VIDEO_WIDGET_BTN_LAST_VIDEO": "Last video",
   "VIDEO_WIDGET_BTN_NEXT_VIDEO": "Next video",
   "VIDEO_WIDGET_BTN_PLAY_VIDEO": "Play video",
+  "VIDEO_WIDGET_BTN_SKIP_VIDEO": "Skip video",
+  "VIDEO_WIDGET_BTN_LOOP_VIDEO": "Repeat video",
   "VIDEO_WIDGET_BTN_PREVIOUS_VIDEO": "Previous video",
   "VIDEO_WIDGET_NO_PERMISSIONS_MESSAGE": "Sorry, darling. You literally have no permissions to do that. /cry",
   "VIDEO_WIDGET_NO_PERMISSIONS_TITLE": "You have no permissions.",
