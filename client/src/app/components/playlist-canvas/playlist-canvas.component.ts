@@ -148,12 +148,25 @@ export class PlaylistCanvasComponent implements OnInit, OnDestroy, AfterViewInit
         this.roomService.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_REMOVE_FROM_PLAYLIST, payload);
     }
 
+    // Handles button click on "add btn", adds the current selected video to the playlist
+    public onAddVideo(clickedVideo: Video): void
+    {
+        if (!this.hasPermission()) return;
+        const payload: VideoEvent = {
+            videoId  : clickedVideo.youtubeId,
+            state    : null,
+
+            initiator: this.roomService.namespace.id
+        };
+        this.roomService.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_ADD_TO_PLAYLIST, payload);
+    }
+
     // Handles button click on "play btn", plays the current selected video instantly
     public onPlayVideo(clickedVideo: Video): void
     {
         if (!this.hasPermission()) return;
-        const isFromHistory = this.history.indexOf(clickedVideo) > -1;
         const payload: VideoStateChangeEvent = {
+            id         : clickedVideo.id,
             initiator  : this.roomService.namespace.id,
             videoId    : clickedVideo.youtubeId,
             state      : null,
@@ -161,12 +174,7 @@ export class PlaylistCanvasComponent implements OnInit, OnDestroy, AfterViewInit
             speed      : clickedVideo.speed
         };
 
-        if (!isFromHistory)
-        {
-            this.renderedVideos.splice(this.renderedVideos.indexOf(clickedVideo), 1);
-            payload.id = clickedVideo.id;
-        }
-
+        this.renderedVideos.splice(this.renderedVideos.indexOf(clickedVideo), 1);
         this.roomService.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_LOAD_NEXT_VIDEO, payload);
     }
 

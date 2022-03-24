@@ -53,22 +53,30 @@
                                     <span class="material-icons">open_in_new</span>
                                     <span class="te-tooltip">{{lang.get("VIDEO_WIDGET_BTN_EXTERNAL")}}</span>
                                 </button>
-                                <button class="btn btn-primary rounded-circle small-widget-icon align-middle video-option previous"
-                                        (click)="onSwapWithPrevious(video)"
-                                        *ngIf="i !== 0 && hasPermission()">
-                                    <span class="material-icons">undo</span>
-                                </button>
-                                <button class="btn btn-primary rounded-circle small-widget-icon align-middle video-option play"
-                                        (click)="onPlayVideo(video)" *ngIf="hasPermission()">
-                                    <span class="material-icons">play_circle_filled</span>
-                                </button>
-                                <button class="btn btn-primary rounded-circle small-widget-icon align-middle video-option next"
-                                        (click)="onSwapWithNext(video)"
-                                        *ngIf="i !== renderedVideos.length - 1 && hasPermission()">
-                                    <span class="material-icons">redo</span>
-                                </button>
-                                <span class="d-block video-order" [class.pointer-move]="hasPermission()"
-                                      [draggable]="hasPermission()"
+                                <ng-container *ngIf="selectedTabIndex === 0 && hasPermission()">
+                                    <button class="btn btn-primary rounded-circle small-widget-icon align-middle video-option previous"
+                                            (click)="onSwapWithPrevious(video)"
+                                            *ngIf="i !== 0 && hasPermission()">
+                                        <span class="material-icons">undo</span>
+                                    </button>
+                                    <button class="btn btn-primary rounded-circle small-widget-icon align-middle video-option play"
+                                            (click)="onPlayVideo(video)">
+                                        <span class="material-icons">play_circle_filled</span>
+                                    </button>
+                                    <button class="btn btn-primary rounded-circle small-widget-icon align-middle video-option next"
+                                            (click)="onSwapWithNext(video)"
+                                            *ngIf="i !== renderedVideos.length - 1 && hasPermission()">
+                                        <span class="material-icons">redo</span>
+                                    </button>
+                                </ng-container>
+                                <ng-container *ngIf="selectedTabIndex !== 0 && hasPermission()">
+                                    <button class="btn btn-primary rounded-circle small-widget-icon align-middle video-option play"
+                                            (click)="onRemoveVideo(video); onAddVideo(video)">
+                                        <span class="material-icons">playlist_add</span>
+                                    </button>
+                                </ng-container>
+                                <span class="d-block video-order" [class.pointer-move]="hasPermission() && selectedTabIndex === 0"
+                                      [draggable]="hasPermission() && selectedTabIndex === 0"
                                       (dragstart)="onVideoDragStart($event, video)"
                                       (dragend)="onVideoDragEnd()">#{{i + 1}}</span>
                             </div>

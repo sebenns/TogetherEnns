@@ -67,7 +67,7 @@ export class VideoManagerListener implements Listener
     private handleAddToPlaylist(videoEvent: VideoStateChangeEvent): void
     {
         const {videoId, currentTime} = videoEvent;
-        if (videoId === undefined || currentTime === undefined) return;
+        if (videoId === undefined) return;
 
         const video: YTVideo = new YTVideo(videoId, currentTime);
         this.room.videoManager.addVideoToPlaylist(video);

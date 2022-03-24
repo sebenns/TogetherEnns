@@ -190,8 +190,6 @@ export class VideoPlayerListener implements Listener
         const currVideo: Video = this.room.videoManager.getCurrentVideo();
         const client: Client = this.room.getClientBy(stateChangeEvent.initiator);
         if (this.room.checkSetting(Permission.OnlyOwner) && !this.room.clientIsOwner(client)) return;
-        if (currVideo.state === VideoState.ENDED || !client) return;
-        currVideo.finish();
 
         // Loops the video if setting has been set
         if (this.room.checkSetting(Permission.LoopVideo))
@@ -208,6 +206,9 @@ export class VideoPlayerListener implements Listener
         {
             this.room.videoManager.restorePlaylistFromHistory();
         }
+
+        if (currVideo.state === VideoState.ENDED || !client) return;
+        currVideo.finish();
 
         // Check if a new video is waiting in the playlist
         const isShuffled: boolean = this.room.checkSetting(Permission.ShufflePlaylist);

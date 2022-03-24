@@ -74,15 +74,6 @@ export class RoomComponent implements OnInit, AfterViewInit, OnDestroy
         this.titleService.setTitle(this.oldTitle);
     }
 
-    // Shows the playlist canvas
-    public onTogglePlaylistCanvas(): void
-    {
-        const playlistCanvas: HTMLElement = document.getElementById('playlistCanvas');
-        let canvasInstance = bootstrap.Offcanvas.getInstance(playlistCanvas);
-        if (!canvasInstance) canvasInstance = new bootstrap.Offcanvas(playlistCanvas);
-        canvasInstance?.toggle();
-    }
-
     // EventHandler for an OwnerChangeEvent
     public onOwnerChangeEvent(owner: Client): void
     {

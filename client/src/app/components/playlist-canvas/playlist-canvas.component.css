@@ -1,6 +1,7 @@
 .offcanvas {
   background-color: #5b001f;
   border-top: 1px solid #28000e;
+  min-height: 300px;
 }
 .offcanvas .offcanvas-header {
   border-bottom: 1px solid #171a1c;
@@ -162,15 +163,15 @@
   color: white;
 }
 .offcanvas .offcanvas-body .rendered-videos .video .play:hover {
-  background: #8e0031;
+  background: #c10042;
 }
 .offcanvas .offcanvas-body .rendered-videos .video .play:focus, .offcanvas .offcanvas-body .rendered-videos .video .play:active {
   box-shadow: none !important;
-  background: #c10042;
+  background: #8e0031;
 }
 .offcanvas .offcanvas-body .rendered-videos .video .play .material-icons {
   padding: 10px;
-  font-size: 30pt !important;
+  font-size: 25pt !important;
 }
 .offcanvas .offcanvas-body .rendered-videos .video .video-order {
   position: absolute;

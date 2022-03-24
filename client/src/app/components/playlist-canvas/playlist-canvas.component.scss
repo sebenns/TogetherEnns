@@ -6,6 +6,7 @@
 .offcanvas {
   background-color: map_get(map_get($root, accent), 10);
   border-top: 1px solid map_get(map_get($root, accent), 0);
+  min-height: 300px;
 
   .offcanvas-header {
     border-bottom: 1px solid map_get(map_get($root, tints), 10);
@@ -205,17 +206,17 @@
           color: map_get(map_get($root, tints), 100);
 
           &:hover {
-            background: map_get(map_get($root, accent), 20);
+            background: map_get(map_get($root, accent), 30);
           }
 
           &:focus, &:active {
             box-shadow: none !important;
-            background: map_get(map_get($root, accent), 30);
+            background: map_get(map_get($root, accent), 20);
           }
 
           .material-icons {
             padding: 10px;
-            font-size: 30pt !important;
+            font-size: 25pt !important;
           }
         }
 

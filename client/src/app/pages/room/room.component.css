@@ -90,34 +90,4 @@
   display: none;
 }
 
-.menu-buttons {
-  position: relative;
-  z-index: 1;
-}
-.menu-buttons .btn-primary {
-  background-color: #8e0031;
-  color: white;
-  border: 1px solid #28000e;
-}
-.menu-buttons .btn-primary:hover {
-  background-color: #c10042;
-  border: 1px solid #28000e;
-}
-.menu-buttons .btn-primary:focus, .menu-buttons .btn-primary :active {
-  background-color: #8e0031;
-}
-.menu-buttons .btn-primary:focus .material-icons, .menu-buttons .btn-primary :active .material-icons {
-  border: none;
-  background: transparent;
-}
-.menu-buttons .te-tooltip {
-  transform: initial;
-  left: -50%;
-  top: 45px;
-  width: 100px !important;
-}
-.menu-buttons .btn {
-  margin: 0 10px;
-}
-
 /*# sourceMappingURL=room.component.css.map */

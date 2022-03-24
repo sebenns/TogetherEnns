@@ -18,7 +18,7 @@ export class Room
         new Setting(Permission.LoopVideo, false),
         new Setting(Permission.AutoPilot, false),
         new Setting(Permission.ShufflePlaylist, false),
-        new Setting(Permission.LoopPlaylist, true)
+        new Setting(Permission.LoopPlaylist, false)
     ];
     public videoManager: VideoHandler = new VideoHandler();
 

@@ -13,15 +13,7 @@
         <div class="d-none d-lg-flex col-lg-3 col-xl-3 col-xxl-2 ps-0 pe-0 sidePanel">
             <div class="bg-dark position-fixed min-vh-100 w-auto d-flex flex-column">
                 <app-video-widget></app-video-widget>
-
-                <div class="menu-buttons mx-4 px-2">
-                    <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-primary rounded-3" (click)="onTogglePlaylistCanvas()">
-                            <span class="material-icons align-middle">playlist_play</span>
-                            <span class="te-tooltip">{{lang.get("ROOM_MENU_BTN_PLAYLIST")}}</span>
-                        </button>
-                    </div>
-                </div>
+                <app-playlist-menu></app-playlist-menu>
 
                 <div class="floating-client-list" [class.active]="toggleClientList">
                     <div class="header-bar row justify-content-around pointer"

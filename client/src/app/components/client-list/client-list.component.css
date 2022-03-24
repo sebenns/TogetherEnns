@@ -7,6 +7,10 @@
   line-height: -20px;
   padding-top: 2px;
 }
+.list-group .col {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .list-group .list-group-item {
   background: transparent;
   color: #bac0c5;
