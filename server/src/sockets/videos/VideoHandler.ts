@@ -10,15 +10,7 @@ export class VideoHandler
 
     constructor()
     {
-        this.playlist = [new YTVideo('hmpJqJLsR48'),
-            new YTVideo('qNIhngowViI'),
-            new YTVideo('zx1bsuOvOGw'),
-            new YTVideo('a2Aq00n2PIs'),
-            new YTVideo('QF-PvlyheVc'),
-            new YTVideo('D7MMMNTQ7H0'),
-            new YTVideo('D7MMMNTQ7H0'),
-            new YTVideo('hmpJqJLsR48'),
-        ];
+        this.playlist = [];
         this.history = [];
     }
 
@@ -87,6 +79,7 @@ export class VideoHandler
     // Adds a video to current history
     public addVideoToHistory(video: Video): void
     {
+        if ((video as YTVideo).youtubeId === DEFAULT_VIDEO) return;
         this.currentVideo.finish();
         this.currentVideo.reset();
         this.history.unshift(video);
