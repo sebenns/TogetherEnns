@@ -13,3 +13,8 @@ export interface VideoStateChangeEvent extends VideoEvent
     currentTime: number;
     speed: number;
 }
+
+export interface VideoSwapEvent extends VideoEvent
+{
+    swapWithId: string;
+}

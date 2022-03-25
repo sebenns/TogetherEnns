@@ -4,6 +4,8 @@ export enum Permission
     BlockRequestOwner,
     LoopVideo,
     AutoPilot,
+    ShufflePlaylist,
+    LoopPlaylist
 }
 
 export class Setting
