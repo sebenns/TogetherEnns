@@ -1,6 +1,6 @@
 export const EVENTS = {
     CLIENT       : {
-        CLIENT_CHANGED_NAME: 'client_changed_name'
+        CLIENT_CHANGED_NAME: 'client_changed_name',
     },
     ROOM         : {
         CLIENT_JOINED_ROOM    : 'client_joined_room',
@@ -9,7 +9,6 @@ export const EVENTS = {
         CLIENT_REQUESTS_OWNER : 'client_requests_owner',
         CLIENT_REFUSES_REQUEST: 'client_refuses_request',
         CLIENT_GRANTS_OWNER   : 'client_grants_owner',
-        CLIENT_CHANGED_NAME   : 'client_changed_name',
     },
     SETTING      : {
         INITIALIZED_SETTINGS: 'settings_initialize',
@@ -30,7 +29,8 @@ export const EVENTS = {
         MANAGER_LOAD_NEXT_VIDEO     : 'manager_load_next_video',
         MANAGER_ADD_TO_PLAYLIST     : 'manager_add_to_playlist',
         MANAGER_REMOVE_FROM_PLAYLIST: 'manager_remove_from_playlist',
-        MANAGER_SWAP_VIDEO_POSITIONS: 'manager_swap_video_positions'
+        MANAGER_SWAP_VIDEO_POSITIONS: 'manager_swap_video_positions',
+        MANAGER_CLEAR_PLAYLIST      : 'manager_clear_playlist',
     },
     RATE_LIMIT   : {
         EXCEEDED: 'rate_limit_exceeded',

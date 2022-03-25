@@ -1,3 +1,9 @@
+.video-widget {
+  margin-bottom: 35px;
+  position: relative;
+  z-index: 2;
+}
+
 .video-overview {
   position: relative;
 }
@@ -7,23 +13,28 @@
 .video-overview .img-thumbnail {
   object-fit: cover;
   background-color: #5b001f;
-  border-color: #5b001f;
-  border-width: 3px;
-  box-shadow: 0 -1px 1px #0c0d0e;
+  border-color: #28000e;
+  border-radius: 0;
+  border-width: 2px;
+  border-left: 0;
+  border-right: 0;
 }
 .video-overview img {
   min-width: 100%;
 }
 .video-overview .btn-primary {
   background-color: #8e0031 !important;
+  border-color: #8e0031 !important;
   color: white;
   transition: all 0.3s ease-in-out;
 }
 .video-overview .btn-primary:hover {
-  background-color: #a2003b !important;
+  background-color: #c10042 !important;
+  border-color: #c10042 !important;
 }
 .video-overview .btn-primary:active {
   background-color: #c10042 !important;
+  border-color: #c10042 !important;
 }
 .video-overview .btn-primary:disabled, .video-overview .btn-primary.disabled {
   background-color: #5b001f !important;
@@ -39,6 +50,7 @@
 }
 .video-overview .small-widget-icon {
   position: absolute;
+  z-index: 1;
   min-width: 30px !important;
   max-width: 30px !important;
   min-height: 30px !important;
@@ -102,6 +114,15 @@
 .video-overview .play-btn .te-tooltip {
   transform: initial;
   left: -25%;
+  top: 35px;
+  width: 100px;
+}
+.video-overview .skip-btn {
+  max-width: 100px !important;
+  min-width: 100px !important;
+}
+.video-overview .skip-btn .te-tooltip {
+  transform: initial;
   top: 35px;
   width: 100px;
 }

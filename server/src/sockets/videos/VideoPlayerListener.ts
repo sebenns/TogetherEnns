@@ -8,6 +8,7 @@ import {Video, VideoState, YTVideo} from './Video';
 import {RoomEvent} from '../rooms/RoomListener';
 import {RateLimiterMemory, RateLimiterRes} from 'rate-limiter-flexible';
 import {Permission} from '../settings/Setting';
+import {Util} from '../../utils/Utils';
 
 export class VideoPlayerListener implements Listener
 {
@@ -168,6 +169,19 @@ export class VideoPlayerListener implements Listener
     }
 
     /**
+     * Emits an MANAGER_GET_PLAYLIST to all connected clients containing the current playlistIds
+     * @payload {VideoManagerEvent} VideoManagerEvent with all videoManager relevant information
+     */
+    private handleEmitPlaylist(): void
+    {
+        const playlists: { playlist: Video[], history: Video[] } = {
+            playlist: Util.deepClone(this.room.videoManager.playlist),
+            history : Util.deepClone(this.room.videoManager.history)
+        };
+        this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_GET_PLAYLIST, playlists);
+    }
+
+    /**
      * Emits an CLIENT_FINISHED_VIDEO, because a video has ended
      * @param {VideoStateChangeEvent} stateChangeEvent provided by socket
      */
@@ -177,7 +191,7 @@ export class VideoPlayerListener implements Listener
         const client: Client = this.room.getClientBy(stateChangeEvent.initiator);
         if (this.room.checkSetting(Permission.OnlyOwner) && !this.room.clientIsOwner(client)) return;
 
-        // Loops the video
+        // Loops the video if setting has been set
         if (this.room.checkSetting(Permission.LoopVideo))
         {
             currVideo.reset();
@@ -187,13 +201,20 @@ export class VideoPlayerListener implements Listener
             return;
         }
 
+        // Loops the playlist if setting has been set
+        if (this.room.checkSetting(Permission.LoopPlaylist) && this.room.videoManager.isPlaylistEmpty())
+        {
+            this.room.videoManager.restorePlaylistFromHistory();
+        }
+
         if (currVideo.state === VideoState.ENDED || !client) return;
         currVideo.finish();
 
         // Check if a new video is waiting in the playlist
-        const video: YTVideo = this.room.videoManager.getNextVideo() as YTVideo;
-        const playlist: Video[] = this.room.videoManager.playlist;
+        const isShuffled: boolean = this.room.checkSetting(Permission.ShufflePlaylist);
+        const video: YTVideo = this.room.videoManager.getNextVideo(isShuffled) as YTVideo;
         if (!video) return;
+
         const payload: VideoStateChangeEvent = {
             videoId    : video.youtubeId,
             currentTime: video.currentTime,
@@ -201,7 +222,7 @@ export class VideoPlayerListener implements Listener
             state      : video.state,
             initiator  : stateChangeEvent.initiator
         };
+        this.handleEmitPlaylist();
         this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_LOAD_NEXT_VIDEO, payload);
-        this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_GET_PLAYLIST, {playlist});
     }
 }

@@ -14,36 +14,10 @@ export class VideoHandler
         this.history = [];
     }
 
-    // Adds a provided video to current playlist
-    public addVideoToPlaylist(video: Video): void
+    // Returns true if the current playlist is empty
+    public isPlaylistEmpty(): boolean
     {
-        this.playlist.push(video);
-    }
-
-    // Adds a video to current history
-    public addVideoToHistory(video: Video): void
-    {
-        this.history.unshift(video);
-    }
-
-    // Swaps the position of a video with the position of another video
-    public swapVideosInPlaylist(videoId: string, swapVideoId: string): void
-    {
-        const pos: number = this.playlist.findIndex((v: Video) => v.id === videoId);
-        const swapTo: number = this.playlist.findIndex((v: Video) => v.id === swapVideoId);
-
-        const temp: Video = this.playlist[pos];
-        this.playlist[pos] = this.playlist[swapTo];
-        this.playlist[swapTo] = temp;
-    }
-
-    // Removes provided videoId from current playlist
-    public removeVideoFromPlaylist(videoId: string): boolean
-    {
-        const videoToRemove: number = this.playlist.findIndex((v: Video) => v.id === videoId);
-        if (videoToRemove < 0) return false;
-        this.playlist.splice(videoToRemove, 1);
-        return true;
+        return this.playlist.length === 0;
     }
 
     // Clears the current playlist
@@ -58,12 +32,18 @@ export class VideoHandler
         this.history = [];
     }
 
+    // Clears the current video
+    public clearCurrentVideo(): void
+    {
+        this.currentVideo = undefined;
+    }
+
     // Returns the current video
     public getCurrentVideo(): Video
     {
         if (!this.currentVideo)
         {
-            if (this.playlist.length === 0)
+            if (this.isPlaylistEmpty())
             {
                 this.currentVideo = new YTVideo(DEFAULT_VIDEO);
             }
@@ -89,27 +69,74 @@ export class VideoHandler
         }
     }
 
-    // Returns the next video, adds it to history and removes it from currentPlaylist
-    public getNextVideo(): Video
+    // Adds a provided video to current playlist
+    public addVideoToPlaylist(video: Video): void
     {
-        if (this.playlist.length < 1) return;
-        if (this.currentVideo) this.addVideoToHistory(this.currentVideo);
-        this.currentVideo = this.playlist[0];
-        this.removeVideoFromPlaylist(this.playlist[0].id);
+        if (this.playlist.length > 99) this.playlist.pop();
+        this.playlist.push(video);
+    }
+
+    // Adds a video to current history
+    public addVideoToHistory(video: Video): void
+    {
+        if ((video as YTVideo).youtubeId === DEFAULT_VIDEO) return;
+        this.currentVideo.finish();
+        this.currentVideo.reset();
+        this.history.unshift(video);
+        if (this.history.length > 99) this.history.pop();
+    }
+
+    // Swaps the position of a video with the position of another video
+    public swapVideosInPlaylist(videoId: string, swapVideoId: string): void
+    {
+        const playlist: Video[] = this.getPlaylistByVideoId(videoId);
+        if (playlist.length === 0) return;
+
+        const pos: number = playlist.findIndex((v: Video) => v.id === videoId);
+        const swapTo: number = playlist.findIndex((v: Video) => v.id === swapVideoId);
+
+        const temp: Video = playlist[pos];
+        playlist[pos] = playlist[swapTo];
+        playlist[swapTo] = temp;
+    }
+
+    // Removes provided videoId from current playlist
+    public removeVideoFromPlaylist(videoId: string): boolean
+    {
+        const playlist: Video[] = this.getPlaylistByVideoId(videoId);
+        const videoToRemove = playlist.findIndex((v: Video) => v.id === videoId);
+
+        if (videoToRemove < 0) return false;
+        playlist.splice(videoToRemove, 1);
+        return true;
+    }
+
+    // Replenishes current playlist with videos from history
+    public restorePlaylistFromHistory(): void
+    {
+        this.addVideoToHistory(this.getCurrentVideo());
+        this.clearCurrentVideo();
+        this.history.reverse();
+        this.history.forEach((video: Video) => this.addVideoToPlaylist(video));
+        this.clearHistory();
+    }
+
+    // Returns the next video, adds it to history and removes it from currentPlaylist
+    public getNextVideo(isRandom: boolean = false): Video
+    {
+        if (this.isPlaylistEmpty()) return;
+        const nextVideo: Video = this.playlist[isRandom ? Math.floor(Math.random() * this.playlist.length) : 0];
+        this.setCurrentVideo(nextVideo);
+        this.removeVideoFromPlaylist(this.getCurrentVideo().id);
 
         return this.getCurrentVideo();
     }
 
-    // Returns a video from the current history
-    public getVideoFromHistory(videoId: string): Video
+    // Retrieves the playlist containing the provided videoId
+    private getPlaylistByVideoId(videoId: string): Video[]
     {
-        if (this.history.length === 0) return this.getCurrentVideo();
-        return this.history.find((v: Video) => v.id === videoId);
-    }
-
-    // Shuffles the current playlist
-    public shufflePlaylist(): void
-    {
-        this.playlist.sort(() => Math.random() - 0.5);
+        if (this.playlist.find((v) => v.id === videoId)) return this.playlist;
+        if (this.history.find((v) => v.id === videoId)) return this.history;
+        return [];
     }
 }

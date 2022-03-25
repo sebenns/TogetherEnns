@@ -1,0 +1,16 @@
+<div class="menu-buttons text-center">
+    <div class="btn-group" role="group">
+        <ng-container *ngFor="let setting of settings">
+            <button type="button" class="btn btn-primary rounded-3" [class.active]="setting.value"
+                    (click)="setting.fn ? setting.fn(setting) : ''">
+                <span *ngIf="!setting.value" class="material-icons-outlined d-block">
+                    {{setting.img}}
+                </span>
+                <span *ngIf="setting.value" class="material-icons d-block">
+                    {{setting.activeImg ? setting.activeImg : setting.img}}
+                </span>
+                <span class="te-tooltip">{{lang.get(setting.title)}}</span>
+            </button>
+        </ng-container>
+    </div>
+</div>
