@@ -8,11 +8,19 @@ export interface StartAtInfo {
 }
 
 /**
+ * A holder object for playlist information.
+ */
+export interface PlaylistInfo {
+    listId: string;
+    index: number;
+}
+
+/**
  * Takes care of parsing a valid youtube url and provides handy information at that.
  */
 export class YouTubeParser {
     /** The regex for identifying valid hostnames. */
-    public static readonly regexValidHost = /^(?:www.youtube.com|youtu.be)$/;
+    public static readonly regexValidHost = /^(?:www\.youtube\.com|youtu\.be)$/;
     /** The regex for identifying valid pathnames (slash followed by ids used by youtube). */
     public static readonly regexValidPathname = /^.*\/(?<id>[a-zA-Z0-9_-]{11})$/;
     /** The regex for identifying a valid id used by youtube. */
@@ -28,8 +36,11 @@ export class YouTubeParser {
     /** The query string of the url, everything after the questionmark. */
     private queryString: string;
 
-    /** The start-at info if needed. */
+    /** The start-at information. */
     private startAtInfo: StartAtInfo;
+
+    /** The playlist information. */
+    private playlistInfo: PlaylistInfo;
 
     /**
      * Creates a new parser for the given url.
@@ -192,6 +203,35 @@ export class YouTubeParser {
     }
 
     /**
+     * Returns the id of the current playlist for this url.
+     *
+     * @returns the playlist id or null if none.
+     */
+    public getPlaylistId(): string | null {
+        if (!this.isValid() || !this.playlistInfo) {
+            return null;
+        }
+
+        return this.playlistInfo.listId;
+    }
+
+    /**
+     * Returns the index of the current active video in the playlist.
+     *
+     * This should match the result of the getId() call, but can't be garantueed if omitted in requests with both
+     * video and playlist ids. Defaults to 1 if omitted, but playlist info is given.
+     *
+     * @returns the index at which the playlist has been linked with or null if none.
+     */
+    public getPlaylistVideoIndex(): number | null {
+        if (!this.isValid() || !this.playlistInfo) {
+            return null;
+        }
+
+        return this.playlistInfo.index;
+    }
+
+    /**
      * Returns the url of the thumbnail for the current youtube video.
      *
      * @returns the thumbnail url.
@@ -234,6 +274,14 @@ export class YouTubeParser {
                 minutes: Number(foundGroups.mVal) || 0,
                 seconds: Number(foundGroups.sVal) || 0,
             };
+        }
+
+        // Check for playlist information.
+        if (queryParams.get("list")) {
+            this.playlistInfo = {
+                listId: queryParams.get("list"),
+                index: Number(queryParams.get("index") ?? 1) // Defaults to 1 if not given.
+            }
         }
     }
 }
