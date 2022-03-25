@@ -277,11 +277,11 @@ export class YouTubeParser {
         }
 
         // Check for playlist information.
-        if (queryParams.get("list")) {
+        if (queryParams.get('list')) {
             this.playlistInfo = {
-                listId: queryParams.get("list"),
-                index: Number(queryParams.get("index") ?? 1) // Defaults to 1 if not given.
-            }
+                listId: queryParams.get('list'),
+                index: Number(queryParams.get('index') ?? 1) // Defaults to 1 if not given.
+            };
         }
     }
 }
