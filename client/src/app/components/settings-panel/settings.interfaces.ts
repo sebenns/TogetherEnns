@@ -11,6 +11,8 @@ export enum Permission
     BlockRequestOwner,
     LoopVideo,
     AutoPilot,
+    ShufflePlaylist,
+    LoopPlaylist
 }
 
 export interface Setting
