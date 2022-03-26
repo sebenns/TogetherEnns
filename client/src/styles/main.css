@@ -238,12 +238,13 @@ body {
   border: 1px solid #28000e !important;
 }
 .btn-primary:hover {
-  background-color: #c10042;
+  background-color: #f40054;
   border: 1px solid #28000e;
 }
 .btn-primary:focus, .btn-primary :active {
-  background-color: #c10042;
-  border: 1px solid #c10042;
+  background-color: #f40054;
+  border: 1px solid #f40054;
+  box-shadow: none !important;
 }
 
 .btn-secondary {
@@ -274,6 +275,10 @@ body {
 
 .pointer {
   cursor: pointer;
+}
+
+.pointer-move {
+  cursor: move;
 }
 
 .modal-content {
