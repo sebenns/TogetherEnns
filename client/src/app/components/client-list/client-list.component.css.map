@@ -1,1 +1,1 @@
-{"version":3,"sourceRoot":"","sources":["client-list.component.scss"],"names":[],"mappings":"AAKA;EACE;;;AAIA;EACE;EACA;EACA;;AAGF;EACE;EACA;EACA;EACA","file":"client-list.component.css"}
+{"version":3,"sourceRoot":"","sources":["client-list.component.scss"],"names":[],"mappings":"AAKA;EACE;;;AAIA;EACE;EACA;EACA;;AAGF;EACE;EACA;;AAGF;EACE;EACA;EACA;EACA","file":"client-list.component.css"}
