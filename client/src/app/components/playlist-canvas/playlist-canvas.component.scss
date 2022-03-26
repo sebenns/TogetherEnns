@@ -1,0 +1,260 @@
+@import '../../../styles/dark-theme';
+@import "../../../../node_modules/bootstrap/scss/functions";
+@import "../../../../node_modules/bootstrap/scss/variables";
+@import "../../../../node_modules/bootstrap/scss/mixins/_breakpoints";
+
+.offcanvas {
+  background-color: map_get(map_get($root, accent), 10);
+  border-top: 1px solid map_get(map_get($root, accent), 0);
+  min-height: 300px;
+
+  .offcanvas-header {
+    border-bottom: 1px solid map_get(map_get($root, tints), 10);
+    padding: 8px;
+
+    .delete {
+      .te-tooltip {
+        transform: initial;
+        left: calc(-50% + 10px);
+        top: 45px;
+        width: 100px !important;
+      }
+    }
+
+    .tab-menu {
+      position: absolute;
+      top: -12px;
+      left: 0;
+      padding: 0 20px;
+    }
+
+    .btn-primary {
+      padding: 5px 20px;
+      background-color: map_get(map_get($root, accent), 10);
+      color: map_get(map_get($root, tints), 100);
+      border: 1px solid map_get(map_get($root, accent), 0);
+
+      &:hover {
+        background-color: map_get(map_get($root, accent), 20);
+        border: 1px solid map_get(map_get($root, accent), 0);
+      }
+
+      &:active {
+        background-color: map_get(map_get($root, accent), 10);
+        border: 1px solid map_get(map_get($root, accent), 0);
+
+        .material-icons {
+          border: none;
+          background: transparent;
+        }
+      }
+
+      &.active {
+        background-color: map_get(map_get($root, accent), 20);
+        border: 1px solid map_get(map_get($root, accent), 0);
+      }
+    }
+  }
+
+  .offcanvas-body {
+    background: map_get(map_get($root, tints), 20);
+    padding-top: 30px;
+
+    .rendered-playlist {
+      min-height: 100%;
+      overflow-x: hidden;
+
+      .btn-primary {
+        &.left, &.right {
+          min-height: 150px;
+          padding: 6px 2px;
+        }
+
+        background-color: map_get(map_get($root, accent), 20);
+        color: map_get(map_get($root, tints), 100);
+        border: 1px solid map_get(map_get($root, accent), 0);
+
+        &:hover {
+          background-color: map_get(map_get($root, accent), 30);
+          border: 1px solid map_get(map_get($root, accent), 0);
+        }
+
+        &:active {
+          background-color: map_get(map_get($root, accent), 20);
+          border: 1px solid map_get(map_get($root, accent), 0);
+
+          .material-icons {
+            border: none;
+            background: transparent;
+          }
+        }
+
+        &.disabled, &:disabled {
+          background-color: map_get(map_get($root, accent), 0) !important;
+          border: 1px solid map_get(map_get($root, accent), 0) !important;
+          opacity: 1;
+        }
+      }
+    }
+
+    .rendered-videos {
+      overflow-x: scroll;
+      background-color: map_get(map_get($root, tints), 10);
+      border: 1px solid map_get(map_get($root, tints), 0);
+      padding-left: 20px;
+      padding-right: 20px;
+
+      -ms-overflow-style: none; // IE & Edge
+      scrollbar-width: none; // Firefox
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      .empty-playlist {
+        font-size: 20pt;
+      }
+
+      .img-thumbnail {
+        background: map_get(map_get($root, accent), 10);
+        border: 1px solid map_get(map_get($root, accent), 0);
+        border-radius: 0;
+        user-drag: none;
+        -webkit-user-drag: none;
+        pointer-events: none;
+      }
+
+      .video {
+        position: relative;
+
+        &.dropzone {
+          .img-thumbnail {
+            background: transparent;
+            border: 3px dashed map_get(map_get($root, accent), 30);
+            padding: 15px;
+          }
+
+          &.active {
+            .img-thumbnail {
+              background: transparent;
+              border: 3px dashed map_get(map_get($root, accent), 60);
+              opacity: 1;
+              padding: 20px;
+            }
+          }
+        }
+
+        img {
+          opacity: 0.7;
+          transition: opacity 0.3s ease-in-out;
+        }
+
+        &:hover {
+          img {
+            opacity: 1;
+          }
+
+          .video-option {
+            opacity: 1;
+          }
+        }
+
+        .small-widget-icon {
+          position: absolute;
+          z-index: 1;
+          min-width: 32px !important;
+          max-width: 32px !important;
+          min-height: 32px !important;
+          max-height: 32px !important;
+          padding: 0 !important;
+
+          span {
+            font-size: 10pt !important;
+            vertical-align: 0;
+          }
+        }
+
+        .small-widget-buttons {
+          .te-tooltip {
+            left: initial;
+            right: -10px;
+            top: 50px;
+          }
+        }
+
+        .delete {
+          z-index: 2;
+          top: -12px;
+          right: 0;
+        }
+
+        .external {
+          z-index: 2;
+          top: -12px;
+          right: 35px;
+        }
+
+        .video-option {
+          transition: opacity 0.3s ease-in-out;
+          border: 0 !important;
+          opacity: 0;
+        }
+
+        .previous {
+          top: 50%;
+          left: calc(50% - 50px);
+          transform: translate(-50%, -50%);
+        }
+
+        .next {
+          top: 50%;
+          left: calc(50% + 50px);
+          transform: translate(-50%, -50%);
+        }
+
+        .play {
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          min-width: 60px !important;
+          min-height: 60px !important;
+          color: map_get(map_get($root, tints), 100);
+
+          &:hover {
+            background: map_get(map_get($root, accent), 30);
+          }
+
+          &:focus, &:active {
+            box-shadow: none !important;
+            background: map_get(map_get($root, accent), 20);
+          }
+
+          .material-icons {
+            padding: 10px;
+            font-size: 25pt !important;
+          }
+        }
+
+        .video-order {
+          position: absolute;
+          min-width: 50px;
+          max-width: 50px;
+          bottom: 0;
+          left: 15px;
+          z-index: 1;
+          text-align: center;
+          background: map_get(map_get($root, accent), 10);
+          color: map_get(map_get($root, accent), 100);
+          border: none !important;
+          padding: 5px;
+
+          &:focus, &:active {
+            opacity: 1;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+          }
+        }
+      }
+    }
+  }
+}

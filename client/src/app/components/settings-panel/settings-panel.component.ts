@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import {LangManager} from '../../../utils/LangManager';
 import {EVENTS} from '../../app.events';
 import {Permission, PermLevel, Setting, SettingData} from './settings.interfaces';
@@ -6,13 +6,14 @@ import {LocalStorage} from '../../../utils/LocalStorage';
 import {AlertService} from '../../services/alert.service';
 import {RoomService} from '../../services/room.service';
 import {VideoEvent} from '../video-player/video-player.interface';
+import {Subscription} from 'rxjs';
 
 @Component({
     selector   : 'app-settings-panel',
     templateUrl: './settings-panel.component.html',
     styleUrls  : ['./settings-panel.component.scss']
 })
-export class SettingsPanelComponent implements OnInit
+export class SettingsPanelComponent implements OnInit, OnDestroy
 {
     public lang = LangManager;
 
@@ -43,11 +44,12 @@ export class SettingsPanelComponent implements OnInit
             }
         },
         {
-            title: 'ROOM_SETTINGS_LOOP_VIDEO',
-            img  : 'repeat',
-            value: false,
-            fn   : this.toggleSetting.bind(this),
-            perm : {
+            title    : 'ROOM_SETTINGS_LOOP_VIDEO',
+            img      : 'repeat',
+            activeImg: 'repeat_on',
+            value    : false,
+            fn       : this.toggleSetting.bind(this),
+            perm     : {
                 id  : Permission.LoopVideo,
                 set : PermLevel.OnlyOwner,
                 view: PermLevel.All
@@ -94,51 +96,42 @@ export class SettingsPanelComponent implements OnInit
     ];
     public toolTips: any[] = [];
 
+    private settingsSubscription: Subscription;
     private ownerRequestTimer = false;
     private syncTimer = false;
 
-    constructor(private alertService: AlertService, private room: RoomService) { }
+    constructor(private alertService: AlertService, private roomService: RoomService) { }
 
-    ngOnInit(): void
+    public ngOnInit(): void
     {
-        this.room.settingsChange.next(this.settings);
+        this.settingsSubscription = this.roomService.settingsChange.subscribe((settings: SettingData[]) =>
+        {
+            for (const setting of settings)
+            {
+                const settingToUpdate: Setting = this.settings.find((s: Setting) => s.perm?.id === setting.id);
+                if (settingToUpdate) settingToUpdate.value = setting.value;
+            }
+        });
         this.listenOnEvents();
+    }
+
+    public ngOnDestroy(): void
+    {
+        this.settingsSubscription.unsubscribe();
     }
 
     // PermissionChecker for visibility of settings
     public isSettingVisible(setting: Setting): boolean
     {
-        switch (setting.perm?.view)
-        {
-            case PermLevel.OnlyUser:
-                return this.room.namespace.id !== this.room.owner.socketId;
-            case PermLevel.OnlyOwner:
-                return this.room.namespace.id === this.room.owner.socketId;
-            case PermLevel.All:
-            default:
-                return true;
-        }
+        return this.roomService.checkPermLevel(setting.perm?.view);
     }
 
     // EventHandler for toggling a provided setting
     public toggleSetting(setting: Setting): void
     {
         const payload: SettingData = {id: setting.perm.id, value: setting.value};
-
-        switch (setting.perm?.set)
-        {
-            case PermLevel.OnlyOwner:
-                if (this.room.namespace.id !== this.room.owner.socketId) return this.missingPermissionAlert(setting.title);
-                this.room.namespace.emit(EVENTS.SETTING.CLIENT_HAS_CHANGED, payload);
-                break;
-            case PermLevel.OnlyUser:
-                if (this.room.namespace.id === this.room.owner.socketId) return this.missingPermissionAlert(setting.title);
-                this.room.namespace.emit(EVENTS.SETTING.CLIENT_HAS_CHANGED, payload);
-                break;
-            case PermLevel.All:
-            default:
-                this.room.namespace.emit(EVENTS.SETTING.CLIENT_HAS_CHANGED, payload);
-        }
+        if (!this.roomService.checkPermLevel(setting.perm?.set)) this.missingPermissionAlert(setting.title);
+        this.roomService.namespace.emit(EVENTS.SETTING.CLIENT_HAS_CHANGED, payload);
     }
 
     // EventHandler for toggling notifications
@@ -164,8 +157,8 @@ export class SettingsPanelComponent implements OnInit
         this.ownerRequestTimer = true;
         setTimeout(() => this.ownerRequestTimer = false, 15 * 1000);
 
-        if (this.room.namespace.id === this.room.owner.socketId) return;
-        this.room.namespace.emit(EVENTS.ROOM.CLIENT_REQUESTS_OWNER);
+        if (this.roomService.namespace.id === this.roomService.owner.socketId) return;
+        this.roomService.namespace.emit(EVENTS.ROOM.CLIENT_REQUESTS_OWNER);
 
         this.alertService.info(
             this.lang.get('ROOM_SETTINGS_SUCCESS_OWNER_REQUEST_TITLE'),
@@ -188,8 +181,8 @@ export class SettingsPanelComponent implements OnInit
 
         this.syncTimer = true;
         setTimeout(() => this.syncTimer = false, 5 * 1000);
-        const payload: VideoEvent = {initiator: this.room.namespace.id, state: null};
-        this.room.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_SYNC_VIDEO, payload);
+        const payload: VideoEvent = {initiator: this.roomService.namespace.id, state: null};
+        this.roomService.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_SYNC_VIDEO, payload);
 
         this.alertService.info(
             this.lang.get('ROOM_SETTINGS_SUCCESS_SYNC_VIDEO_TITLE'),
@@ -201,18 +194,14 @@ export class SettingsPanelComponent implements OnInit
     // EventListener for incoming events regarding settings
     private listenOnEvents(): void
     {
-        this.room.namespace.on(EVENTS.SETTING.INITIALIZED_SETTINGS, (payload: SettingData[]) =>
-        {
-            for (const setting of payload)
-            {
-                this.settings.find((s: Setting) => s.perm?.id === setting.id).value = setting.value;
-            }
-        });
+        this.roomService.namespace.on(EVENTS.SETTING.INITIALIZED_SETTINGS, (payload: SettingData[]) =>
+            this.roomService.settingsChange.next(payload));
 
-        this.room.namespace.on(EVENTS.SETTING.CLIENT_HAS_CHANGED, (payload: SettingData) =>
+        this.roomService.namespace.on(EVENTS.SETTING.CLIENT_HAS_CHANGED, (payload: SettingData) =>
         {
-            const setting = this.settings.find((s: Setting) => s.perm?.id === payload.id);
+            const setting = this.roomService.settings.find((s: SettingData) => s.id === payload.id);
             if (setting) setting.value = payload.value;
+            this.roomService.settingsChange.next(this.roomService.settings);
         });
     }
 

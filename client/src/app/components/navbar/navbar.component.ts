@@ -27,7 +27,7 @@ export class NavbarComponent
     public availLang = Object.values(Languages);
     private langStorage = new LocalStorage('language');
 
-    constructor(private room: RoomService, private alert: AlertService) { }
+    constructor(private roomService: RoomService, private alert: AlertService) { }
 
     // EventHandler for changing the language
     public changeLanguage(langCode: Languages): void
@@ -48,7 +48,7 @@ export class NavbarComponent
     {
         const payload = this.parseVideoInformation();
         if (!payload) return;
-        this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_ADD_TO_PLAYLIST, payload);
+        this.roomService.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_ADD_TO_PLAYLIST, payload);
 
         this.youTubeUrl = '';
         this.isYouTubeUrlValid = false;
@@ -65,12 +65,12 @@ export class NavbarComponent
     {
         const payload = this.parseVideoInformation();
         if (!payload) return;
-        this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_LOAD_NEXT_VIDEO, payload);
+        this.roomService.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_LOAD_NEXT_VIDEO, payload);
 
         this.youTubeUrl = '';
         this.isYouTubeUrlValid = false;
 
-        if (this.room.checkSetting(Permission.OnlyOwner) && this.room.namespace.id !== this.room.owner.socketId)
+        if (this.roomService.checkSetting(Permission.OnlyOwner) && this.roomService.namespace.id !== this.roomService.owner.socketId)
         {
             this.alert.error(
                 this.lang.get('PLAYLIST_VIDEO_STARTED_FROM_SEARCH_DENIED_TITLE'),
@@ -98,7 +98,7 @@ export class NavbarComponent
             videoId    : '',
             currentTime: 0
         };
-        info.initiator = this.room.namespace.id;
+        info.initiator = this.roomService.namespace.id;
         info.videoId = parser.getId();
         info.currentTime = parser.getStartAtSecond() ?? 0;
 

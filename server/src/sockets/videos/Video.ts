@@ -44,6 +44,7 @@ export class Video
     {
         this.state = VideoState.STOPPED;
         clearInterval(this.interval);
+        this.interval = undefined;
     }
 
     public finish(): void
