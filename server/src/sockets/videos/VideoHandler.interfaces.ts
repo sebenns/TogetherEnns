@@ -4,6 +4,7 @@ export interface VideoEvent
 {
     id?: string;
     videoId?: string;
+    videoIds?: string[];
     initiator: string;
     state: VideoState;
 }

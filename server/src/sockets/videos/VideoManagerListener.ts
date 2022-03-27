@@ -50,13 +50,20 @@ export class VideoManagerListener implements Listener
         const client: Client = this.room.getClientBy(videoEvent.initiator);
         if (this.room.checkSetting(Permission.OnlyOwner) && !this.room.clientIsOwner(client)) return;
 
-        const {videoId, currentTime, id} = videoEvent;
+        const {videoId, videoIds, currentTime, id} = videoEvent;
+        if (!videoId) return;
 
         const video: YTVideo = new YTVideo(videoId, currentTime);
         videoEvent.state = video.state;
         videoEvent.speed = video.speed;
         this.room.videoManager.setCurrentVideo(video);
         if (id) this.room.videoManager.removeVideoFromPlaylist(id);
+
+        if (videoIds && videoIds.length > 0)
+        {
+            videoIds.forEach((id: string) => this.room.videoManager.addVideoToPlaylist(new YTVideo(id)));
+        }
+
         this.handleEmitPlaylist();
         this.handleUnreadyClients();
 
@@ -69,11 +76,17 @@ export class VideoManagerListener implements Listener
      */
     private handleAddToPlaylist(videoEvent: VideoStateChangeEvent): void
     {
-        const {videoId, currentTime} = videoEvent;
-        if (videoId === undefined) return;
+        const {videoId, videoIds, currentTime} = videoEvent;
+        if (!videoId) return;
 
         const video: YTVideo = new YTVideo(videoId, currentTime);
         this.room.videoManager.addVideoToPlaylist(video);
+
+        if (videoIds && videoIds.length > 0)
+        {
+            videoIds.forEach((id: string) => this.room.videoManager.addVideoToPlaylist(new YTVideo(id)));
+        }
+
         this.handleEmitPlaylist();
     }
 
@@ -87,7 +100,7 @@ export class VideoManagerListener implements Listener
         if (this.room.checkSetting(Permission.OnlyOwner) && !this.room.clientIsOwner(client)) return;
 
         const {id} = videoEvent;
-        if (id === undefined) return;
+        if (!id) return;
 
         this.room.videoManager.removeVideoFromPlaylist(id);
         this.handleEmitPlaylist();
@@ -103,7 +116,7 @@ export class VideoManagerListener implements Listener
         if (this.room.checkSetting(Permission.OnlyOwner) && !this.room.clientIsOwner(client)) return;
 
         const {id, swapWithId} = videoEvent;
-        if (id === undefined || swapWithId === undefined) return;
+        if (!id || !swapWithId) return;
 
         this.room.videoManager.swapVideosInPlaylist(id, swapWithId);
         this.handleEmitPlaylist();
