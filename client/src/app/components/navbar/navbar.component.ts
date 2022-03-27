@@ -8,6 +8,15 @@ import {RoomService} from '../../services/room.service';
 import {EVENTS} from '../../app.events';
 import {AlertService} from '../../services/alert.service';
 import {Permission} from '../settings-panel/settings.interfaces';
+import {YouTubeScrapper} from '../../../utils/YouTubeScrapper';
+
+interface VideoInfo
+{
+    initiator: string;
+    videoId: string;
+    videoIds?: string[];
+    currentTime: number;
+}
 
 @Component({
     selector   : 'app-navbar',
@@ -44,14 +53,14 @@ export class NavbarComponent
     }
 
     // Adds video to the playlist of the current room
-    public onAddToPlaylist(): void
+    public async onAddToPlaylist(): Promise<void>
     {
-        const payload = this.parseVideoInformation();
-        if (!payload) return;
-        this.roomService.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_ADD_TO_PLAYLIST, payload);
+        const payload = await this.parseVideoInformation();
+        if (!payload || !payload.videoId) return;
 
         this.youTubeUrl = '';
         this.isYouTubeUrlValid = false;
+        this.roomService.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_ADD_TO_PLAYLIST, payload);
 
         this.alert.info(
             this.lang.get('PLAYLIST_VIDEO_ADDED_TITLE'),
@@ -61,14 +70,14 @@ export class NavbarComponent
     }
 
     // Sets the as current playing
-    public onPlayVideo(): void
+    public async onPlayVideo(): Promise<void>
     {
-        const payload = this.parseVideoInformation();
-        if (!payload) return;
-        this.roomService.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_LOAD_NEXT_VIDEO, payload);
+        const payload = await this.parseVideoInformation();
+        if (!payload || !payload.videoId) return;
 
         this.youTubeUrl = '';
         this.isYouTubeUrlValid = false;
+        this.roomService.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_LOAD_NEXT_VIDEO, payload);
 
         if (this.roomService.checkSetting(Permission.OnlyOwner) && this.roomService.namespace.id !== this.roomService.owner.socketId)
         {
@@ -88,12 +97,12 @@ export class NavbarComponent
     }
 
     // Parses video information and returns an object containing necessary info
-    private parseVideoInformation(): { videoId: string; currentTime: number }
+    private async parseVideoInformation(): Promise<VideoInfo>
     {
         const parser = new YouTubeParser(this.youTubeUrl);
         if (!parser.isValid()) return null;
 
-        const info: { initiator: string; videoId: string; currentTime: number } = {
+        const info: VideoInfo = {
             initiator  : '',
             videoId    : '',
             currentTime: 0
@@ -101,6 +110,13 @@ export class NavbarComponent
         info.initiator = this.roomService.namespace.id;
         info.videoId = parser.getId();
         info.currentTime = parser.getStartAtSecond() ?? 0;
+
+        if (parser.getPlaylistId())
+        {
+            const videoIDs: string[] = await YouTubeScrapper.getPlaylistVideos(parser.getPlaylistId());
+            if (!info.videoId && videoIDs.length > 0) info.videoId = videoIDs.shift();
+            info.videoIds = videoIDs;
+        }
 
         return info;
     }

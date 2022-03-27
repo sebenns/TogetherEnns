@@ -186,7 +186,7 @@ export class YouTubeParser {
             return false;
         }
 
-        return !!this.id;
+        return !!this.id || !!this.playlistInfo;
     }
 
     /**

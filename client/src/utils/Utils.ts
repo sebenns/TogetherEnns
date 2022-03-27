@@ -78,4 +78,24 @@ export class Util
             style       : 'capital'
         });
     }
+
+    // Finds a nested object by provided object to filter and the key to look for
+    public static findNestedObject<T>(filterObject: T, key: string): any
+    {
+        let foundObject: any;
+        Object.keys(filterObject).some((k: string) =>
+        {
+            if (k === key)
+            {
+                foundObject = filterObject[k];
+                return true;
+            }
+            if (filterObject[k] && typeof filterObject[k] === 'object')
+            {
+                foundObject = this.findNestedObject(filterObject[k], key);
+                return foundObject !== undefined;
+            }
+        });
+        return foundObject;
+    }
 }
