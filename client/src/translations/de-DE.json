@@ -38,6 +38,7 @@
   "NAVBAR_BTN_CLIPBOARD_ERROR_TITLE": "Kopieren nicht möglich :(",
   "NAVBAR_BTN_CLIPBOARD_ERROR_MSG": "Es ist leider ein Fehler aufgetreten. Versuche es später oder mit einem anderen Browser erneut.",
   "NAVBAR_BTN_CLIPBOARD_HOVER": "Link zum Raum kopieren",
+  "NAVBAR_BTN_HELP_HOVER": "Hilfe öffnen?",
   "PLAYLIST_VIDEO_ADDED_MESSAGE": "Dein bezauberndes Video wurde zur Playlist dieses ereignisreichen Raumes hinzugefügt.",
   "PLAYLIST_VIDEO_ADDED_TITLE": "Video zur Playlist hinzugefügt!",
   "PLAYLIST_VIDEO_STARTED_FROM_SEARCH_DENIED_MESSAGE": "Derzeit darf nur der Host entscheiden, was es zu schauen gibt :)!",

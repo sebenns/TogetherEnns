@@ -9,11 +9,15 @@
             <app-video-search></app-video-search>
         </div>
         <div class="justify-content-end d-flex">
-            <div class="navbar-items me-2">
-                <button role="button" class="btn btn-primary rounded-3 pt-0 pb-0 align-middle"
+            <div class="navbar-items me-3">
+                <button role="button" class="btn btn-primary rounded-3 pt-0 pb-0 align-middle me-1"
                         (click)="onCopyAddress()">
                     <span class="material-icons">share</span>
                     <span class="te-tooltip">{{lang.get("NAVBAR_BTN_CLIPBOARD_HOVER")}}</span>
+                </button>
+                <button role="button" class="btn btn-primary rounded-3 pt-0 pb-0 align-middle">
+                    <span class="material-icons">question_mark</span>
+                    <span class="te-tooltip">{{lang.get("NAVBAR_BTN_HELP_HOVER")}}</span>
                 </button>
             </div>
             <div class="language-switcher pointer">

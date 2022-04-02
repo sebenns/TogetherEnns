@@ -37,6 +37,7 @@
   "NAVBAR_BTN_CLIPBOARD_ERROR_TITLE": "Could not copy :(",
   "NAVBAR_BTN_CLIPBOARD_ERROR_MSG": "It's a pity, but your browser does not support copying to the clipboard. Please try again with a different browser.",
   "NAVBAR_BTN_CLIPBOARD_HOVER": "Copy your room link",
+  "NAVBAR_BTN_HELP_HOVER": "Need help?",
   "NAVBAR_SEARCH_PLACEHOLDER": "Insert a valid YouTube link here.",
   "PLAYLIST_VIDEO_ADDED_MESSAGE": "Your adorable video has been added to the playlist of this eventful room.",
   "PLAYLIST_VIDEO_ADDED_TITLE": "Video added to playlist!",
