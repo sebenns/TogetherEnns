@@ -32,7 +32,7 @@
   "LANGUAGE_MANAGER_GERMAN": "Deutsch",
   "NAVBAR_BTN_PLAYLIST_HOVER": "Zur Playlist hinzufügen",
   "NAVBAR_BTN_PLAY_HOVER": "Video abspielen",
-  "NAVBAR_SEARCH_PLACEHOLDER": "Gebe einen gültigen YouTube Link ein.",
+  "NAVBAR_SEARCH_PLACEHOLDER": "Gebe ein gültiges YouTube Video oder eine Playlist an.",
   "NAVBAR_BTN_CLIPBOARD_SUCCESS_TITLE": "Kopiert!",
   "NAVBAR_BTN_CLIPBOARD_SUCCESS_MSG": "Dein wunderbarer Link wurde kopiert! Fühl dich frei ihn mit deinen tollen Freunden zu teilen.",
   "NAVBAR_BTN_CLIPBOARD_ERROR_TITLE": "Kopieren nicht möglich :(",

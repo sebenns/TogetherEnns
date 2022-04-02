@@ -9,10 +9,10 @@ import {YouTubeScrapper} from '../../../utils/YouTubeScrapper';
 
 interface VideoInfo
 {
-  initiator: string;
-  videoId: string;
-  videoIds?: string[];
-  currentTime: number;
+    initiator: string;
+    videoId: string;
+    videoIds?: string[];
+    currentTime: number;
 }
 
 @Component({
@@ -95,15 +95,11 @@ export class VideoSearchComponent
         info.initiator = this.roomService.namespace.id;
         info.videoId = parser.getId();
         info.currentTime = parser.getStartAtSecond() ?? 0;
+        info.videoIds = await YouTubeScrapper.getPlaylistVideos(parser.getPlaylistId(), parser.getId());
 
-        if (parser.getPlaylistId())
-        {
-            const videoIDs: string[] = await YouTubeScrapper.getPlaylistVideos(parser.getPlaylistId());
-            if (!info.videoId && videoIDs.length > 0) info.videoId = videoIDs.shift();
-            info.videoIds = videoIDs;
-        }
+        if (!info.videoId && info.videoIds.length > 0) info.videoId = info.videoIds.shift();
+        info.videoIds.splice(info.videoIds.indexOf(info.videoId), 1);
 
         return info;
     }
-
 }
