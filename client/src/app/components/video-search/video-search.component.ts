@@ -42,9 +42,6 @@ export class VideoSearchComponent
     {
         const payload = await this.parseVideoInformation();
         if (!payload || !payload.videoId) return;
-
-        this.youTubeUrl = '';
-        this.isYouTubeUrlValid = false;
         this.roomService.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_ADD_TO_PLAYLIST, payload);
 
         this.alert.info(
@@ -59,9 +56,6 @@ export class VideoSearchComponent
     {
         const payload = await this.parseVideoInformation();
         if (!payload || !payload.videoId) return;
-
-        this.youTubeUrl = '';
-        this.isYouTubeUrlValid = false;
         this.roomService.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_LOAD_NEXT_VIDEO, payload);
 
         if (this.roomService.checkSetting(Permission.OnlyOwner) && this.roomService.namespace.id !== this.roomService.owner.socketId)
@@ -85,6 +79,9 @@ export class VideoSearchComponent
     private async parseVideoInformation(): Promise<VideoInfo>
     {
         const parser = new YouTubeParser(this.youTubeUrl);
+
+        this.youTubeUrl = '';
+        this.isYouTubeUrlValid = false;
         if (!parser.isValid()) return null;
 
         const info: VideoInfo = {

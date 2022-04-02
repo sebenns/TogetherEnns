@@ -9,22 +9,20 @@
             <app-video-search></app-video-search>
         </div>
         <div class="justify-content-end d-flex">
-            <div class="navbar-items me-3">
-                <button role="button" class="btn btn-primary rounded-3 pt-0 pb-0 align-middle me-1"
+            <div class="navbar-items">
+                <button role="button" class="btn btn-primary rounded-3 pt-0 pb-0 align-middle share"
                         (click)="onCopyAddress()">
                     <span class="material-icons">share</span>
-                    <span class="te-tooltip">{{lang.get("NAVBAR_BTN_CLIPBOARD_HOVER")}}</span>
+                    <span class="te-tooltip">{{lang.get("NAVBAR_BTN_CLIPBOARD")}}</span>
                 </button>
-                <button role="button" class="btn btn-primary rounded-3 pt-0 pb-0 align-middle">
+                <button role="button" class="btn btn-primary rounded-3 pt-0 pb-0 align-middle settings">
+                    <span class="material-icons">settings</span>
+                    <span class="te-tooltip">{{lang.get("NAVBAR_BTN_SETTINGS")}}</span>
+                </button>
+                <button role="button" class="btn btn-primary rounded-3 pt-0 pb-0 align-middle help">
                     <span class="material-icons">question_mark</span>
-                    <span class="te-tooltip">{{lang.get("NAVBAR_BTN_HELP_HOVER")}}</span>
+                    <span class="te-tooltip">{{lang.get("NAVBAR_BTN_HELP")}}</span>
                 </button>
-            </div>
-            <div class="language-switcher pointer">
-                <div *ngFor="let language of availLang" class="language d-inline-block"
-                     [class.active]="lang.getLanguage() === language" (click)="changeLanguage(language)">
-                    <span>{{language.slice(0, 2).toUpperCase()}}</span>
-                </div>
             </div>
         </div>
     </div>

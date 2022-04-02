@@ -57,8 +57,8 @@ export class YouTubeScrapper
 
             for (const video of playlistData.contents)
             {
-                const videoData = isYouTubeMix ? video.playlistPanelVideoRenderer : video.playlistVideoRenderer;
-                playlistVideos.push(videoData.videoId);
+                const videoId = Util.findNestedObject(video, 'videoId');
+                if (videoId) playlistVideos.push(videoId);
             }
 
             return playlistVideos;

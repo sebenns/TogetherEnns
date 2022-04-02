@@ -1,8 +1,7 @@
 import {Component} from '@angular/core';
 import {AnimationOptions} from 'ngx-lottie';
 import {AnimationItem} from 'lottie-web';
-import {LangManager, Languages} from '../../../utils/LangManager';
-import {LocalStorage} from '../../../utils/LocalStorage';
+import {LangManager} from '../../../utils/LangManager';
 import {AlertService} from '../../services/alert.service';
 
 @Component({
@@ -16,17 +15,8 @@ export class NavbarComponent
     public playItem: AnimationItem;
 
     public lang = LangManager;
-    public availLang = Object.values(Languages);
-    private langStorage = new LocalStorage('language');
 
     constructor(private alertService: AlertService) { }
-
-    // EventHandler for changing the language
-    public changeLanguage(langCode: Languages): void
-    {
-        this.langStorage.setItems(langCode);
-        this.lang.setLanguage(langCode);
-    }
 
     // Copy current web address to clipboard with navigator.clipboard
     public onCopyAddress(): void
@@ -37,7 +27,7 @@ export class NavbarComponent
                 this.alertService.simple = true;
                 this.alertService.success(
                     this.lang.get('NAVBAR_BTN_CLIPBOARD_SUCCESS_TITLE'),
-                    this.lang.get('NAVBAR_BTN_CLIPBOARD_SUCCESS_MSG'),
+                    this.lang.get('NAVBAR_BTN_CLIPBOARD_SUCCESS_MESSAGE'),
                     5);
                 this.alertService.simple = false;
             })
@@ -46,7 +36,7 @@ export class NavbarComponent
                 this.alertService.simple = true;
                 this.alertService.error(
                     this.lang.get('NAVBAR_BTN_CLIPBOARD_ERROR_TITLE'),
-                    this.lang.get('NAVBAR_BTN_CLIPBOARD_ERROR_MSG'),
+                    this.lang.get('NAVBAR_BTN_CLIPBOARD_ERROR_MESSAGE'),
                     5);
                 this.alertService.simple = false;
             });

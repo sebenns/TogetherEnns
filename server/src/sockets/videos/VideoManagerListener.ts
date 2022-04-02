@@ -61,7 +61,7 @@ export class VideoManagerListener implements Listener
 
         if (videoIds && videoIds.length > 0)
         {
-            videoIds.forEach((id: string) => this.room.videoManager.addVideoToPlaylist(new YTVideo(id)));
+            videoIds.forEach((id: string) => id && this.room.videoManager.addVideoToPlaylist(new YTVideo(id)));
         }
 
         this.handleEmitPlaylist();
