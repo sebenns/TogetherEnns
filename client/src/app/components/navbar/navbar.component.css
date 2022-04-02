@@ -15,31 +15,6 @@
   max-width: 40%;
   max-height: 30px;
 }
-.youtube-input .input-group {
-  max-height: 30px;
-}
-.youtube-input .input-group input {
-  padding: 5px 15px;
-  max-height: inherit;
-  background: #212427;
-  border: 1px solid #0c0d0e;
-  color: white;
-  transition: all 0.3s ease-in-out;
-}
-.youtube-input .input-group input:focus {
-  background: #171a1c;
-  box-shadow: inset 0 -1px 0 #212427;
-}
-.youtube-input .input-group button {
-  max-width: 50px;
-  max-height: inherit;
-  padding: 0 12px;
-}
-.youtube-input .te-tooltip {
-  transform: initial;
-  left: -50%;
-  top: 40px;
-}
 
 .language-switcher :first-child {
   border-top-left-radius: 3px;
@@ -72,6 +47,42 @@
 }
 .language-switcher span {
   font-size: 10pt;
+}
+
+.navbar-items {
+  z-index: 1;
+}
+.navbar-items .material-icons {
+  font-size: 12px;
+}
+.navbar-items .btn {
+  position: relative;
+  max-height: 30px;
+  min-height: 30px;
+}
+.navbar-items .btn-primary {
+  background-color: #5b001f;
+  color: white;
+  border: 1px solid #28000e;
+}
+.navbar-items .btn-primary:hover {
+  background-color: #8e0031;
+  border: 1px solid #28000e;
+}
+.navbar-items .btn-primary:active {
+  background-color: #5b001f;
+}
+.navbar-items .btn-primary:active .material-icons, .navbar-items .btn-primary:active .material-icons-outlined {
+  border: none !important;
+  background: transparent !important;
+}
+.navbar-items .btn-primary.active {
+  background-color: #8e0031;
+}
+.navbar-items .te-tooltip {
+  transform: initial;
+  left: calc(-50% - 15px);
+  top: 40px;
 }
 
 /*# sourceMappingURL=navbar.component.css.map */

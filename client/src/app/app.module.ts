@@ -18,6 +18,7 @@ import {FormsModule} from '@angular/forms';
 import {VideoWidgetComponent} from './components/video-widget/video-widget.component';
 import {PlaylistCanvasComponent} from './components/playlist-canvas/playlist-canvas.component';
 import {PlaylistMenuComponent} from './components/playlist-menu/playlist-menu.component';
+import {VideoSearchComponent} from './components/video-search/video-search.component';
 
 export const playerFactory = () => player;
 
@@ -35,6 +36,7 @@ export const playerFactory = () => player;
         VideoWidgetComponent,
         PlaylistCanvasComponent,
         PlaylistMenuComponent,
+        VideoSearchComponent,
     ],
     imports: [
         BrowserModule,
