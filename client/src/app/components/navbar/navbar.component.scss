@@ -71,7 +71,7 @@
   }
 
   .btn {
-    opacity: 0.5;
+    opacity: 0.7;
     transition: opacity 0.3s ease-in-out;
     position: relative;
     max-height: 30px;
@@ -92,16 +92,12 @@
     }
 
     &:active {
-      background-color: map_get(map_get($root, accent), 10);
+      background-color: map_get(map_get($root, accent), 20);
 
       .material-icons, .material-icons-outlined {
         border: none !important;
         background: transparent !important;
       }
-    }
-
-    &.active {
-      background-color: map_get(map_get($root, accent), 20);
     }
   }
 
@@ -118,5 +114,3 @@
     }
   }
 }
-
-

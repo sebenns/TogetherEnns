@@ -312,4 +312,54 @@ body {
   opacity: 0;
 }
 
+.table-dark {
+  border: #0c0d0e;
+  --bs-table-bg: initial;
+  background-color: #171a1c;
+}
+.table-dark tr {
+  border-bottom: 1px solid #2f3337;
+}
+.table-dark tr:first-of-type th, .table-dark tr:first-of-type td {
+  padding-top: 0;
+}
+.table-dark th, .table-dark td {
+  padding: 15px;
+}
+
+.scrollable-container {
+  overflow-y: auto;
+  height: 320px;
+  max-height: 320px;
+  padding: 10px 20px;
+  scrollbar-width: thin;
+  scrollbar-color: #8e0031 #28000e;
+}
+.scrollable-container::-webkit-scrollbar {
+  visibility: initial;
+  width: 8px;
+}
+.scrollable-container::-webkit-scrollbar-track {
+  background: #28000e;
+}
+.scrollable-container::-webkit-scrollbar-thumb {
+  background: #8e0031;
+  border-radius: 15px;
+}
+
+.keyboard {
+  font-size: 10pt;
+  font-family: "Courier New", "sans-serif";
+  cursor: pointer;
+  border: 1px solid #28000e;
+  background-color: #8e0031;
+  box-shadow: inset 0 -4px 0 #5b001f;
+  padding: 5px 10px;
+  margin-right: 3px;
+  border-radius: 5px;
+  min-width: 20px;
+  min-height: 20px;
+  text-align: center;
+}
+
 /*# sourceMappingURL=main.css.map */

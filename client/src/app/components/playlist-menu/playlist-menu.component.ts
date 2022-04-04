@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, HostListener, OnDestroy, OnInit} from '@angular/core';
 import {LangManager} from '../../../utils/LangManager';
 import {Permission, PermLevel, Setting, SettingData} from '../settings-panel/settings.interfaces';
 import {RoomService} from '../../services/room.service';
@@ -55,6 +55,13 @@ export class PlaylistMenuComponent implements OnInit, OnDestroy
     private settingsSubscription: Subscription;
 
     constructor(private roomService: RoomService, private alertService: AlertService) { }
+
+    @HostListener('window:keydown.Control.p', ['$event'])
+    public onKeyDown(e)
+    {
+        e.preventDefault();
+        this.onTogglePlaylistCanvas();
+    }
 
     public ngOnInit(): void
     {

@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, HostListener, OnDestroy, OnInit} from '@angular/core';
 import {RoomService} from '../../services/room.service';
 import {VideoWidgetEvent} from './video-widget.interface';
 import {EVENTS} from '../../app.events';
@@ -28,6 +28,33 @@ export class VideoWidgetComponent implements OnInit, OnDestroy
     public selectedVideo: Video;
 
     constructor(private roomService: RoomService, private playlistService: PlaylistService, private alert: AlertService) { }
+
+    @HostListener('window:keydown.Control.ArrowRight', ['$event'])
+    public onArrowRightKeyDown(e)
+    {
+        e.preventDefault();
+        if (this.isPlaylistShuffled || !this.selectedVideo || this.playlist.length === 0) return;
+        if (this.playlist.indexOf(this.selectedVideo) === this.playlist.length - 1) return;
+        this.selectedVideo = this.playlist[this.playlist.indexOf(this.selectedVideo) + 1];
+    }
+
+    @HostListener('window:keydown.Control.ArrowLeft', ['$event'])
+    public onArrowLeftKeyDown(e)
+    {
+        e.preventDefault();
+        if (this.isPlaylistShuffled || !this.selectedVideo || this.playlist.length === 0) return;
+        if (this.playlist.indexOf(this.selectedVideo) === 0) return;
+        this.selectedVideo = this.playlist[this.playlist.indexOf(this.selectedVideo) - 1];
+    }
+
+    @HostListener('window:keydown.Control.Space', ['$event'])
+    public onSpaceKeyDown(e)
+    {
+        e.preventDefault();
+        if (!this.selectedVideo) return;
+        if (this.isPlaylistShuffled) this.onNextVideo();
+        else this.onPlayVideo();
+    }
 
     public ngOnInit(): void
     {

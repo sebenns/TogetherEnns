@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, OnDestroy, OnInit} from '@angular/core';
+import {AfterViewInit, Component, HostListener, OnDestroy, OnInit} from '@angular/core';
 import {LangManager} from '../../../utils/LangManager';
 import {ActivatedRoute, Router} from '@angular/router';
 import {Client} from '../../interfaces/Client';
@@ -28,6 +28,13 @@ export class RoomComponent implements OnInit, AfterViewInit, OnDestroy
                 private titleService: Title, public roomService: RoomService)
     {
         this.oldTitle = this.titleService.getTitle();
+    }
+
+    @HostListener('window:keydown.Control.e', ['$event'])
+    public onKeyDown(e)
+    {
+        e.preventDefault();
+        this.toggleClientList = !this.toggleClientList;
     }
 
     public ngOnInit(): void

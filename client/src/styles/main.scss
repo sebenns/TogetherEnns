@@ -1,6 +1,9 @@
 @import 'dark-theme';
 @import "animations";
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300&display=swap');
+@import "../../node_modules/bootstrap/scss/functions";
+@import "../../node_modules/bootstrap/scss/variables";
+@import "../../node_modules/bootstrap/scss/mixins/_breakpoints";
 
 body {
   background: map_get(map_get($root, tints), 10);
@@ -109,4 +112,63 @@ body {
   color: map_get(map_get($root, tints), 100);
   padding: 5px;
   opacity: 0;
+}
+
+.table-dark {
+  border: map_get(map_get($root, tints), 0);
+  --bs-table-bg: initial;
+  background-color: map_get(map_get($root, tints), 10);
+
+  tr {
+    border-bottom: 1px solid map_get(map_get($root, tints), 40);
+  }
+
+  tr:first-of-type {
+    th, td {
+      padding-top: 0;
+    }
+  }
+
+  th, td {
+    padding: 15px;
+  }
+}
+
+.scrollable-container {
+  overflow-y: auto;
+  height: 320px;
+  max-height: 320px;
+  padding: 10px 20px;
+
+  scrollbar-width: thin; // Firefox
+  scrollbar-color: map_get(map_get($root, accent), 20) map_get(map_get($root, accent), 0);
+
+  &::-webkit-scrollbar {
+    visibility: initial;
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: map_get(map_get($root, accent), 0);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: map_get(map_get($root, accent), 20);
+    border-radius: 15px;
+  }
+}
+
+.keyboard {
+  font-size: 10pt;
+  font-family: "Courier New", "sans-serif";
+  cursor: pointer;
+  border: 1px solid map_get(map_get($root, accent), 0);
+  background-color: map_get(map_get($root, accent), 20);
+  box-shadow: inset 0 -4px 0 map_get(map_get($root, accent), 10);
+  padding: 5px 10px;
+  margin-right: 3px;
+  border-radius: 5px;
+  min-width: 20px;
+  min-height: 20px;
+  text-align: center;
 }

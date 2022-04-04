@@ -1,4 +1,13 @@
-import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild, ViewChildren} from '@angular/core';
+import {
+    AfterViewInit,
+    Component,
+    ElementRef,
+    HostListener,
+    OnDestroy,
+    OnInit,
+    ViewChild,
+    ViewChildren
+} from '@angular/core';
 import {PlaylistService, Video} from '../../services/playlist.service';
 import {Subscription} from 'rxjs';
 import {LangManager} from '../../../utils/LangManager';
@@ -15,6 +24,7 @@ import {PlaylistCanvasEvent} from './playlist-canvas.interface';
 })
 export class PlaylistCanvasComponent implements OnInit, OnDestroy, AfterViewInit
 {
+    @ViewChild('playlistCanvas') playlistCanvas: ElementRef;
     @ViewChild('renderedVideosContainer') renderedVideosContainer: ElementRef;
     @ViewChildren('video') renderedVideosItems: ElementRef[];
 
@@ -61,6 +71,15 @@ export class PlaylistCanvasComponent implements OnInit, OnDestroy, AfterViewInit
                 }
             });
         });
+    }
+
+    @HostListener('window:keydown.Tab', ['$event'])
+    public onKeyDown(e)
+    {
+        if (!this.playlistCanvas.nativeElement?.classList.contains('show')) return;
+        e.preventDefault();
+        if (this.selectedTabIndex < 1) this.selectedTabIndex++;
+        else this.selectedTabIndex = 0;
     }
 
     public ngOnDestroy(): void

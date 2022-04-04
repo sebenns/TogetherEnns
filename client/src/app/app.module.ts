@@ -19,6 +19,8 @@ import {VideoWidgetComponent} from './components/video-widget/video-widget.compo
 import {PlaylistCanvasComponent} from './components/playlist-canvas/playlist-canvas.component';
 import {PlaylistMenuComponent} from './components/playlist-menu/playlist-menu.component';
 import {VideoSearchComponent} from './components/video-search/video-search.component';
+import {SettingsWindowComponent} from './components/settings-window/settings-window.component';
+import {HelpWindowComponent} from './components/help-window/help-window.component';
 
 export const playerFactory = () => player;
 
@@ -37,6 +39,8 @@ export const playerFactory = () => player;
         PlaylistCanvasComponent,
         PlaylistMenuComponent,
         VideoSearchComponent,
+        SettingsWindowComponent,
+        HelpWindowComponent,
     ],
     imports: [
         BrowserModule,
