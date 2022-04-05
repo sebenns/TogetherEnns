@@ -16,7 +16,7 @@ export enum SpecialChar
     all             = (1 << 16) - 1
 }
 
-export class Util
+export class Utils
 {
     /**
      * Replaces special characters in the given string specified by which flags have been set.
@@ -77,5 +77,34 @@ export class Util
             length      : 3,
             style       : 'capital'
         });
+    }
+
+    // Finds a nested object by provided object to filter and the key to look for
+    public static findNestedObject<T>(filterObject: T, key: string): any
+    {
+        let foundObject: any;
+        Object.keys(filterObject).some((k: string) =>
+        {
+            if (k === key)
+            {
+                foundObject = filterObject[k];
+                return true;
+            }
+            if (filterObject[k] && typeof filterObject[k] === 'object')
+            {
+                foundObject = this.findNestedObject(filterObject[k], key);
+                return foundObject !== undefined;
+            }
+        });
+        return foundObject;
+    }
+
+    // Checks if keyboard interaction for a specified modal is allowed - allowed if all modals - except self - are closed.
+    public static isModalInteractionAllowed(currentModalId: string): boolean
+    {
+        const modalInstances: HTMLElement[] = Array.from(document.querySelectorAll<HTMLElement>('.modal.show'));
+        const isAnyModalOpen = modalInstances.length > 0;
+        const isSpecifiedModalOpen = modalInstances.find((e: HTMLElement) => e.id === currentModalId);
+        return isAnyModalOpen && !isSpecifiedModalOpen;
     }
 }

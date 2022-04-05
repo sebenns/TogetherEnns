@@ -11,12 +11,17 @@ import {LottieModule} from 'ngx-lottie';
 import {HttpClientModule} from '@angular/common/http';
 import {ToastsComponent} from './components/toasts/toasts.component';
 import {SettingsPanelComponent} from './components/settings-panel/settings-panel.component';
-import {ClientSettingsComponent} from './components/client-settings/client-settings.component';
-import {VideoManagerComponent} from './components/video-manager/video-manager.component';
+import {ClientJoinWindowComponent} from './components/client-join-window/client-join-window.component';
 import {ClientListComponent} from './components/client-list/client-list.component';
 import {NavbarComponent} from './components/navbar/navbar.component';
 import {FormsModule} from '@angular/forms';
 import {VideoWidgetComponent} from './components/video-widget/video-widget.component';
+import {PlaylistCanvasComponent} from './components/playlist-canvas/playlist-canvas.component';
+import {PlaylistMenuComponent} from './components/playlist-menu/playlist-menu.component';
+import {VideoSearchComponent} from './components/video-search/video-search.component';
+import {SettingsWindowComponent} from './components/settings-window/settings-window.component';
+import {HelpWindowComponent} from './components/help-window/help-window.component';
+import {UiComponentsModule} from './ui-components/ui-components.module';
 
 export const playerFactory = () => player;
 
@@ -28,18 +33,23 @@ export const playerFactory = () => player;
         VideoPlayerComponent,
         ToastsComponent,
         SettingsPanelComponent,
-        ClientSettingsComponent,
-        VideoManagerComponent,
+        ClientJoinWindowComponent,
         ClientListComponent,
         NavbarComponent,
         VideoWidgetComponent,
+        PlaylistCanvasComponent,
+        PlaylistMenuComponent,
+        VideoSearchComponent,
+        SettingsWindowComponent,
+        HelpWindowComponent,
     ],
-    imports: [
+    imports     : [
         BrowserModule,
         HttpClientModule,
         AppRoutingModule,
         LottieModule.forRoot({player: playerFactory}),
-        FormsModule
+        FormsModule,
+        UiComponentsModule
     ],
     providers   : [],
     bootstrap   : [AppComponent]

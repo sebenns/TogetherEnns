@@ -7,12 +7,13 @@
                 <app-settings-panel></app-settings-panel>
             </div>
         </div>
-        <div class="col video-manager">
-            <app-video-manager></app-video-manager>
+        <div class="col video-player">
+            <app-video-player></app-video-player>
         </div>
         <div class="d-none d-lg-flex col-lg-3 col-xl-3 col-xxl-2 ps-0 pe-0 sidePanel">
             <div class="bg-dark position-fixed min-vh-100 w-auto d-flex flex-column">
                 <app-video-widget></app-video-widget>
+                <app-playlist-menu></app-playlist-menu>
 
                 <div class="floating-client-list" [class.active]="toggleClientList">
                     <div class="header-bar row justify-content-around pointer"
@@ -21,6 +22,7 @@
                             <span class="material-icons">groups</span>
                         </div>
                         <div class="col-6 pt-1 text-center">
+                            <span class="viewer-count">{{roomService.clients.length}}</span>
                             {{lang.get("ROOM_CLIENT_LIST_TITLE")}}
                         </div>
                         <div class="col-2 pt-1 text-end">
@@ -37,4 +39,6 @@
 </div>
 
 <app-client-settings></app-client-settings>
-
+<app-settings-window></app-settings-window>
+<app-help-window></app-help-window>
+<app-playlist-canvas></app-playlist-canvas>

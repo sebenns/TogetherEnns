@@ -10,7 +10,7 @@ export class AlertService
     public toasts: Toast[] = [];
     public simple: boolean;
 
-    private notStorage: LocalStorage = new LocalStorage('notification');
+    private notStorage = new LocalStorage<boolean>('notification');
 
     constructor() { }
 

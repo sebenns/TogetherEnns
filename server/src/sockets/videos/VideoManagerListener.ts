@@ -3,14 +3,18 @@ import {Room} from '../rooms/Room';
 import {Socket} from 'socket.io';
 import {Client} from '../clients/Client';
 import {EVENTS} from '../events';
-import {VideoEvent, VideoStateChangeEvent} from './VideoHandler.interfaces';
+import {VideoEvent, VideoStateChangeEvent, VideoSwapEvent} from './VideoHandler.interfaces';
 import {Video, YTVideo} from './Video';
 import {RoomEvent} from '../rooms/RoomListener';
 import {Permission} from '../settings/Setting';
+import {Utils} from '../../utils/Utils';
 
 interface VideoManagerEvent
 {
-    playlist?: Video[]
+    initiator?: string;
+    playlist?: Video[];
+    history?: Video[];
+    clearHistory?: boolean;
 }
 
 export class VideoManagerListener implements Listener
@@ -30,7 +34,9 @@ export class VideoManagerListener implements Listener
         socket.on(EVENTS.VIDEO_MANAGER.MANAGER_LOAD_NEXT_VIDEO, this.handleNextVideo.bind(this));
         socket.on(EVENTS.VIDEO_MANAGER.MANAGER_ADD_TO_PLAYLIST, this.handleAddToPlaylist.bind(this));
         socket.on(EVENTS.VIDEO_MANAGER.MANAGER_REMOVE_FROM_PLAYLIST, this.handleRemoveFromPlaylist.bind(this));
+        socket.on(EVENTS.VIDEO_MANAGER.MANAGER_SWAP_VIDEO_POSITIONS, this.handleSwapVideosInPlaylist.bind(this));
         socket.on(EVENTS.VIDEO_MANAGER.MANAGER_GET_PLAYLIST, this.handleEmitPlaylist.bind(this));
+        socket.on(EVENTS.VIDEO_MANAGER.MANAGER_CLEAR_PLAYLIST, this.handleClearPlaylist.bind(this));
     }
 
     /**
@@ -44,13 +50,20 @@ export class VideoManagerListener implements Listener
         const client: Client = this.room.getClientBy(videoEvent.initiator);
         if (this.room.checkSetting(Permission.OnlyOwner) && !this.room.clientIsOwner(client)) return;
 
-        const {videoId, currentTime, id} = videoEvent;
+        const {videoId, videoIds, currentTime, id} = videoEvent;
+        if (!videoId) return;
 
         const video: YTVideo = new YTVideo(videoId, currentTime);
         videoEvent.state = video.state;
         videoEvent.speed = video.speed;
         this.room.videoManager.setCurrentVideo(video);
         if (id) this.room.videoManager.removeVideoFromPlaylist(id);
+
+        if (videoIds && videoIds.length > 0)
+        {
+            videoIds.forEach((id: string) => id && this.room.videoManager.addVideoToPlaylist(new YTVideo(id)));
+        }
+
         this.handleEmitPlaylist();
         this.handleUnreadyClients();
 
@@ -63,11 +76,17 @@ export class VideoManagerListener implements Listener
      */
     private handleAddToPlaylist(videoEvent: VideoStateChangeEvent): void
     {
-        const {videoId, currentTime} = videoEvent;
-        if (videoId === undefined || currentTime === undefined) return;
+        const {videoId, videoIds, currentTime} = videoEvent;
+        if (!videoId) return;
 
         const video: YTVideo = new YTVideo(videoId, currentTime);
         this.room.videoManager.addVideoToPlaylist(video);
+
+        if (videoIds && videoIds.length > 0)
+        {
+            videoIds.forEach((id: string) => this.room.videoManager.addVideoToPlaylist(new YTVideo(id)));
+        }
+
         this.handleEmitPlaylist();
     }
 
@@ -81,9 +100,25 @@ export class VideoManagerListener implements Listener
         if (this.room.checkSetting(Permission.OnlyOwner) && !this.room.clientIsOwner(client)) return;
 
         const {id} = videoEvent;
-        if (id === undefined) return;
+        if (!id) return;
 
         this.room.videoManager.removeVideoFromPlaylist(id);
+        this.handleEmitPlaylist();
+    }
+
+    /**
+     * Emits an MANAGER_GET_PLAYLIST event after swapping videos in the playlist
+     * @param {VideoSwapEvent} videoEvent containing information about the videos to swap
+     */
+    private handleSwapVideosInPlaylist(videoEvent: VideoSwapEvent): void
+    {
+        const client: Client = this.room.getClientBy(videoEvent.initiator);
+        if (this.room.checkSetting(Permission.OnlyOwner) && !this.room.clientIsOwner(client)) return;
+
+        const {id, swapWithId} = videoEvent;
+        if (!id || !swapWithId) return;
+
+        this.room.videoManager.swapVideosInPlaylist(id, swapWithId);
         this.handleEmitPlaylist();
     }
 
@@ -93,7 +128,10 @@ export class VideoManagerListener implements Listener
      */
     private handleEmitPlaylist(): void
     {
-        const payload: VideoManagerEvent = {playlist: this.room.videoManager.playlist};
+        const payload: VideoManagerEvent = {
+            playlist: Utils.deepClone(this.room.videoManager.playlist),
+            history : Utils.deepClone(this.room.videoManager.history)
+        };
         this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_GET_PLAYLIST, payload);
     }
 
@@ -106,5 +144,20 @@ export class VideoManagerListener implements Listener
         this.room.clients.forEach((client: Client) => client.data.ready = false);
         const roomEvent: RoomEvent = {clientList: this.room.getClientList()};
         this.room.namespace.emit(EVENTS.ROOM.CLIENT_LIST_UPDATE, roomEvent);
+    }
+
+
+    /**
+     * Emits a MANAGER_GET_PLAYLIST to all connected clients after clearing either the history or the current playlist
+     * @param {VideoManagerEvent} videoManagerEvent VideoManagerEvent containing the initiator and playlist boolean to clear
+     */
+    private handleClearPlaylist(videoManagerEvent: VideoManagerEvent): void
+    {
+        const client: Client = this.room.getClientBy(videoManagerEvent.initiator);
+        if (this.room.checkSetting(Permission.OnlyOwner) && !this.room.clientIsOwner(client)) return;
+
+        if (videoManagerEvent.clearHistory) this.room.videoManager.clearHistory();
+        else this.room.videoManager.clearPlaylist();
+        this.handleEmitPlaylist();
     }
 }

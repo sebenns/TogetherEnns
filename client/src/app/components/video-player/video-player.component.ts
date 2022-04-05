@@ -18,7 +18,7 @@ export class VideoPlayerComponent implements OnInit
     public videoLayer = true;
     private player: typeof YT;
 
-    constructor(private room: RoomService) { }
+    constructor(private roomService: RoomService) { }
 
     public ngOnInit(): void
     {
@@ -53,20 +53,20 @@ export class VideoPlayerComponent implements OnInit
             }
         });
         this.player.getIframe().setAttribute('allow', 'autoplay');
-        this.room.player = this.player;
+        this.roomService.player = this.player;
     }
 
     // Handler which handles the player ready event
     private onReady(): void
     {
-        this.room.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_GET_VIDEO);
-        this.room.namespace.on(EVENTS.VIDEO_PLAYER.CLIENT_GET_VIDEO, (stateChangeEvent: VideoStateChangeEvent) =>
+        this.roomService.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_GET_VIDEO);
+        this.roomService.namespace.on(EVENTS.VIDEO_PLAYER.CLIENT_GET_VIDEO, (stateChangeEvent: VideoStateChangeEvent) =>
         {
-            this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_GET_PLAYLIST);
+            this.roomService.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_GET_PLAYLIST);
             const {videoId, currentTime, state} = stateChangeEvent;
 
             this.player.loadVideoById(videoId, currentTime);
-            this.reactOnVideoState(this.room.checkSetting(Permission.AutoPilot) && state !== VideoState.STOPPED ?
+            this.reactOnVideoState(this.roomService.checkSetting(Permission.AutoPilot) && state !== VideoState.STOPPED ?
                 VideoState.STARTED : state);
             this.listenOnSocketEvents();
         });
@@ -84,7 +84,7 @@ export class VideoPlayerComponent implements OnInit
             case YT.PlayerState.ENDED:
                 return this.handleClientPauseEvent(true);
             case YT.PlayerState.BUFFERING:
-                this.room.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_PLAYER_READY);
+                this.roomService.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_PLAYER_READY);
                 return;
         }
     }
@@ -93,12 +93,12 @@ export class VideoPlayerComponent implements OnInit
     private handleClientPlayEvent(): void
     {
         const stateChangeEvent: VideoStateChangeEvent = {
-            initiator  : this.room.namespace.id,
+            initiator  : this.roomService.namespace.id,
             state      : VideoState.STARTED,
             currentTime: this.player.getCurrentTime(),
             speed      : this.player.getPlaybackRate(),
         };
-        this.room.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_STARTED_VIDEO, stateChangeEvent);
+        this.roomService.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_STARTED_VIDEO, stateChangeEvent);
     }
 
     // Reacts on every paused video, due to client or end of video
@@ -107,7 +107,7 @@ export class VideoPlayerComponent implements OnInit
         if (!this.player.getVideoLoadedFraction()) return;
 
         const stateChangeEvent: VideoStateChangeEvent = {
-            initiator  : this.room.namespace.id,
+            initiator  : this.roomService.namespace.id,
             state      : VideoState.STOPPED,
             currentTime: this.player.getCurrentTime(),
             speed      : this.player.getPlaybackRate(),
@@ -115,12 +115,12 @@ export class VideoPlayerComponent implements OnInit
 
         if (!ended)
         {
-            this.room.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_STOPPED_VIDEO, stateChangeEvent);
+            this.roomService.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_STOPPED_VIDEO, stateChangeEvent);
             return;
         }
 
         stateChangeEvent.state = VideoState.ENDED;
-        this.room.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_FINISHED_VIDEO, stateChangeEvent);
+        this.roomService.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_FINISHED_VIDEO, stateChangeEvent);
         return;
     }
 
@@ -128,18 +128,18 @@ export class VideoPlayerComponent implements OnInit
     private handleClientRateEvent(): void
     {
         const stateChangeEvent: VideoStateChangeEvent = {
-            initiator  : this.room.namespace.id,
+            initiator  : this.roomService.namespace.id,
             state      : VideoState.RATECHANGE,
             currentTime: this.player.getCurrentTime(),
             speed      : this.player.getPlaybackRate(),
         };
-        this.room.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_CHANGED_SPEED, stateChangeEvent);
+        this.roomService.namespace.emit(EVENTS.VIDEO_PLAYER.CLIENT_CHANGED_SPEED, stateChangeEvent);
     }
 
     // Creates several listener on specific socket events
     private listenOnSocketEvents(): void
     {
-        this.room.namespace.on(EVENTS.VIDEO_PLAYER.CLIENT_STARTED_VIDEO,
+        this.roomService.namespace.on(EVENTS.VIDEO_PLAYER.CLIENT_STARTED_VIDEO,
             (stateChangeEvent: VideoStateChangeEvent) =>
             {
                 stateChangeEvent.state = VideoState.STARTED;
@@ -147,7 +147,7 @@ export class VideoPlayerComponent implements OnInit
             }
         );
 
-        this.room.namespace.on(EVENTS.VIDEO_PLAYER.CLIENT_STOPPED_VIDEO,
+        this.roomService.namespace.on(EVENTS.VIDEO_PLAYER.CLIENT_STOPPED_VIDEO,
             (stateChangeEvent: VideoStateChangeEvent) =>
             {
                 stateChangeEvent.state = VideoState.STOPPED;
@@ -155,17 +155,17 @@ export class VideoPlayerComponent implements OnInit
             }
         );
 
-        this.room.namespace.on(EVENTS.VIDEO_MANAGER.MANAGER_LOAD_NEXT_VIDEO,
+        this.roomService.namespace.on(EVENTS.VIDEO_MANAGER.MANAGER_LOAD_NEXT_VIDEO,
             (stateChangeEvent: VideoStateChangeEvent) =>
             {
                 const {videoId, currentTime, state} = stateChangeEvent;
                 this.player.loadVideoById(videoId, currentTime);
-                this.reactOnVideoState(this.room.checkSetting(Permission.AutoPilot) ? VideoState.STARTED : state);
+                this.reactOnVideoState(this.roomService.checkSetting(Permission.AutoPilot) ? VideoState.STARTED : state);
             }
         );
 
-        this.room.namespace.on(EVENTS.VIDEO_PLAYER.CLIENT_SYNC_VIDEO, this.syncPlayer.bind(this));
-        this.room.namespace.on(EVENTS.VIDEO_PLAYER.CLIENT_CHANGED_SPEED, this.syncPlayer.bind(this));
+        this.roomService.namespace.on(EVENTS.VIDEO_PLAYER.CLIENT_SYNC_VIDEO, this.syncPlayer.bind(this));
+        this.roomService.namespace.on(EVENTS.VIDEO_PLAYER.CLIENT_CHANGED_SPEED, this.syncPlayer.bind(this));
     }
 
     // Sync player settings with provided information

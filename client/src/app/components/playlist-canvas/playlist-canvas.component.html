@@ -1,0 +1,112 @@
+<div class="offcanvas offcanvas-bottom" data-bs-scroll="true" data-bs-backdrop="false" tabindex="-1"
+     id="playlistCanvas" #playlistCanvas>
+    <div class="offcanvas-header">
+        <div class="tab-menu d-flex justify-content-between w-100">
+            <div class="tabs">
+                <div class="btn-group montserrat" role="group">
+                    <button type="button" class="btn btn-primary" [class.active]="selectedTabIndex === 0"
+                            (click)="onChangeTabIndex(0)">
+                        {{lang.get("PLAYLIST_CANVAS_TAB_PLAYLIST")}}
+                    </button>
+                    <button type="button" class="btn btn-primary" [class.active]="selectedTabIndex === 1"
+                            (click)="onChangeTabIndex(1)">
+                        {{lang.get(isPlaylistLooped ? "PLAYLIST_CANVAS_TAB_QUEUE" : "PLAYLIST_CANVAS_TAB_HISTORY")}}
+                    </button>
+                </div>
+            </div>
+            <div class="btn-group" role="group">
+                <button type="button" class="btn btn-primary delete" (click)="onClearPlaylist()">
+                    <span class="material-icons align-middle">{{selectedTabIndex === 0 ? "delete" : "auto_delete"}}</span>
+                    <span class="te-tooltip">{{lang.get(selectedTabIndex === 0 ? "PLAYLIST_CANVAS_BTN_DELETE_PLAYLIST" :
+                            isPlaylistLooped ? "PLAYLIST_CANVAS_BTN_DELETE_QUEUE" : "PLAYLIST_CANVAS_BTN_DELETE_HISTORY")}}</span>
+                </button>
+                <button type="button" class="btn btn-primary" data-bs-dismiss="offcanvas">
+                    <span class="material-icons align-middle" data-bs-dismiss="offcanvas">close</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="offcanvas-body">
+        <div class="row rendered-playlist">
+            <div class="col-1 pe-1 text-center align-self-center"
+                 (dragover)="draggingVideo && onScrollRenderedVideosContainer(-10)">
+                <button type="button" class="btn btn-primary left"
+                        (click)="onScrollRenderedVideosContainer(getVideoWidth() * -1)">
+                    <span class="material-icons align-middle">
+                        chevron_left
+                    </span>
+                </button>
+            </div>
+            <div class="col-10 rendered-videos" #renderedVideosContainer>
+                <div class="row flex-nowrap align-items-center h-100 user-select-none"
+                     [class.justify-content-center]="renderedVideos.length === 0">
+                    <ng-container *ngIf="renderedVideos.length === 0">
+                        <div class="col-6 text-center empty-playlist montserrat">
+                            {{lang.get("PLAYLIST_CANVAS_EMPTY_PLAYLIST")}}
+                        </div>
+                    </ng-container>
+                    <ng-container *ngIf="renderedVideos.length > 0">
+                        <div class="col-3 col-xl-2 video"
+                             *ngFor="let video of renderedVideos; let i = index; trackBy: videoTrackBy;" #video
+                             (dragover)="onVideoDragEnter($event)" (dragleave)="onVideoDragLeave()"
+                             (drop)="onVideoDropped(video)">
+                            <div class="small-widget-buttons">
+                                <button class="btn btn-primary rounded-circle align-middle small-widget-icon delete"
+                                        (click)="onRemoveVideo(video)" [disabled]="!hasPermission()">
+                                    <span class="material-icons">close</span>
+                                    <span class="te-tooltip">{{lang.get("VIDEO_WIDGET_BTN_CLOSE")}}</span>
+                                </button>
+                                <button class="btn btn-primary rounded-circle align-middle small-widget-icon external"
+                                        (click)="onOpenExternal(video)">
+                                    <span class="material-icons">open_in_new</span>
+                                    <span class="te-tooltip">{{lang.get("VIDEO_WIDGET_BTN_EXTERNAL")}}</span>
+                                </button>
+                                <ng-container *ngIf="selectedTabIndex === 0 && hasPermission()">
+                                    <button class="btn btn-primary rounded-circle small-widget-icon align-middle video-option previous"
+                                            (click)="onSwapWithPrevious(video)"
+                                            *ngIf="i !== 0 && hasPermission()">
+                                        <span class="material-icons">undo</span>
+                                    </button>
+                                    <button class="btn btn-primary rounded-circle small-widget-icon align-middle video-option play"
+                                            (click)="onPlayVideo(video)">
+                                        <span class="material-icons">play_circle_filled</span>
+                                    </button>
+                                    <button class="btn btn-primary rounded-circle small-widget-icon align-middle video-option next"
+                                            (click)="onSwapWithNext(video)"
+                                            *ngIf="i !== renderedVideos.length - 1 && hasPermission()">
+                                        <span class="material-icons">redo</span>
+                                    </button>
+                                </ng-container>
+                                <ng-container *ngIf="selectedTabIndex !== 0 && hasPermission()">
+                                    <button class="btn btn-primary rounded-circle small-widget-icon align-middle video-option play"
+                                            (click)="onRemoveVideo(video); onAddVideo(video)">
+                                        <span class="material-icons">playlist_add</span>
+                                    </button>
+                                </ng-container>
+                                <span class="d-block video-order"
+                                      [class.pointer-move]="hasPermission() && selectedTabIndex === 0"
+                                      [draggable]="hasPermission() && selectedTabIndex === 0"
+                                      (dragstart)="onVideoDragStart($event, video)"
+                                      (dragend)="onVideoDragEnd()">
+                                    {{isPlaylistShuffled && selectedTabIndex === 0 ? "?" : "#" + (i + 1)}}
+                                </span>
+                            </div>
+                            <img class="img-fluid img-thumbnail pointer"
+                                 src="https://img.youtube.com/vi/{{video.youtubeId}}/hqdefault.jpg"
+                                 alt="Video Thumbnail"/>
+                        </div>
+                    </ng-container>
+                </div>
+            </div>
+            <div class="col-1 ps-1 text-center align-self-center"
+                 (dragover)="draggingVideo && onScrollRenderedVideosContainer(10)">
+                <button type="button" class="btn btn-primary right"
+                        (click)="onScrollRenderedVideosContainer(getVideoWidth())">
+                    <span class="material-icons align-middle">
+                        chevron_right
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

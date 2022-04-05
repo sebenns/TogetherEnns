@@ -1,5 +1,5 @@
 import {v4 as uuidv4} from 'uuid';
-import {SpecialChar, Util} from '../../utils/Utils';
+import {SpecialChar, Utils} from '../../utils/Utils';
 
 export enum VideoState
 {
@@ -44,6 +44,7 @@ export class Video
     {
         this.state = VideoState.STOPPED;
         clearInterval(this.interval);
+        this.interval = undefined;
     }
 
     public finish(): void
@@ -77,7 +78,7 @@ export class YTVideo extends Video
     constructor(youtubeId: string, startTime: number = 0)
     {
         super(startTime);
-        this.youtubeId = Util.replaceSpecialChars(youtubeId, SpecialChar.html);
+        this.youtubeId = Utils.replaceSpecialChars(youtubeId, SpecialChar.html);
     }
 
     public equals(video: Video): boolean

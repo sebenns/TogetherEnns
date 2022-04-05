@@ -1,13 +1,11 @@
-import {Component} from '@angular/core';
+import {Component, HostListener} from '@angular/core';
 import {AnimationOptions} from 'ngx-lottie';
 import {AnimationItem} from 'lottie-web';
-import {LangManager, Languages} from '../../../utils/LangManager';
-import {LocalStorage} from '../../../utils/LocalStorage';
-import {YouTubeParser} from '../../../utils/YouTubeParser';
-import {RoomService} from '../../services/room.service';
-import {EVENTS} from '../../app.events';
+import {LangManager} from '../../../utils/LangManager';
 import {AlertService} from '../../services/alert.service';
-import {Permission} from '../settings-panel/settings.interfaces';
+import {Utils} from '../../../utils/Utils';
+
+declare const bootstrap;
 
 @Component({
     selector   : 'app-navbar',
@@ -16,92 +14,68 @@ import {Permission} from '../settings-panel/settings.interfaces';
 })
 export class NavbarComponent
 {
-
     public playAnim: AnimationOptions = {path: '/assets/animations/play_button.json'};
     public playItem: AnimationItem;
 
-    public youTubeUrl = '';
-    public isYouTubeUrlValid = false;
-
     public lang = LangManager;
-    public availLang = Object.values(Languages);
-    private langStorage = new LocalStorage('language');
 
-    constructor(private room: RoomService, private alert: AlertService) { }
+    constructor(private alertService: AlertService) { }
 
-    // EventHandler for changing the language
-    public changeLanguage(langCode: Languages): void
+    @HostListener('window:keydown.Control.h', ['$event'])
+    public onHelpKeyDown(e)
     {
-        this.langStorage.setItems(langCode);
-        this.lang.setLanguage(langCode);
+        e.preventDefault();
+        if (Utils.isModalInteractionAllowed('help-modal')) return;
+        this.onOpenHelpModal();
     }
 
-    // Checks the validity of the set YouTube Url
-    public checkYouTubeValidity(): void
+    @HostListener('window:keydown.Control.s', ['$event'])
+    public onSettingsKeyDown(e)
     {
-        const parser = new YouTubeParser(this.youTubeUrl);
-        this.isYouTubeUrlValid = parser.isValid();
+        e.preventDefault();
+        if (Utils.isModalInteractionAllowed('settings-modal')) return;
+        this.onOpenSettingsModal();
     }
 
-    // Adds video to the playlist of the current room
-    public onAddToPlaylist(): void
+    // Copy current web address to clipboard with navigator.clipboard
+    public onCopyAddress(): void
     {
-        const payload = this.parseVideoInformation();
-        if (!payload) return;
-        this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_ADD_TO_PLAYLIST, payload);
-
-        this.youTubeUrl = '';
-        this.isYouTubeUrlValid = false;
-
-        this.alert.info(
-            this.lang.get('PLAYLIST_VIDEO_ADDED_TITLE'),
-            this.lang.get('PLAYLIST_VIDEO_ADDED_MESSAGE'),
-            10
-        );
+        navigator.clipboard.writeText(window.location.href)
+            .then(() =>
+            {
+                this.alertService.simple = true;
+                this.alertService.success(
+                    this.lang.get('NAVBAR_BTN_CLIPBOARD_SUCCESS_TITLE'),
+                    this.lang.get('NAVBAR_BTN_CLIPBOARD_SUCCESS_MESSAGE'),
+                    2);
+                this.alertService.simple = false;
+            })
+            .catch(() =>
+            {
+                this.alertService.simple = true;
+                this.alertService.error(
+                    this.lang.get('NAVBAR_BTN_CLIPBOARD_ERROR_TITLE'),
+                    this.lang.get('NAVBAR_BTN_CLIPBOARD_ERROR_MESSAGE'),
+                    2);
+                this.alertService.simple = false;
+            });
     }
 
-    // Sets the as current playing
-    public onPlayVideo(): void
+    // Open help-modal
+    public onOpenHelpModal(): void
     {
-        const payload = this.parseVideoInformation();
-        if (!payload) return;
-        this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_LOAD_NEXT_VIDEO, payload);
-
-        this.youTubeUrl = '';
-        this.isYouTubeUrlValid = false;
-
-        if (this.room.checkSetting(Permission.OnlyOwner) && this.room.namespace.id !== this.room.owner.socketId)
-        {
-            this.alert.error(
-                this.lang.get('PLAYLIST_VIDEO_STARTED_FROM_SEARCH_DENIED_TITLE'),
-                this.lang.get('PLAYLIST_VIDEO_STARTED_FROM_SEARCH_DENIED_MESSAGE'),
-                10
-            );
-            return;
-        }
-
-        this.alert.info(
-            this.lang.get('PLAYLIST_VIDEO_STARTED_FROM_SEARCH_TITLE'),
-            this.lang.get('PLAYLIST_VIDEO_STARTED_FROM_SEARCH_MESSAGE'),
-            10
-        );
+        const helpModalElement = document.getElementById('help-modal');
+        let modalInstance = bootstrap.Modal.getInstance(helpModalElement);
+        if (!modalInstance) modalInstance = new bootstrap.Modal(helpModalElement);
+        modalInstance.toggle();
     }
 
-    // Parses video information and returns an object containing necessary info
-    private parseVideoInformation(): { videoId: string; currentTime: number }
+    // Open settings-modal
+    public onOpenSettingsModal(): void
     {
-        const parser = new YouTubeParser(this.youTubeUrl);
-        if (!parser.isValid()) return null;
-
-        const info: { initiator: string; videoId: string; currentTime: number } = {
-            initiator  : '',
-            videoId    : '',
-            currentTime: 0
-        };
-        info.initiator = this.room.namespace.id;
-        info.videoId = parser.getId();
-        info.currentTime = parser.getStartAtSecond() ?? 0;
-
-        return info;
+        const settingsModalElement = document.getElementById('settings-modal');
+        let modalInstance = bootstrap.Modal.getInstance(settingsModalElement);
+        if (!modalInstance) modalInstance = new bootstrap.Modal(settingsModalElement);
+        modalInstance.toggle();
     }
 }

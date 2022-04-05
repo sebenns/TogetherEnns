@@ -81,6 +81,7 @@
 
 .floating-client-list {
   position: absolute;
+  z-index: 5;
   bottom: 48px;
   right: 0;
   height: 40px;
@@ -92,6 +93,10 @@
 
   &.active {
     height: 300px;
+  }
+
+  .viewer-count {
+    padding-right: 7px;
   }
 
   .client-list-content {

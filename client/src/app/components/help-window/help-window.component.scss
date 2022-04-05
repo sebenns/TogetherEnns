@@ -1,0 +1,119 @@
+@import '../../../styles/dark-theme';
+@import "../../../../node_modules/bootstrap/scss/functions";
+@import "../../../../node_modules/bootstrap/scss/variables";
+@import "../../../../node_modules/bootstrap/scss/mixins/_breakpoints";
+
+.modal-content {
+  background: transparent;
+}
+
+.modal-header {
+  border-left: 4px solid;
+  border-right: 4px solid;
+  border-top: 6px solid;
+  border-color: map_get(map_get($root, accent), 20);
+  background-color: map_get(map_get($root, tints), 10);
+
+  padding: 30px 30px 10px 30px;
+  position: relative;
+
+  .close {
+    position: absolute;
+    right: -20px;
+    top: -25px;
+    background: map_get(map_get($root, accent), 20);
+    padding: 10px;
+    border-radius: 100%;
+    border: 2px solid map_get(map_get($root, accent), 20);
+    transition: background-color .3s ease-in-out;
+
+    @include media-breakpoint-up(sm) {
+      right: -25px;
+    }
+
+    &:hover {
+      background: map_get(map_get($root, accent), 30);
+    }
+  }
+}
+
+.modal-body {
+  border-radius: 0 !important;
+  border-left: 4px solid;
+  border-right: 4px solid;
+  border-bottom: 3px solid;
+  border-color: map_get(map_get($root, accent), 20);
+  background-color: map_get(map_get($root, tints), 10);
+  padding: 0 20px 30px 20px;
+
+  .help-tabs {
+    margin-top: 15px;
+
+    .btn {
+      color: map_get(map_get($root, tints), 80);
+      margin: 0 20px;
+      opacity: 0.8;
+      transition: all .3s ease-in-out;
+      padding: 5px 20px;
+
+      @include media-breakpoint-down(md) {
+        padding: 5px 10px;
+        margin: 0 10px;
+      }
+
+      &.active, &:hover {
+        color: map_get(map_get($root, tints), 100);
+        opacity: 1;
+        transition: all .3s ease-in-out;
+      }
+
+      &.active {
+        border-bottom: 1px solid map_get(map_get($root, tints), 100);
+      }
+
+      &:active, &:focus {
+        box-shadow: none !important;
+      }
+    }
+  }
+
+  .help-text {
+    margin-top: 10px;
+
+    a {
+      color: map_get(map_get($root, accent), 40) !important;
+      text-decoration: none;
+
+      &.highlight {
+        &:before {
+          content: '>>';
+        }
+
+        &:after {
+          content: '<<';
+        }
+      }
+    }
+  }
+}
+
+.table {
+  ::ng-deep td {
+    .material-icons {
+      vertical-align: middle;
+      font-size: 18pt;
+    }
+  }
+
+  th {
+    vertical-align: top;
+  }
+}
+
+.modal-footer {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent !important;
+}

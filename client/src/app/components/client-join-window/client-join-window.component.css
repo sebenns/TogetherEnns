@@ -2,39 +2,17 @@
   background: transparent;
 }
 
-.modal-header {
-  border-left: 4px solid;
-  border-right: 4px solid;
-  border-top: 6px solid;
-  border-color: #8e0031;
-  background-color: #171a1c;
-  padding: 30px 30px 10px 30px;
-  position: relative;
-}
-.modal-header .modal-subtitle {
-  font-size: 20pt;
-  position: relative;
-  left: 60px;
-  top: -5px;
-}
 .modal-header .title-icon {
   position: absolute;
-  width: 80px;
-  right: 28px;
+  width: 60px;
+  right: 20px;
   top: 10px;
 }
-.modal-header .close {
-  position: absolute;
-  right: -25px;
-  top: -25px;
-  background: #8e0031;
-  padding: 10px;
-  border-radius: 100%;
-  border: 2px solid #8e0031;
-  transition: background-color 0.3s ease-in-out;
-}
-.modal-header .close:hover {
-  background: #c10042;
+@media (min-width: 576px) {
+  .modal-header .title-icon {
+    width: 80px;
+    right: 20px;
+  }
 }
 
 .modal-body {
@@ -49,7 +27,7 @@
 .modal-body .nickname .material-icons {
   position: absolute;
   right: 40px;
-  top: 27px;
+  top: 32px;
   opacity: 0.5;
 }
 .modal-body .nickname .modal-title {
@@ -106,6 +84,11 @@
   z-index: -1;
   transform: rotate(135deg);
 }
+@media (max-width: 575.98px) {
+  .modal-footer .btn-primary:after {
+    display: none;
+  }
+}
 .modal-footer .btn-primary:before {
   top: -6px;
   left: 130px;
@@ -117,5 +100,10 @@
   z-index: -1;
   transform: rotate(-135deg);
 }
+@media (max-width: 575.98px) {
+  .modal-footer .btn-primary:before {
+    display: none;
+  }
+}
 
-/*# sourceMappingURL=client-settings.component.css.map */
+/*# sourceMappingURL=client-join-window.component.css.map */

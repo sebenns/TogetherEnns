@@ -1,7 +1,7 @@
 <div class="client-list">
     <ul class="list-group">
         <li class="list-group-item list-group-item-action" *ngFor="let client of clientList">
-            <div class="row">
+            <div class="row flex-nowrap">
                 <div class="col-1">
                     <span class="material-icons" *ngIf="client.socketId === owner.socketId">record_voice_over</span>
                 </div>

@@ -1,4 +1,4 @@
-export class LocalStorage
+export class LocalStorage<T>
 {
 
     constructor(private key: string) {}
@@ -8,11 +8,11 @@ export class LocalStorage
      *
      * @returns {Object} items as javascript object or null if its empty
      */
-    public getItems(): any
+    public getItems(): T
     {
         try
         {
-            const items: any = JSON.parse(localStorage.getItem(this.key));
+            const items: T = JSON.parse(localStorage.getItem(this.key));
             if (items === null || items === undefined)
             {
                 return null;
@@ -31,7 +31,7 @@ export class LocalStorage
      *
      * @param items : T[] which have to been stored
      */
-    public setItems<T>(items: T[] | T): void
+    public setItems(items: T[] | T): void
     {
         if (items === undefined || items === null)
         {
