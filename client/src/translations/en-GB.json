@@ -129,6 +129,7 @@
   "HELP_MODAL_TAB_HOTKEYS_SETTINGS": "Toggles the settings menu.",
   "HELP_MODAL_TAB_HOTKEYS_PLAYLIST": "Toggles the playlist.",
   "HELP_MODAL_TAB_HOTKEYS_VIEWER": "Toggles the viewer list",
+  "HELP_MODAL_TAB_HOTKEYS_CONTROL_PANEL": "Toggles the first three settings in the left control panel.",
   "HELP_MODAL_TAB_HOTKEYS_VIDEO_WIDGET_RIGHT": "Displays the next video in the video widget.",
   "HELP_MODAL_TAB_HOTKEYS_VIDEO_WIDGET_LEFT": "Displays the previous video in the video widget.",
   "HELP_MODAL_TAB_HOTKEYS_VIDEO_WIDGET_PLAY": "Plays the current selected video in the video widget or skips the video if <span class='material-icons'>repeat</span> mode is enabled."

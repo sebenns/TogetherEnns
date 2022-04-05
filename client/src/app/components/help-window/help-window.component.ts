@@ -33,6 +33,7 @@ export class HelpWindowComponent implements AfterViewInit
         {keys: ['CTRL', 'S'], description: 'HELP_MODAL_TAB_HOTKEYS_SETTINGS'},
         {keys: ['CTRL', 'P'], description: 'HELP_MODAL_TAB_HOTKEYS_PLAYLIST'},
         {keys: ['CTRL', 'E'], description: 'HELP_MODAL_TAB_HOTKEYS_VIEWER'},
+        {keys: ['ALT', '1 - 3'], description: 'HELP_MODAL_TAB_HOTKEYS_CONTROL_PANEL'},
         {keys: ['CTRL', '\u1433'], description: 'HELP_MODAL_TAB_HOTKEYS_VIDEO_WIDGET_RIGHT'},
         {keys: ['CTRL', '\u1438'], description: 'HELP_MODAL_TAB_HOTKEYS_VIDEO_WIDGET_LEFT'},
         {keys: ['CTRL', 'SPACE'], description: 'HELP_MODAL_TAB_HOTKEYS_VIDEO_WIDGET_PLAY'},

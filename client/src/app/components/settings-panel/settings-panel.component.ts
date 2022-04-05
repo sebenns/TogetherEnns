@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, HostListener, OnDestroy, OnInit} from '@angular/core';
 import {LangManager} from '../../../utils/LangManager';
 import {EVENTS} from '../../app.events';
 import {Permission, PermLevel, Setting, SettingData} from './settings.interfaces';
@@ -102,6 +102,17 @@ export class SettingsPanelComponent implements OnInit, OnDestroy
 
     constructor(private alertService: AlertService, private roomService: RoomService) { }
 
+    @HostListener('window:keydown.Alt.1', ['$event'])
+    @HostListener('window:keydown.Alt.2', ['$event'])
+    @HostListener('window:keydown.Alt.3', ['$event'])
+    public onOnlyHostKeyDown(e)
+    {
+        e.preventDefault();
+        if (e.key.isNaN) return;
+        const permissionToToggle = this.settings[Number(e.key - 1)]?.perm?.id;
+        this.toggleSettingByPermission(permissionToToggle);
+    }
+
     public ngOnInit(): void
     {
         this.settingsSubscription = this.roomService.settingsChange.subscribe((settings: SettingData[]) =>
@@ -203,6 +214,13 @@ export class SettingsPanelComponent implements OnInit, OnDestroy
             if (setting) setting.value = payload.value;
             this.roomService.settingsChange.next(this.roomService.settings);
         });
+    }
+
+    // Toggles a setting by provided permission identifier
+    private toggleSettingByPermission(permission: Permission): void
+    {
+        const settingToToggle = this.settings.find((setting: Setting) => setting.perm.id === permission);
+        this.toggleSetting(settingToToggle);
     }
 
     // Sends an alert if permissions are missing

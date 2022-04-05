@@ -129,6 +129,7 @@
   "HELP_MODAL_TAB_HOTKEYS_PLAYLIST": "Öffnet oder schließt die Playlist.",
   "HELP_MODAL_TAB_HOTKEYS_VIEWER": "Öffnet oder schließt die Zuschauerliste.",
   "HELP_MODAL_TAB_HOTKEYS_SETTINGS": "Öffnet oder schließt das Einstellungsfenster.",
+  "HELP_MODAL_TAB_HOTKEYS_CONTROL_PANEL": "De-/Aktivieren von Einstellungen der ersten drei Optionen aus dem linken Bedienfeld.",
   "HELP_MODAL_TAB_HOTKEYS_VIDEO_WIDGET_RIGHT": "Zeigt das nächste Video im Video-Widget an.",
   "HELP_MODAL_TAB_HOTKEYS_VIDEO_WIDGET_LEFT": "Zeigt das vorherige Video im Video-Widget an.",
   "HELP_MODAL_TAB_HOTKEYS_VIDEO_WIDGET_PLAY": "Spielt das aktuelle Video aus dem Video-Widget ab oder überspringt das Video, wenn der <span class='material-icons'>repeat</span> Modus aktiviert ist."
