@@ -1,3 +1,104 @@
+.modal-content {
+  background: transparent;
+}
 
+.modal-header {
+  border-left: 4px solid;
+  border-right: 4px solid;
+  border-top: 6px solid;
+  border-color: #8e0031;
+  background-color: #171a1c;
+  padding: 30px 30px 10px 30px;
+  position: relative;
+}
+.modal-header .close {
+  position: absolute;
+  right: -20px;
+  top: -25px;
+  background: #8e0031;
+  padding: 10px;
+  border-radius: 100%;
+  border: 2px solid #8e0031;
+  transition: background-color 0.3s ease-in-out;
+}
+@media (min-width: 576px) {
+  .modal-header .close {
+    right: -25px;
+  }
+}
+.modal-header .close:hover {
+  background: #c10042;
+}
+
+.modal-body {
+  border-radius: 0 !important;
+  border-left: 4px solid;
+  border-right: 4px solid;
+  border-bottom: 3px solid;
+  border-color: #8e0031;
+  background-color: #171a1c;
+  padding: 0 20px 30px 20px;
+}
+.modal-body .settings-tabs {
+  margin-top: 15px;
+}
+.modal-body .settings-tabs .btn {
+  color: #bac0c5;
+  margin: 0 20px;
+  opacity: 0.8;
+  transition: all 0.3s ease-in-out;
+  padding: 5px 20px;
+}
+@media (max-width: 767.98px) {
+  .modal-body .settings-tabs .btn {
+    padding: 5px 10px;
+    margin: 0 10px;
+  }
+}
+.modal-body .settings-tabs .btn.active, .modal-body .settings-tabs .btn:hover {
+  color: white;
+  opacity: 1;
+  transition: all 0.3s ease-in-out;
+}
+.modal-body .settings-tabs .btn.active {
+  border-bottom: 1px solid white;
+}
+.modal-body .settings-tabs .btn:active, .modal-body .settings-tabs .btn:focus {
+  box-shadow: none !important;
+}
+.modal-body .settings-text {
+  margin-top: 20px;
+}
+.modal-body .settings-text a {
+  color: #f40054 !important;
+  text-decoration: none;
+}
+.modal-body .settings-text a.highlight:before {
+  content: ">>";
+}
+.modal-body .settings-text a.highlight:after {
+  content: "<<";
+}
+.modal-body .settings-text .nickname-option .form-control {
+  background: transparent;
+  color: #d6d9dc;
+  border-top: 0;
+  border-right: 0;
+  border-left: 0;
+  text-align: center;
+  border-bottom: 1px solid #5e666e;
+  font-size: 16pt;
+}
+.modal-body .settings-text .nickname-option .form-control:focus, .modal-body .settings-text .nickname-option .form-control:active {
+  box-shadow: none !important;
+}
+
+.modal-footer {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent !important;
+}
 
 /*# sourceMappingURL=settings-window.component.css.map */

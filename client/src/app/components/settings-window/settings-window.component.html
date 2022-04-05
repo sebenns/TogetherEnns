@@ -1,1 +1,34 @@
-<p>settings-window works!</p>
+<div class="modal slide-in-elliptic-top-fwd" id="settings-modal" tabindex="-1" #settingsModal>
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header d-block text-center">
+                <span class="close material-icons pointer" (click)="hideModalWindow()">close</span>
+                <h5 class="modal-title montserrat text-primary display-6">{{lang.get('SETTINGS_MODAL_TITLE')}}</h5>
+                <h5 class="modal-title montserrat">{{lang.get('SETTINGS_MODAL_SUBTITLE')}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="settings-tabs text-center">
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn" [class.active]="currentContext === 0"
+                                (click)="currentContext = 0">{{lang.get('SETTINGS_MODAL_TAB_GENERAL')}}</button>
+                        <button type="button" class="btn" [class.active]="currentContext === 1"
+                                (click)="currentContext = 1">{{lang.get('SETTINGS_MODAL_TAB_COOKIES')}}</button>
+                    </div>
+                </div>
+                <div class="settings-text">
+                    <div class="scrollable-container fade-in-fast" *ngIf="currentContext === 0">
+
+
+                        <div class="language-option">
+                            <label class="form-label">{{lang.get('SETTINGS_MODAL_OPTION_LANGUAGE_LABEL')}}</label>
+                            <ui-select-box [selectedValue]="lang.getLanguage()" [optionMap]="langMap"
+                                           (selectedValueEvent)="onChangeLanguage($event)"></ui-select-box>
+                        </div>
+                    </div>
+                    <div class="scrollable-container fade-in-fast" *ngIf="currentContext === 1">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

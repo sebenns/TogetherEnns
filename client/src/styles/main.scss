@@ -172,3 +172,68 @@ body {
   min-height: 20px;
   text-align: center;
 }
+
+.form-label {
+  color: map_get(map_get($root, tints), 90);
+  font-size: 12pt;
+}
+
+.select-box-component {
+  .form-select {
+    background-color: map_get(map_get($root, tints), 30);
+    border-color: map_get(map_get($root, tints), 0);
+    color: map_get(map_get($root, tints), 80);
+    padding: 10px 15px;
+    font-size: 13pt;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='4' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+
+    &:hover {
+      background-color: map_get(map_get($root, tints), 40);
+      color: map_get(map_get($root, tints), 100);
+    }
+
+    &:active, &:focus {
+      box-shadow: none !important;
+      border-color: map_get(map_get($root, tints), 0);
+    }
+
+    &.active {
+      border-bottom-color: map_get(map_get($root, tints), 0);
+    }
+  }
+
+  .scrollable-container {
+    border-color: map_get(map_get($root, tints), 0) !important;
+  }
+
+  .option {
+    color: map_get(map_get($root, tints), 90);
+    background: map_get(map_get($root, tints), 30);
+
+    &:hover {
+      background: map_get(map_get($root, tints), 40) !important;
+    }
+
+    &.active {
+      color: map_get(map_get($root, tints), 100);
+      background: map_get(map_get($root, tints),  20) !important;
+    }
+
+    .material-icons {
+      position: relative;
+      color: map_get(map_get($root, accent), 30);
+      z-index: 1;
+
+      &:before {
+        position: absolute;
+        left: 5px;
+        top: 6px;
+        z-index: -1;
+        content: '';
+        width: 15px;
+        height: 11px;
+        background: map_get(map_get($root, tints), 100);
+      }
+    }
+  }
+}

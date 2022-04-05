@@ -16,39 +16,6 @@
   max-height: 30px;
 }
 
-.language-switcher :first-child {
-  border-top-left-radius: 3px;
-  border-bottom-left-radius: 3px;
-  border-right: none !important;
-}
-.language-switcher :last-child {
-  border-top-right-radius: 3px;
-  border-bottom-right-radius: 3px;
-  border-left: none !important;
-}
-.language-switcher .language {
-  opacity: 0.5;
-  background: #5b001f;
-  transition: all 0.3s ease-in-out;
-  border: 2px solid #5b001f;
-  padding: 1px 15px;
-}
-.language-switcher .language:hover {
-  background: #5b001f;
-  transition: background-color 0.3s ease-in-out;
-}
-.language-switcher .active {
-  opacity: 1;
-  background: #8e0031;
-  transition: all 0.3s ease-in-out;
-}
-.language-switcher .active:hover {
-  background: #8e0031;
-}
-.language-switcher span {
-  font-size: 10pt;
-}
-
 .navbar-items {
   z-index: 1;
 }

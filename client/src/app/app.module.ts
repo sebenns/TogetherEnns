@@ -21,6 +21,7 @@ import {PlaylistMenuComponent} from './components/playlist-menu/playlist-menu.co
 import {VideoSearchComponent} from './components/video-search/video-search.component';
 import {SettingsWindowComponent} from './components/settings-window/settings-window.component';
 import {HelpWindowComponent} from './components/help-window/help-window.component';
+import {UiComponentsModule} from './ui-components/ui-components.module';
 
 export const playerFactory = () => player;
 
@@ -42,12 +43,13 @@ export const playerFactory = () => player;
         SettingsWindowComponent,
         HelpWindowComponent,
     ],
-    imports: [
+    imports     : [
         BrowserModule,
         HttpClientModule,
         AppRoutingModule,
         LottieModule.forRoot({player: playerFactory}),
-        FormsModule
+        FormsModule,
+        UiComponentsModule
     ],
     providers   : [],
     bootstrap   : [AppComponent]

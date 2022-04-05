@@ -74,12 +74,12 @@ export class PlaylistCanvasComponent implements OnInit, OnDestroy, AfterViewInit
     }
 
     @HostListener('window:keydown.Tab', ['$event'])
-    public onKeyDown(e)
+    public onTabKeyDown(e)
     {
         if (!this.playlistCanvas.nativeElement?.classList.contains('show')) return;
         e.preventDefault();
-        if (this.selectedTabIndex < 1) this.selectedTabIndex++;
-        else this.selectedTabIndex = 0;
+        if (this.selectedTabIndex < 1) this.onChangeTabIndex(1)
+        else this.onChangeTabIndex(0);
     }
 
     public ngOnDestroy(): void

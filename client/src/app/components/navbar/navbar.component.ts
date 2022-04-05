@@ -21,10 +21,17 @@ export class NavbarComponent
     constructor(private alertService: AlertService) { }
 
     @HostListener('window:keydown.Control.h', ['$event'])
-    public onKeyDown(e)
+    public onHelpKeyDown(e)
     {
         e.preventDefault();
         this.onOpenHelpModal();
+    }
+
+    @HostListener('window:keydown.Control.s', ['$event'])
+    public onSettingsKeyDown(e)
+    {
+        e.preventDefault();
+        this.onOpenSettingsModal();
     }
 
     // Copy current web address to clipboard with navigator.clipboard
@@ -57,6 +64,15 @@ export class NavbarComponent
         const helpModalElement = document.getElementById('help-modal');
         let modalInstance = bootstrap.Modal.getInstance(helpModalElement);
         if (!modalInstance) modalInstance = new bootstrap.Modal(helpModalElement);
+        modalInstance.toggle();
+    }
+
+    // Open settings-modal
+    public onOpenSettingsModal(): void
+    {
+        const settingsModalElement = document.getElementById('settings-modal');
+        let modalInstance = bootstrap.Modal.getInstance(settingsModalElement);
+        if (!modalInstance) modalInstance = new bootstrap.Modal(settingsModalElement);
         modalInstance.toggle();
     }
 }
