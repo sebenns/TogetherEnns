@@ -1,8 +1,9 @@
-import {Util} from './Utils';
+import {Utils} from './Utils';
 import {sprintf} from 'sprintf-js';
 
 const ANY_ORIGIN_API = 'https://api.allorigins.win/raw?url=';
 const PLAYLIST_URI = 'https://m.youtube.com/playlist?list=%s';
+const MIX_URI = 'https://m.youtube.com/watch?v=%s&list=%s';
 
 interface InitialData
 {
@@ -17,9 +18,14 @@ interface InitialData
 
 interface PlaylistVideo
 {
-    playlistVideoRenderer: {
+    playlistVideoRenderer?: {
         index: { simpleText: string };
         isPlayable: boolean;
+        lengthSeconds: string;
+        videoId: string;
+    };
+    playlistPanelVideoRenderer?: {
+        index: { simpleText: string };
         lengthSeconds: string;
         videoId: string;
     };
@@ -33,20 +39,26 @@ export class YouTubeScrapper
      * Retrieves a full playlist by scrapping initial data from YouTube.
      *
      * @param {string} playlistId PlaylistId to identify the playlist which have to be scrapped.
+     * @param {string} videoId Scraps playlist videos from a loaded video page.
      * @returns {Promise<string[]>} An array containing videoId strings, which can be added to the playlist.
      */
-    public static async getPlaylistVideos(playlistId: string): Promise<string[]>
+    public static async getPlaylistVideos(playlistId: string, videoId: string = null): Promise<string[]>
     {
         try
         {
-            const initialData: InitialData = await this.scrapInitialData(sprintf(PLAYLIST_URI, playlistId));
-            const playlistData: { contents: PlaylistVideo[] } = Util.findNestedObject(initialData, 'playlistVideoListRenderer');
+            const isYouTubeMix = !!videoId;
+            const requestURI = isYouTubeMix ? sprintf(MIX_URI, videoId, playlistId) : sprintf(PLAYLIST_URI, playlistId);
+            const requestKey = isYouTubeMix ? 'playlist' : 'playlistVideoListRenderer';
+
+            const initialData: InitialData = await this.scrapInitialData(requestURI);
+            const nestedObject = Utils.findNestedObject(initialData, requestKey);
+            const playlistData: { contents: PlaylistVideo[] } = isYouTubeMix ? nestedObject.playlist : nestedObject;
             const playlistVideos: string[] = [];
 
-            for (const playlistVideo of playlistData.contents)
+            for (const video of playlistData.contents)
             {
-                const videoData = playlistVideo.playlistVideoRenderer;
-                if (videoData.isPlayable) playlistVideos.push(videoData.videoId);
+                const nestedVideoId = Utils.findNestedObject(video, 'videoId');
+                if (nestedVideoId) playlistVideos.push(nestedVideoId);
             }
 
             return playlistVideos;

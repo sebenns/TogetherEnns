@@ -1,4 +1,14 @@
-import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild, ViewChildren} from '@angular/core';
+import {
+    AfterViewInit,
+    Component,
+    ElementRef,
+    HostListener,
+    OnDestroy,
+    OnInit,
+    QueryList,
+    ViewChild,
+    ViewChildren
+} from '@angular/core';
 import {PlaylistService, Video} from '../../services/playlist.service';
 import {Subscription} from 'rxjs';
 import {LangManager} from '../../../utils/LangManager';
@@ -15,8 +25,9 @@ import {PlaylistCanvasEvent} from './playlist-canvas.interface';
 })
 export class PlaylistCanvasComponent implements OnInit, OnDestroy, AfterViewInit
 {
+    @ViewChild('playlistCanvas') playlistCanvas: ElementRef;
     @ViewChild('renderedVideosContainer') renderedVideosContainer: ElementRef;
-    @ViewChildren('video') renderedVideosItems: ElementRef[];
+    @ViewChildren('video') renderedVideosItems: QueryList<ElementRef>;
 
     public renderedVideos: Video[] = [];
     public selectedTabIndex = 0;
@@ -35,6 +46,15 @@ export class PlaylistCanvasComponent implements OnInit, OnDestroy, AfterViewInit
     private settingsSubscription: Subscription;
 
     constructor(private playlistService: PlaylistService, private roomService: RoomService) { }
+
+    @HostListener('window:keydown.Tab', ['$event'])
+    public onTabKeyDown(e)
+    {
+        if (!this.playlistCanvas.nativeElement?.classList.contains('show')) return;
+        e.preventDefault();
+        if (this.selectedTabIndex < 1) this.onChangeTabIndex(1);
+        else this.onChangeTabIndex(0);
+    }
 
     public ngOnInit(): void
     {
@@ -82,6 +102,11 @@ export class PlaylistCanvasComponent implements OnInit, OnDestroy, AfterViewInit
     public videoTrackBy(index: number, video: Video): string
     {
         return video.id;
+    }
+
+    public getVideoWidth(): number
+    {
+        return this.renderedVideosItems.first?.nativeElement?.offsetWidth ?? 250;
     }
 
     // Clears the playlist depending on the selectedTab

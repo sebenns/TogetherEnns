@@ -1,5 +1,5 @@
 <div class="offcanvas offcanvas-bottom" data-bs-scroll="true" data-bs-backdrop="false" tabindex="-1"
-     id="playlistCanvas">
+     id="playlistCanvas" #playlistCanvas>
     <div class="offcanvas-header">
         <div class="tab-menu d-flex justify-content-between w-100">
             <div class="tabs">
@@ -18,7 +18,7 @@
                 <button type="button" class="btn btn-primary delete" (click)="onClearPlaylist()">
                     <span class="material-icons align-middle">{{selectedTabIndex === 0 ? "delete" : "auto_delete"}}</span>
                     <span class="te-tooltip">{{lang.get(selectedTabIndex === 0 ? "PLAYLIST_CANVAS_BTN_DELETE_PLAYLIST" :
-                        isPlaylistLooped ? "PLAYLIST_CANVAS_BTN_DELETE_QUEUE" : "PLAYLIST_CANVAS_BTN_DELETE_HISTORY")}}</span>
+                            isPlaylistLooped ? "PLAYLIST_CANVAS_BTN_DELETE_QUEUE" : "PLAYLIST_CANVAS_BTN_DELETE_HISTORY")}}</span>
                 </button>
                 <button type="button" class="btn btn-primary" data-bs-dismiss="offcanvas">
                     <span class="material-icons align-middle" data-bs-dismiss="offcanvas">close</span>
@@ -30,7 +30,8 @@
         <div class="row rendered-playlist">
             <div class="col-1 pe-1 text-center align-self-center"
                  (dragover)="draggingVideo && onScrollRenderedVideosContainer(-10)">
-                <button type="button" class="btn btn-primary left" (click)="onScrollRenderedVideosContainer(-250)">
+                <button type="button" class="btn btn-primary left"
+                        (click)="onScrollRenderedVideosContainer(getVideoWidth() * -1)">
                     <span class="material-icons align-middle">
                         chevron_left
                     </span>
@@ -99,7 +100,8 @@
             </div>
             <div class="col-1 ps-1 text-center align-self-center"
                  (dragover)="draggingVideo && onScrollRenderedVideosContainer(10)">
-                <button type="button" class="btn btn-primary right" (click)="onScrollRenderedVideosContainer(250)">
+                <button type="button" class="btn btn-primary right"
+                        (click)="onScrollRenderedVideosContainer(getVideoWidth())">
                     <span class="material-icons align-middle">
                         chevron_right
                     </span>

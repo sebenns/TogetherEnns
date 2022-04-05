@@ -1,0 +1,52 @@
+.select-box-component {
+    cursor: pointer;
+    position: relative;
+}
+
+.form-select {
+    transition: all .2s ease-in-out;
+
+    &:hover {
+        transition: all .2s ease-in-out;
+    }
+
+    &.active {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+}
+
+.scrollable-container {
+    position: absolute;
+    z-index: 10;
+    overflow-y: auto;
+    height: auto;
+    max-height: 150px;
+    width: 100%;
+    padding: 0;
+    background: white;
+    color: black;
+    border: 1px solid black;
+    border-top: 0;
+    cursor: pointer;
+
+    .option {
+        transition: all .2s ease-in-out;
+        position: relative;
+        padding: 10px 20px;
+
+        .material-icons {
+            position: absolute;
+            right: 20px;
+        }
+
+        &:hover {
+            transition: all .2s ease-in-out;
+            background: blue;
+        }
+
+        &.active {
+            background: lightblue;
+        }
+    }
+}

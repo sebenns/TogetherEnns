@@ -4,81 +4,81 @@ import * as enGB from '../translations/en-GB.json';
 
 export enum Languages
 {
-  german  = 'deDE',
-  english = 'enGB'
+    german  = 'deDE',
+    english = 'enGB'
 }
 
 export class LangManager
 {
-  private static language: Languages;
-  private static availLang = {deDE, enGB};
+    private static language: Languages;
+    private static availLang = {deDE, enGB};
 
-  /**
-   * Setter method to set current language to provided RFC 3066 code
-   * Fallback language code: english
-   *
-   * @param {Languages} langCode Language code RFC 3066
-   */
-  public static setLanguage(langCode: Languages): void
-  {
-    if (!langCode)
+    /**
+     * Setter method to set current language to provided RFC 3066 code
+     * Fallback language code: english
+     *
+     * @param {Languages} langCode Language code RFC 3066
+     */
+    public static setLanguage(langCode: Languages): void
     {
-      langCode = Languages.english;
+        if (!langCode)
+        {
+            langCode = Languages.english;
+        }
+
+        this.language = langCode;
     }
 
-    this.language = langCode;
-  }
-
-  /**
-   * Get current language as string or as RFC 3066
-   *
-   * @param {boolean} asString If true returns current language as language string
-   * @return {string} RFC 3066 or translated language key
-   */
-  public static getLanguage(asString: boolean = false): string | Languages
-  {
-    if (asString)
+    /**
+     * Get current language as string or as RFC 3066
+     *
+     * @param {boolean} asString If true returns current language as language string
+     * @return {string} RFC 3066 or translated language key
+     */
+    public static getLanguage(asString: boolean = false): string | Languages
     {
-      switch (this.language)
-      {
-        case Languages.german:
-          return this.get('LANGUAGE_MANAGER_GERMAN');
-        case Languages.english:
-          return this.get('LANGUAGE_MANAGER_ENGLISH');
-      }
+        if (asString)
+        {
+            switch (this.language)
+            {
+                case Languages.german:
+                    return this.get('LANGUAGE_MANAGER_GERMAN');
+                case Languages.english:
+                    return this.get('LANGUAGE_MANAGER_ENGLISH');
+            }
+        }
+
+        return this.language;
     }
 
-    return this.language;
-  }
-
-  /**
-   * Returns translation for a specific language key. If it does not exist, the key itself will be returned.
-   * It is possible to provide arguments which can get interpolated into the translation.
-   *
-   * @param {string} key Language key
-   * @param args Arguments for interpolation
-   * @returns {string} Translation or key itself
-   */
-  public static get(key: string, ...args): string
-  {
-    if (key === null || key === undefined)
+    /**
+     * Returns translation for a specific language key. If it does not exist, the key itself will be returned.
+     * It is possible to provide arguments which can get interpolated into the translation.
+     *
+     * @param {string} key Language key
+     * @param args Arguments for interpolation
+     * @returns {string} Translation or key itself
+     */
+    public static get(key: string, ...args): string
     {
-      return '';
+        if (key === null || key === undefined)
+        {
+            return '';
+        }
+
+        const language = this.availLang[this.language]['default'];
+        const translation: string = language[key];
+
+        if (translation === undefined)
+        {
+            return key;
+        }
+
+        if (args.length > 0)
+        {
+            return sprintf(translation, ...args);
+        }
+
+        return translation;
     }
-
-    const language = this.availLang[this.language]['default'];
-    const translation: string = language[key];
-
-    if (translation === undefined)
-    {
-      return key;
-    }
-
-    if (args.length > 0)
-    {
-      return sprintf(translation, ...args);
-    }
-
-    return translation;
-  }
 }

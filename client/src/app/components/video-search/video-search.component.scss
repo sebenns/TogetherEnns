@@ -1,0 +1,34 @@
+@import '../../../styles/dark-theme';
+@import "../../../../node_modules/bootstrap/scss/functions";
+@import "../../../../node_modules/bootstrap/scss/variables";
+@import "../../../../node_modules/bootstrap/scss/mixins/_breakpoints";
+
+.input-group {
+  max-height: 30px;
+
+  input {
+    padding: 5px 15px;
+    max-height: inherit;
+    background: map_get(map_get($root, tints), 20);
+    border: 1px solid map_get(map_get($root, tints), 0);
+    color: map_get(map_get($root, tints), 100);
+    transition: all .3s ease-in-out;
+
+    &:focus {
+      background: map_get(map_get($root, tints), 10);
+      box-shadow: inset 0 -1px 0 map_get(map_get($root, tints), 20);
+    }
+  }
+
+  button {
+    max-width: 50px;
+    max-height: inherit;
+    padding: 0 12px;
+  }
+}
+
+.te-tooltip {
+  transform: initial;
+  left: -50%;
+  top: 40px;
+}

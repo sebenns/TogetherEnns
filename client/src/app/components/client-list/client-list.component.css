@@ -12,6 +12,7 @@
   text-overflow: ellipsis;
 }
 .list-group .list-group-item {
+  cursor: default;
   background: transparent;
   color: #bac0c5;
   padding: 5px 10px;

@@ -6,24 +6,25 @@
                  (animationCreated)="playItem = $event; $event.loop = false;"></div>
         </a>
         <div class="youtube-input justify-content-center d-none d-md-block">
-            <div class="input-group">
-                <input type="text" class="form-control rounded-0" (input)="checkYouTubeValidity()"
-                       [(ngModel)]="youTubeUrl" [placeholder]="lang.get('NAVBAR_SEARCH_PLACEHOLDER')"
-                       aria-label="YouTube Search">
-                <button class="btn btn-primary" type="button" [disabled]="!isYouTubeUrlValid"
-                        (click)="onPlayVideo()">
-                    <span class="material-icons d-block">play_arrow</span>
-                    <span class="te-tooltip">{{lang.get("NAVBAR_BTN_PLAY_HOVER")}}</span></button>
-                <button class="btn btn-primary" type="button" [disabled]="!isYouTubeUrlValid"
-                        (click)="onAddToPlaylist()">
-                    <span class="material-icons d-block">playlist_add</span>
-                    <span class="te-tooltip">{{lang.get("NAVBAR_BTN_PLAYLIST_HOVER")}}</span></button>
-            </div>
+            <app-video-search></app-video-search>
         </div>
-        <div class="language-switcher justify-content-end pointer">
-            <div *ngFor="let language of availLang" class="language d-inline-block"
-                 [class.active]="lang.getLanguage() === language" (click)="changeLanguage(language)">
-                <span>{{language.slice(0, 2).toUpperCase()}}</span>
+        <div class="justify-content-end d-flex">
+            <div class="navbar-items">
+                <button role="button" class="btn btn-primary rounded-3 pt-0 pb-0 align-middle share"
+                        (click)="onCopyAddress()">
+                    <span class="material-icons">share</span>
+                    <span class="te-tooltip">{{lang.get("NAVBAR_BTN_CLIPBOARD")}}</span>
+                </button>
+                <button role="button" class="btn btn-primary rounded-3 pt-0 pb-0 align-middle settings"
+                        (click)="onOpenSettingsModal()">
+                    <span class="material-icons">settings</span>
+                    <span class="te-tooltip">{{lang.get("NAVBAR_BTN_SETTINGS")}}</span>
+                </button>
+                <button role="button" class="btn btn-primary rounded-3 pt-0 pb-0 align-middle help"
+                        (click)="onOpenHelpModal()">
+                    <span class="material-icons">question_mark</span>
+                    <span class="te-tooltip">{{lang.get("NAVBAR_BTN_HELP")}}</span>
+                </button>
             </div>
         </div>
     </div>

@@ -8,7 +8,7 @@ export enum SpecialChar
     all             = (1 << 16) - 1
 }
 
-export class Util
+export class Utils
 {
     /**
      * Replaces special characters in the given string specified by which flags have been set.

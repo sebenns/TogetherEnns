@@ -1,0 +1,12 @@
+<div class="select-box-component user-select-none">
+    <div class="form-select" [class.active]="isSelectBoxOpen" (click)="isSelectBoxOpen = !isSelectBoxOpen">
+        {{lang.get(currentSelectedOption.translation)}}
+    </div>
+    <div class="scrollable-container" *ngIf="isSelectBoxOpen">
+        <div class="option" *ngFor="let option of optionMap" [class.active]="option.value === selectedValue"
+             (click)="option.value !== selectedValue && selectedValueEvent.emit(option.value); isSelectBoxOpen = false">
+            <span class="option-text">{{lang.get(option.translation)}}</span>
+            <span class="material-icons" *ngIf="option.value === selectedValue">check_circle</span>
+        </div>
+    </div>
+</div>

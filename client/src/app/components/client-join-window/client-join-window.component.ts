@@ -6,7 +6,7 @@ import {Client} from '../../interfaces/Client';
 import {EVENTS} from '../../app.events';
 import {ClientData, RoomEvent} from '../../pages/room/room.interfaces';
 import {LocalStorage} from '../../../utils/LocalStorage';
-import {SpecialChar, Util} from '../../../utils/Utils';
+import {SpecialChar, Utils} from '../../../utils/Utils';
 import {Subscription} from 'rxjs';
 
 declare const bootstrap;
@@ -22,7 +22,7 @@ export class ClientJoinWindowComponent implements OnInit, AfterViewInit, OnDestr
     public playAnim: AnimationOptions = {path: '/assets/animations/play_button.json'};
 
     public nickname;
-    private nickStorage = new LocalStorage('nickname');
+    private nickStorage = new LocalStorage<string>('nickname');
 
     private modalElement: HTMLElement;
     private clientListSubscription: Subscription;
@@ -54,13 +54,11 @@ export class ClientJoinWindowComponent implements OnInit, AfterViewInit, OnDestr
     public onChangeNickname(): void
     {
         if (this.nickname === '') return;
-
         this.nickname.slice(0, 24);
-        this.nickname = Util.replaceSpecialChars(this.nickname, SpecialChar.all);
-        this.nickStorage.setItems(this.nickname);
+        this.nickname = Utils.replaceSpecialChars(this.nickname, SpecialChar.all);
 
-        const payload: RoomEvent = {client: {name: this.nickname, data: null, socketId: this.roomService.namespace.id}};
-        this.roomService.namespace.emit(EVENTS.CLIENT.CLIENT_CHANGED_NAME, payload);
+        this.nickStorage.setItems(this.nickname);
+        this.roomService.updateNickname(this.nickname);
         this.hideModalWindow();
     }
 
