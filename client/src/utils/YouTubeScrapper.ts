@@ -1,9 +1,9 @@
-import {Util} from './Utils';
+import {Utils} from './Utils';
 import {sprintf} from 'sprintf-js';
 
 const ANY_ORIGIN_API = 'https://api.allorigins.win/raw?url=';
 const PLAYLIST_URI = 'https://m.youtube.com/playlist?list=%s';
-const MIX_URI = 'https://m.youtube.com/watch?v=%s&list=%s'
+const MIX_URI = 'https://m.youtube.com/watch?v=%s&list=%s';
 
 interface InitialData
 {
@@ -51,14 +51,14 @@ export class YouTubeScrapper
             const requestKey = isYouTubeMix ? 'playlist' : 'playlistVideoListRenderer';
 
             const initialData: InitialData = await this.scrapInitialData(requestURI);
-            const nestedObject = Util.findNestedObject(initialData, requestKey);
+            const nestedObject = Utils.findNestedObject(initialData, requestKey);
             const playlistData: { contents: PlaylistVideo[] } = isYouTubeMix ? nestedObject.playlist : nestedObject;
             const playlistVideos: string[] = [];
 
             for (const video of playlistData.contents)
             {
-                const videoId = Util.findNestedObject(video, 'videoId');
-                if (videoId) playlistVideos.push(videoId);
+                const nestedVideoId = Utils.findNestedObject(video, 'videoId');
+                if (nestedVideoId) playlistVideos.push(nestedVideoId);
             }
 
             return playlistVideos;

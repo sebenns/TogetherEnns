@@ -3,7 +3,7 @@ import {Express, Request, Response} from 'express';
 import * as path from "path";
 import {RoomCreateData, RoomHandler} from '../sockets/rooms/RoomHandler';
 import {Client} from '../sockets/clients/Client';
-import {SpecialChar, Util} from '../utils/Utils';
+import {SpecialChar, Utils} from '../utils/Utils';
 import {botMiddleware} from './bot.middleware';
 
 const appPath: string = path.resolve(__dirname, '..', '..', '..', 'client', 'dist', 'tg-app');
@@ -43,7 +43,7 @@ export const loadRoutes = (app: Express): void =>
     room.post(routes.room.create, (req: Request, res: Response) =>
     {
         const room: RoomCreateData = req.body.room ?? {};
-        if (!room.owner?.name || !room.id || Util.checkSpecialChars(room.id, SpecialChar.all))
+        if (!room.owner?.name || !room.id || Utils.checkSpecialChars(room.id, SpecialChar.all))
             return res.status(400).json({error: 'Invalid Parameters.'});
 
         room.id = room.id.toLowerCase();

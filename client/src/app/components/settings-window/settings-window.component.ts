@@ -18,15 +18,14 @@ export class SettingsWindowComponent implements AfterViewInit
     public langMap: SelectBoxOptionMap<Languages | string>[] = [
         {value: Languages.english, translation: 'SETTINGS_MODAL_OPTION_LANGUAGE_ENGLISH'},
         {value: Languages.german, translation: 'SETTINGS_MODAL_OPTION_LANGUAGE_GERMAN'}
-    ]
+    ];
+
+    public currentContext = 0;
+    public tabs = ['SETTINGS_MODAL_TAB_GENERAL', 'SETTINGS_MODAL_TAB_COOKIES'];
 
     public nickname;
-    public currentContext = 0;
-
     private langStorage = new LocalStorage('language');
-
     private modalElement: HTMLElement;
-
 
     constructor() { }
 
@@ -35,7 +34,7 @@ export class SettingsWindowComponent implements AfterViewInit
     {
         if (!this.settingsModal.nativeElement?.classList.contains('show')) return;
         e.preventDefault();
-        if (this.currentContext < 2) this.currentContext++;
+        if (this.currentContext < this.tabs.length - 1) this.currentContext++;
         else this.currentContext = 0;
     }
 

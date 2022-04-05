@@ -1,5 +1,5 @@
 import {Socket} from 'socket.io';
-import {SpecialChar, Util} from '../../utils/Utils';
+import {SpecialChar, Utils} from '../../utils/Utils';
 
 export interface ClientData
 {
@@ -29,7 +29,7 @@ export class Client
     // Sets a name for the client returning current object
     public setName(name: string): this
     {
-        this.name = Util.replaceSpecialChars(name, SpecialChar.html);
+        this.name = Utils.replaceSpecialChars(name, SpecialChar.html);
         return this;
     }
 

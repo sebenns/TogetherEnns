@@ -17,6 +17,7 @@ export interface SelectBoxOptionMap<T>
 }
 
 @Component({
+    // eslint-disable-next-line @angular-eslint/component-selector
     selector   : 'ui-select-box',
     templateUrl: './select-box.component.html',
     styleUrls  : ['./select-box.component.scss']

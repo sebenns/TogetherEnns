@@ -2,7 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {AnimationOptions} from 'ngx-lottie';
 import {LangManager} from '../../../utils/LangManager';
 import {Router} from '@angular/router';
-import {Util} from '../../../utils/Utils';
+import {Utils} from '../../../utils/Utils';
 
 @Component({
     selector   : 'app-home',
@@ -26,6 +26,6 @@ export class HomeComponent implements OnInit
     // Navigates to a randomly generated room id
     public handleJoinRoom(): void
     {
-        this.router.navigate(['room', Util.generatedUName()]);
+        this.router.navigate(['room', Utils.generatedUName()]);
     }
 }

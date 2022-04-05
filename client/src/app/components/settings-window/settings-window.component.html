@@ -9,10 +9,8 @@
             <div class="modal-body">
                 <div class="settings-tabs text-center">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn" [class.active]="currentContext === 0"
-                                (click)="currentContext = 0">{{lang.get('SETTINGS_MODAL_TAB_GENERAL')}}</button>
-                        <button type="button" class="btn" [class.active]="currentContext === 1"
-                                (click)="currentContext = 1">{{lang.get('SETTINGS_MODAL_TAB_COOKIES')}}</button>
+                        <button type="button" class="btn" *ngFor="let tab of tabs" [class.active]="currentContext === tabs.indexOf(tab)"
+                                (click)="currentContext = tabs.indexOf(tab)">{{lang.get(tab)}}</button>
                     </div>
                 </div>
                 <div class="settings-text">

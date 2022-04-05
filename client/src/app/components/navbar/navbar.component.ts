@@ -3,6 +3,7 @@ import {AnimationOptions} from 'ngx-lottie';
 import {AnimationItem} from 'lottie-web';
 import {LangManager} from '../../../utils/LangManager';
 import {AlertService} from '../../services/alert.service';
+import {Utils} from '../../../utils/Utils';
 
 declare const bootstrap;
 
@@ -24,6 +25,7 @@ export class NavbarComponent
     public onHelpKeyDown(e)
     {
         e.preventDefault();
+        if (Utils.isModalInteractionAllowed('help-modal')) return;
         this.onOpenHelpModal();
     }
 
@@ -31,6 +33,7 @@ export class NavbarComponent
     public onSettingsKeyDown(e)
     {
         e.preventDefault();
+        if (Utils.isModalInteractionAllowed('settings-modal')) return;
         this.onOpenSettingsModal();
     }
 

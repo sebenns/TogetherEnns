@@ -13,9 +13,11 @@ export class HelpWindowComponent implements AfterViewInit
     @ViewChild('helpModal') helpModal: ElementRef;
 
     public lang = LangManager;
-    public currentContext = 0;
 
-    public settingsMap: { icon: string, description: string }[] = [
+    public currentContext = 0;
+    public tabs: string[] = ['HELP_MODAL_TAB_ABOUT', 'HELP_MODAL_TAB_SETTINGS', 'HELP_MODAL_TAB_HOTKEYS'];
+
+    public settingsMap: { icon: string; description: string }[] = [
         {icon: 'playlist_play', description: 'HELP_MODAL_TAB_SETTING_PLAYLIST'},
         {icon: 'record_voice_over', description: 'HELP_MODAL_TAB_SETTING_HOST'},
         {icon: 'play_arrow', description: 'HELP_MODAL_TAB_SETTING_AUTOPLAY'},
@@ -26,7 +28,7 @@ export class HelpWindowComponent implements AfterViewInit
         {icon: 'back_hand', description: 'HELP_MODAL_TAB_SETTING_BLOCK_REQUESTS'},
         {icon: 'notifications', description: 'HELP_MODAL_TAB_SETTING_NOTIFICATIONS'}
     ];
-    public keysMap: { keys: string[], description: string }[] = [
+    public keysMap: { keys: string[]; description: string }[] = [
         {keys: ['CTRL', 'H'], description: 'HELP_MODAL_TAB_HOTKEYS_HELP'},
         {keys: ['CTRL', 'S'], description: 'HELP_MODAL_TAB_HOTKEYS_SETTINGS'},
         {keys: ['CTRL', 'P'], description: 'HELP_MODAL_TAB_HOTKEYS_PLAYLIST'},
@@ -34,7 +36,7 @@ export class HelpWindowComponent implements AfterViewInit
         {keys: ['CTRL', '\u1433'], description: 'HELP_MODAL_TAB_HOTKEYS_VIDEO_WIDGET_RIGHT'},
         {keys: ['CTRL', '\u1438'], description: 'HELP_MODAL_TAB_HOTKEYS_VIDEO_WIDGET_LEFT'},
         {keys: ['CTRL', 'SPACE'], description: 'HELP_MODAL_TAB_HOTKEYS_VIDEO_WIDGET_PLAY'},
-    ]
+    ];
     private modalElement: HTMLElement;
 
     constructor() { }
@@ -44,7 +46,7 @@ export class HelpWindowComponent implements AfterViewInit
     {
         if (!this.helpModal.nativeElement?.classList.contains('show')) return;
         e.preventDefault();
-        if (this.currentContext < 2) this.currentContext++;
+        if (this.currentContext < this.tabs.length - 1) this.currentContext++;
         else this.currentContext = 0;
     }
 

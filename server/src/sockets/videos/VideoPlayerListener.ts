@@ -8,7 +8,7 @@ import {Video, VideoState, YTVideo} from './Video';
 import {RoomEvent} from '../rooms/RoomListener';
 import {RateLimiterMemory, RateLimiterRes} from 'rate-limiter-flexible';
 import {Permission} from '../settings/Setting';
-import {Util} from '../../utils/Utils';
+import {Utils} from '../../utils/Utils';
 
 export class VideoPlayerListener implements Listener
 {
@@ -175,8 +175,8 @@ export class VideoPlayerListener implements Listener
     private handleEmitPlaylist(): void
     {
         const playlists: { playlist: Video[], history: Video[] } = {
-            playlist: Util.deepClone(this.room.videoManager.playlist),
-            history : Util.deepClone(this.room.videoManager.history)
+            playlist: Utils.deepClone(this.room.videoManager.playlist),
+            history : Utils.deepClone(this.room.videoManager.history)
         };
         this.room.namespace.emit(EVENTS.VIDEO_MANAGER.MANAGER_GET_PLAYLIST, playlists);
     }

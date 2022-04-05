@@ -16,7 +16,7 @@ export enum SpecialChar
     all             = (1 << 16) - 1
 }
 
-export class Util
+export class Utils
 {
     /**
      * Replaces special characters in the given string specified by which flags have been set.
@@ -97,5 +97,14 @@ export class Util
             }
         });
         return foundObject;
+    }
+
+    // Checks if keyboard interaction for a specified modal is allowed - allowed if all modals - except self - are closed.
+    public static isModalInteractionAllowed(currentModalId: string): boolean
+    {
+        const modalInstances: HTMLElement[] = Array.from(document.querySelectorAll<HTMLElement>('.modal.show'));
+        const isAnyModalOpen = modalInstances.length > 0;
+        const isSpecifiedModalOpen = modalInstances.find((e: HTMLElement) => e.id === currentModalId);
+        return isAnyModalOpen && !isSpecifiedModalOpen;
     }
 }

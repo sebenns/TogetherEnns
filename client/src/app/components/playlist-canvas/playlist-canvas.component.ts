@@ -46,6 +46,15 @@ export class PlaylistCanvasComponent implements OnInit, OnDestroy, AfterViewInit
 
     constructor(private playlistService: PlaylistService, private roomService: RoomService) { }
 
+    @HostListener('window:keydown.Tab', ['$event'])
+    public onTabKeyDown(e)
+    {
+        if (!this.playlistCanvas.nativeElement?.classList.contains('show')) return;
+        e.preventDefault();
+        if (this.selectedTabIndex < 1) this.onChangeTabIndex(1);
+        else this.onChangeTabIndex(0);
+    }
+
     public ngOnInit(): void
     {
         this.playlistSubscription = this.playlistService.playlistChange.subscribe((playlist: Video[]) =>
@@ -71,15 +80,6 @@ export class PlaylistCanvasComponent implements OnInit, OnDestroy, AfterViewInit
                 }
             });
         });
-    }
-
-    @HostListener('window:keydown.Tab', ['$event'])
-    public onTabKeyDown(e)
-    {
-        if (!this.playlistCanvas.nativeElement?.classList.contains('show')) return;
-        e.preventDefault();
-        if (this.selectedTabIndex < 1) this.onChangeTabIndex(1)
-        else this.onChangeTabIndex(0);
     }
 
     public ngOnDestroy(): void

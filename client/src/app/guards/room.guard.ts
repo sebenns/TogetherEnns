@@ -1,7 +1,7 @@
 import {Injectable} from '@angular/core';
 import {ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot} from '@angular/router';
 import {RoomRequestData, RoomService} from '../services/room.service';
-import {Util} from '../../utils/Utils';
+import {Utils} from '../../utils/Utils';
 import {LocalStorage} from '../../utils/LocalStorage';
 
 @Injectable({
@@ -16,7 +16,7 @@ export class RoomGuard implements CanActivate
     // Creates a server side room with provided id, fails if received id is not equal to passed id
     async canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Promise<boolean>
     {
-        const nickname: string = this.nickStorage.getItems() ?? Util.generatedUName();
+        const nickname: string = this.nickStorage.getItems() ?? Utils.generatedUName();
         const roomId: string = route.paramMap.get('id')?.toLowerCase();
         const roomData: RoomRequestData = {id: roomId, owner: {name: nickname}};
 
