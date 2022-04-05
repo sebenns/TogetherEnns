@@ -5,6 +5,7 @@ import {
     HostListener,
     OnDestroy,
     OnInit,
+    QueryList,
     ViewChild,
     ViewChildren
 } from '@angular/core';
@@ -26,7 +27,7 @@ export class PlaylistCanvasComponent implements OnInit, OnDestroy, AfterViewInit
 {
     @ViewChild('playlistCanvas') playlistCanvas: ElementRef;
     @ViewChild('renderedVideosContainer') renderedVideosContainer: ElementRef;
-    @ViewChildren('video') renderedVideosItems: ElementRef[];
+    @ViewChildren('video') renderedVideosItems: QueryList<ElementRef>;
 
     public renderedVideos: Video[] = [];
     public selectedTabIndex = 0;
@@ -101,6 +102,11 @@ export class PlaylistCanvasComponent implements OnInit, OnDestroy, AfterViewInit
     public videoTrackBy(index: number, video: Video): string
     {
         return video.id;
+    }
+
+    public getVideoWidth(): number
+    {
+        return this.renderedVideosItems.first?.nativeElement?.offsetWidth ?? 250;
     }
 
     // Clears the playlist depending on the selectedTab

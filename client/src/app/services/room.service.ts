@@ -6,6 +6,8 @@ import {Client} from '../interfaces/Client';
 import {Socket} from 'socket.io-client';
 import {Permission, PermLevel, SettingData} from '../components/settings-panel/settings.interfaces';
 import {Subject} from 'rxjs';
+import {RoomEvent} from '../pages/room/room.interfaces';
+import {EVENTS} from '../app.events';
 
 declare const YT;
 
@@ -96,5 +98,27 @@ export class RoomService
                 return this.namespace.id !== this.owner.socketId;
         }
         return true;
+    }
+
+    /**
+     * Emits an event to the room to update the provided nickname of the current client-user
+     *
+     * @param {string} nickname Nickname to update
+     */
+    public updateNickname(nickname: string): void
+    {
+        const payload: RoomEvent = {client: {name: nickname, data: null, socketId: this.namespace.id}};
+        this.namespace.emit(EVENTS.CLIENT.CLIENT_CHANGED_NAME, payload);
+    }
+
+    /**
+     * Returns the current client from the client list (if socket is connected to a room)
+     *
+     * @returns {Client} Self-Client if existent in room or null
+     */
+    public getCurrentClient(): Client | null
+    {
+        const self = this.clients.find((c: Client) => c.socketId === this.namespace.id);
+        return self ?? null;
     }
 }

@@ -6,8 +6,8 @@
  * ---------------------------------------------- */
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300&display=swap");
 .slide-in-elliptic-top-fwd {
-  -webkit-animation: slide-in-elliptic-top-fwd 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
-  animation: slide-in-elliptic-top-fwd 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  -webkit-animation: slide-in-elliptic-top-fwd 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  animation: slide-in-elliptic-top-fwd 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
 }
 
 .slide-in-blurred-top {
@@ -332,6 +332,7 @@ body {
   height: 320px;
   max-height: 320px;
   padding: 10px 20px;
+  background: transparent !important;
   scrollbar-width: thin;
   scrollbar-color: #8e0031 #28000e;
 }
@@ -414,6 +415,14 @@ body {
   width: 15px;
   height: 11px;
   background: white;
+}
+
+.text-muted {
+  color: #bac0c5 !important;
+}
+
+.small {
+  color: #bac0c5;
 }
 
 /*# sourceMappingURL=main.css.map */

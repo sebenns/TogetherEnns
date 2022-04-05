@@ -92,6 +92,14 @@
 .modal-body .settings-text .nickname-option .form-control:focus, .modal-body .settings-text .nickname-option .form-control:active {
   box-shadow: none !important;
 }
+.modal-body .settings-text .nickname-option .subtext {
+  margin-top: 10px;
+  font-size: 13pt;
+}
+
+.section {
+  margin-bottom: 50px;
+}
 
 .modal-footer {
   position: relative;

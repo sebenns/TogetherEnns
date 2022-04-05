@@ -7,23 +7,25 @@
                 <h5 class="modal-title montserrat">{{lang.get('SETTINGS_MODAL_SUBTITLE')}}</h5>
             </div>
             <div class="modal-body">
-                <div class="settings-tabs text-center">
-                    <div class="btn-group" role="group">
-                        <button type="button" class="btn" *ngFor="let tab of tabs" [class.active]="currentContext === tabs.indexOf(tab)"
-                                (click)="currentContext = tabs.indexOf(tab)">{{lang.get(tab)}}</button>
-                    </div>
-                </div>
                 <div class="settings-text">
-                    <div class="scrollable-container fade-in-fast" *ngIf="currentContext === 0">
+                    <div class="scrollable-container fade-in-fast">
+                        <div class="section nickname-option">
+                            <input type="text" class="form-control"
+                                   (keydown.enter)="onChangeNickname()"
+                                   (focusout)="onChangeNickname()"
+                                   (input)="isNicknameSaved = false"
+                                   [(ngModel)]="nickname" maxlength="24">
+                            <div class="subtext text-center" [class.text-success]="isNicknameSaved"
+                                 [class.text-muted]="!isNicknameSaved">
+                                {{lang.get(getNickResponse())}}
+                            </div>
+                        </div>
 
-
-                        <div class="language-option">
+                        <div class="section language-option">
                             <label class="form-label">{{lang.get('SETTINGS_MODAL_OPTION_LANGUAGE_LABEL')}}</label>
                             <ui-select-box [selectedValue]="lang.getLanguage()" [optionMap]="langMap"
                                            (selectedValueEvent)="onChangeLanguage($event)"></ui-select-box>
                         </div>
-                    </div>
-                    <div class="scrollable-container fade-in-fast" *ngIf="currentContext === 1">
                     </div>
                 </div>
             </div>

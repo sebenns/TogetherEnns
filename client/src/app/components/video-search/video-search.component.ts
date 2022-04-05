@@ -25,6 +25,7 @@ export class VideoSearchComponent
 
     public youTubeUrl = '';
     public isYouTubeUrlValid = false;
+    public isLoading = false;
 
     public lang = LangManager;
 
@@ -83,6 +84,7 @@ export class VideoSearchComponent
         this.youTubeUrl = '';
         this.isYouTubeUrlValid = false;
         if (!parser.isValid()) return null;
+        this.isLoading = true;
 
         const info: VideoInfo = {
             initiator  : '',
@@ -94,6 +96,7 @@ export class VideoSearchComponent
         info.currentTime = parser.getStartAtSecond() ?? 0;
         info.videoIds = await YouTubeScrapper.getPlaylistVideos(parser.getPlaylistId(), parser.getId());
 
+        this.isLoading = false;
         if (!info.videoId && info.videoIds.length > 0) info.videoId = info.videoIds.shift();
         info.videoIds.splice(info.videoIds.indexOf(info.videoId), 1);
 

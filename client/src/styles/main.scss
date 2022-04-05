@@ -239,6 +239,10 @@ body {
     }
 }
 
+.text-muted {
+    color: map_get(map_get($root, tints), 80) !important;
+}
+
 .small {
     color: map_get(map_get($root, tints), 80);
 }

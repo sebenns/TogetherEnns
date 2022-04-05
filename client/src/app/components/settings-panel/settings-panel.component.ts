@@ -17,7 +17,7 @@ export class SettingsPanelComponent implements OnInit, OnDestroy
 {
     public lang = LangManager;
 
-    public notStorage = new LocalStorage('notification');
+    public notStorage = new LocalStorage<boolean>('notification');
     public settings: Setting[] = [
         {
             title    : 'ROOM_SETTINGS_OWNER_ONLY',

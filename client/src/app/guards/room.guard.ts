@@ -9,7 +9,7 @@ import {LocalStorage} from '../../utils/LocalStorage';
 })
 export class RoomGuard implements CanActivate
 {
-    private nickStorage = new LocalStorage('nickname');
+    private nickStorage = new LocalStorage<string>('nickname');
 
     constructor(private roomService: RoomService, private router: Router) {}
 

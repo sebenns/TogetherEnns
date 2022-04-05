@@ -1,7 +1,9 @@
-import {AfterViewInit, Component, ElementRef, HostListener, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, ElementRef, ViewChild} from '@angular/core';
 import {LangManager, Languages} from '../../../utils/LangManager';
 import {LocalStorage} from '../../../utils/LocalStorage';
 import {SelectBoxOptionMap} from '../../ui-components/select-box/select-box.component';
+import {SpecialChar, Utils} from '../../../utils/Utils';
+import {RoomService} from '../../services/room.service';
 
 declare const bootstrap;
 
@@ -20,27 +22,24 @@ export class SettingsWindowComponent implements AfterViewInit
         {value: Languages.german, translation: 'SETTINGS_MODAL_OPTION_LANGUAGE_GERMAN'}
     ];
 
-    public currentContext = 0;
-    public tabs = ['SETTINGS_MODAL_TAB_GENERAL', 'SETTINGS_MODAL_TAB_COOKIES'];
+    public nickname: string;
+    public isNicknameSaved = false;
 
-    public nickname;
-    private langStorage = new LocalStorage('language');
+    private langStorage = new LocalStorage<string>('language');
+    private nickStorage = new LocalStorage<string>('nickname');
+
     private modalElement: HTMLElement;
 
-    constructor() { }
-
-    @HostListener('window:keydown.Tab', ['$event'])
-    public onKeyDown(e)
-    {
-        if (!this.settingsModal.nativeElement?.classList.contains('show')) return;
-        e.preventDefault();
-        if (this.currentContext < this.tabs.length - 1) this.currentContext++;
-        else this.currentContext = 0;
-    }
+    constructor(private roomService: RoomService) { }
 
     public ngAfterViewInit(): void
     {
         this.modalElement = document.getElementById('settings-modal');
+        this.modalElement.addEventListener('show.bs.modal', () =>
+        {
+            this.isNicknameSaved = false;
+            this.nickname = this.nickStorage.getItems() ?? this.roomService.getCurrentClient()?.name;
+        });
     }
 
     // Event for changing the language
@@ -48,6 +47,46 @@ export class SettingsWindowComponent implements AfterViewInit
     {
         this.lang.setLanguage($event);
         this.langStorage.setItems($event);
+    }
+
+    // Handles nickname input and emits an event to the server
+    public onChangeNickname(): void
+    {
+        if (this.nickname === this.nickStorage.getItems()) return;
+
+        if (this.nickname === '')
+        {
+            this.nickname = this.nickStorage.getItems() ?? this.roomService.getCurrentClient().name;
+            return;
+        }
+
+        this.nickname.slice(0, 24);
+        this.nickname = Utils.replaceSpecialChars(this.nickname, SpecialChar.all);
+
+        this.nickStorage.setItems(this.nickname);
+        this.roomService.updateNickname(this.nickname);
+        this.isNicknameSaved = true;
+    }
+
+    // Responses for nickname change
+    public getNickResponse(): string
+    {
+        if (this.nickname === '')
+        {
+            return 'SETTINGS_MODAL_OPTION_NICKNAME_ERR';
+        }
+
+        if (this.isNicknameSaved)
+        {
+            return 'SETTINGS_MODAL_OPTION_NICKNAME_SAVED';
+        }
+
+        if (this.nickname === this.nickStorage.getItems())
+        {
+            return 'SETTINGS_MODAL_OPTION_NICKNAME_SAME';
+        }
+
+        return 'SETTINGS_MODAL_OPTION_NICKNAME_LABEL';
     }
 
     // Hides the modal window
