@@ -37,6 +37,7 @@
                         </table>
                     </div>
                     <div class="scrollable-container fade-in-fast" *ngIf="currentContext === 2">
+                        <p class="small mb-4">{{lang.get('HELP_MODAL_TAB_HOTKEYS_DISCLAIMER')}}</p>
                         <table class="table table-dark">
                             <tbody>
                             <tr *ngFor="let entry of keysMap">

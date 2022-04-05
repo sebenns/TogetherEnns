@@ -238,3 +238,7 @@ body {
         }
     }
 }
+
+.small {
+    color: map_get(map_get($root, tints), 80);
+}
