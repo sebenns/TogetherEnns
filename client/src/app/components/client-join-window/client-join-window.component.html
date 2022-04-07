@@ -14,7 +14,8 @@
                         <div class="col-9">
                             <span class="material-icons">create</span>
                             <input type="text" class="form-control" (keydown.enter)="onChangeNickname()"
-                                   [(ngModel)]="nickname" maxlength="24">
+                                   [(ngModel)]="nickname" maxlength="24" #nicknameInput
+                                   (click)="nicknameInput.select()">
                             <div class="modal-title text-muted">
                                 {{lang.get(getEasterEggNickResponse())}}
                             </div>
