@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, OnDestroy, OnInit} from '@angular/core';
+import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {AnimationOptions} from 'ngx-lottie';
 import {LangManager} from '../../../utils/LangManager';
 import {RoomService} from '../../services/room.service';
@@ -18,6 +18,8 @@ declare const bootstrap;
 })
 export class ClientJoinWindowComponent implements OnInit, AfterViewInit, OnDestroy
 {
+    @ViewChild('nicknameInput') nicknameInput: ElementRef;
+
     public lang = LangManager;
     public playAnim: AnimationOptions = {path: '/assets/animations/play_button.json'};
 
