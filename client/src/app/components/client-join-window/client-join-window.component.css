@@ -2,6 +2,26 @@
   background: transparent;
 }
 
+.modal-header {
+  border-left: 4px solid;
+  border-right: 4px solid;
+  border-top: 6px solid;
+  border-color: #8e0031;
+  background-color: #171a1c;
+  padding: 30px 30px 10px 30px;
+  position: relative;
+}
+.modal-header .modal-subtitle {
+  font-size: 15pt;
+  left: 60px;
+  top: -5px;
+}
+@media (min-width: 576px) {
+  .modal-header .modal-subtitle {
+    font-size: 20pt;
+    position: relative;
+  }
+}
 .modal-header .title-icon {
   position: absolute;
   width: 60px;
@@ -13,6 +33,24 @@
     width: 80px;
     right: 20px;
   }
+}
+.modal-header .close {
+  position: absolute;
+  right: -20px;
+  top: -25px;
+  background: #8e0031;
+  padding: 10px;
+  border-radius: 100%;
+  border: 2px solid #8e0031;
+  transition: background-color 0.3s ease-in-out;
+}
+@media (min-width: 576px) {
+  .modal-header .close {
+    right: -25px;
+  }
+}
+.modal-header .close:hover {
+  background: #c10042;
 }
 
 .modal-body {
@@ -43,7 +81,7 @@
   border-left: 0;
   text-align: center;
   border-bottom: 1px solid #5e666e;
-  font-size: 20pt;
+  font-size: 18pt;
 }
 .modal-body .nickname .form-control:focus, .modal-body .nickname .form-control:active {
   box-shadow: none !important;

@@ -3,6 +3,11 @@
 @import "../../../../node_modules/bootstrap/scss/variables";
 @import "../../../../node_modules/bootstrap/scss/mixins/_breakpoints";
 
+.bg-dark {
+    background: map_get(map_get($root, tints), 30) !important;
+    border-bottom: map_get(map_get($root, tints), 0) 2px solid;
+}
+
 .navbar-brand {
   position: relative;
   height: 40px;

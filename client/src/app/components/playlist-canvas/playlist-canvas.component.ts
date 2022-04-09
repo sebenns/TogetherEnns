@@ -112,7 +112,7 @@ export class PlaylistCanvasComponent implements OnInit, OnDestroy, AfterViewInit
     // Clears the playlist depending on the selectedTab
     public onClearPlaylist(): void
     {
-        if (!this.hasPermission()) return;
+        if (!this.isOwner()) return;
 
         const playlistEvent: PlaylistCanvasEvent = {
             initiator   : this.roomService.namespace.id,
@@ -249,8 +249,13 @@ export class PlaylistCanvasComponent implements OnInit, OnDestroy, AfterViewInit
     // Checks if the current user has permission to use an action
     public hasPermission(): boolean
     {
-        return !this.roomService.checkSetting(Permission.OnlyOwner)
-            || this.roomService.namespace.id === this.roomService.owner.socketId;
+        return !this.roomService.checkSetting(Permission.OnlyOwner) || this.isOwner();
+    }
+
+    // Checks if the current user is the owner of this room
+    public isOwner(): boolean
+    {
+        return this.roomService.namespace.id === this.roomService.owner.socketId;
     }
 
     // Updates the current rendered videos in the canvas

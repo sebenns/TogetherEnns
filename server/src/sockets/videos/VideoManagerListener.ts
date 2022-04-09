@@ -154,7 +154,7 @@ export class VideoManagerListener implements Listener
     private handleClearPlaylist(videoManagerEvent: VideoManagerEvent): void
     {
         const client: Client = this.room.getClientBy(videoManagerEvent.initiator);
-        if (this.room.checkSetting(Permission.OnlyOwner) && !this.room.clientIsOwner(client)) return;
+        if (!this.room.clientIsOwner(client)) return;
 
         if (videoManagerEvent.clearHistory) this.room.videoManager.clearHistory();
         else this.room.videoManager.clearPlaylist();
