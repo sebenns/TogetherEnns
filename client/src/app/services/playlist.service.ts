@@ -54,12 +54,12 @@ export class PlaylistService
     {
         try
         {
-            const response = await fetch(sprintf(YOUTUBE_OEMBED_URI, videoId))
+            const response = await fetch(sprintf(YOUTUBE_OEMBED_URI, videoId));
             return await response.json() as VideoInformation;
         }
         catch (e)
         {
-            console.error("Could not retrieve any video information for requested videoId, because: " + e.message);
+            console.error('Could not retrieve any video information for requested videoId, because: ' + e.message);
             return null;
         }
     }
