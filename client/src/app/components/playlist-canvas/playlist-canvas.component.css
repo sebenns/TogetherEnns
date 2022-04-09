@@ -81,11 +81,19 @@
   border: 1px solid #0c0d0e;
   padding-left: 20px;
   padding-right: 20px;
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+  scrollbar-width: thin;
+  scrollbar-color: #8e0031 #28000e;
 }
 .offcanvas .offcanvas-body .rendered-videos::-webkit-scrollbar {
-  display: none;
+  visibility: initial;
+  height: 6px;
+}
+.offcanvas .offcanvas-body .rendered-videos::-webkit-scrollbar-track {
+  background: #28000e;
+}
+.offcanvas .offcanvas-body .rendered-videos::-webkit-scrollbar-thumb {
+  background: #8e0031;
+  border-radius: 15px;
 }
 .offcanvas .offcanvas-body .rendered-videos .empty-playlist {
   font-size: 20pt;
@@ -113,7 +121,7 @@
   padding: 20px;
 }
 .offcanvas .offcanvas-body .rendered-videos .video img {
-  opacity: 0.7;
+  opacity: 0.6;
   transition: opacity 0.3s ease-in-out;
 }
 .offcanvas .offcanvas-body .rendered-videos .video:hover img {
@@ -166,6 +174,8 @@
   transform: translate(-50%, -50%);
 }
 .offcanvas .offcanvas-body .rendered-videos .video .play {
+  position: absolute;
+  z-index: 2;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
@@ -184,12 +194,21 @@
   padding: 10px;
   font-size: 25pt !important;
 }
+.offcanvas .offcanvas-body .rendered-videos .video .play .te-tooltip {
+  transform: initial;
+  left: calc(30px - 100px);
+  top: 50px;
+  min-width: 200px;
+  max-height: 67px;
+  overflow: hidden;
+  z-index: 10;
+}
 .offcanvas .offcanvas-body .rendered-videos .video .video-order {
   position: absolute;
   min-width: 50px;
   max-width: 50px;
   bottom: 0;
-  left: 15px;
+  left: 12px;
   z-index: 1;
   text-align: center;
   background: #5b001f;

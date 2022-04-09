@@ -94,7 +94,7 @@ export class VideoSearchComponent
         info.initiator = this.roomService.namespace.id;
         info.videoId = parser.getId();
         info.currentTime = parser.getStartAtSecond() ?? 0;
-        info.videoIds = await YouTubeScrapper.getPlaylistVideos(parser.getPlaylistId(), parser.getId());
+        info.videoIds = parser.getPlaylistId() ? await YouTubeScrapper.getPlaylistVideos(parser.getPlaylistId(), parser.getId()) : [];
 
         this.isLoading = false;
         if (!info.videoId && info.videoIds.length > 0) info.videoId = info.videoIds.shift();
