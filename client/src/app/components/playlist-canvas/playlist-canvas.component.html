@@ -1,4 +1,4 @@
-<div class="offcanvas offcanvas-bottom" data-bs-scroll="true" data-bs-backdrop="false" tabindex="-1"
+<div class="offcanvas offcanvas-bottom d-none d-lg-flex" data-bs-scroll="true" data-bs-backdrop="false" tabindex="-1"
      id="playlistCanvas" #playlistCanvas>
     <div class="offcanvas-header">
         <div class="tab-menu d-flex justify-content-between w-100">
@@ -41,8 +41,9 @@
                 <div class="row flex-nowrap align-items-center h-100 user-select-none"
                      [class.justify-content-center]="renderedVideos.length === 0">
                     <ng-container *ngIf="renderedVideos.length === 0">
-                        <div class="col-6 text-center empty-playlist montserrat">
-                            {{lang.get("PLAYLIST_CANVAS_EMPTY_PLAYLIST")}}
+                        <div class="col-6 text-center empty-playlist montserrat"
+                             [innerHTML]="lang.get(selectedTabIndex === 0 ? 'PLAYLIST_CANVAS_EMPTY_PLAYLIST' :
+                             isPlaylistLooped ? 'PLAYLIST_CANVAS_EMPTY_LOOP' : 'PLAYLIST_CANVAS_EMPTY_HISTORY')">
                         </div>
                     </ng-container>
                     <ng-container *ngIf="renderedVideos.length > 0">
@@ -70,6 +71,7 @@
                                     <button class="btn btn-primary rounded-circle small-widget-icon align-middle video-option play"
                                             (click)="onPlayVideo(video)">
                                         <span class="material-icons">play_circle_filled</span>
+                                        <span class="te-tooltip">{{video.info?.title}}</span>
                                     </button>
                                     <button class="btn btn-primary rounded-circle small-widget-icon align-middle video-option next"
                                             (click)="onSwapWithNext(video)"
@@ -81,6 +83,7 @@
                                     <button class="btn btn-primary rounded-circle small-widget-icon align-middle video-option play"
                                             (click)="onRemoveVideo(video); onAddVideo(video)">
                                         <span class="material-icons">playlist_add</span>
+                                        <span class="te-tooltip">{{video.info?.title}}</span>
                                     </button>
                                 </ng-container>
                                 <span class="d-block video-order"

@@ -59,11 +59,6 @@ export class Video
         this.speed = speed;
     }
 
-    public seek(time: number): void
-    {
-        this.currentTime = time;
-    }
-
     public reset(): void
     {
         this.state = VideoState.STOPPED;
