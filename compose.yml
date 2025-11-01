@@ -2,7 +2,7 @@ name: TogetherEnns
 
 services:
   backenns:
-    image: ghcr.io/sebenns/TogetherEnns/togetherenns:master
+    image: ghcr.io/sebenns/togetherenns/togetherenns:master
     container_name: togetherenns
     restart: unless-stopped
     networks:
