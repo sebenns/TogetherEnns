@@ -11,12 +11,12 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=traefik-public"
-      - "traefik.http.routers.gameapi.rule=HOST(`togetherenns.de`) || HOST(`www.togetherenns.de`)"
-      - "traefik.http.routers.gameapi.entrypoints=https"
-      - "traefik.http.routers.gameapi.tls=true"
-      - "traefik.http.routers.gameapi.tls.certresolver=le"
-      - "traefik.http.services.gameapi.loadbalancer.server.port=1337"
-      - "traefik.http.routers.gameapi.middlewares=cors, redirect-to-non-www, inferis_auth"
+      - "traefik.http.routers.togetherenns.rule=HOST(`togetherenns.de`) || HOST(`www.togetherenns.de`)"
+      - "traefik.http.routers.togetherenns.entrypoints=https"
+      - "traefik.http.routers.togetherenns.tls=true"
+      - "traefik.http.routers.togetherenns.tls.certresolver=le"
+      - "traefik.http.services.togetherenns.loadbalancer.server.port=1337"
+      - "traefik.http.routers.togetherenns.middlewares=redirect-to-non-www"
 
 volumes:
   static-files:
