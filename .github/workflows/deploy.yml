@@ -61,5 +61,6 @@ jobs:
       - name: Start Container
         run: ssh staging "cd /services/togetherenns;
             echo "${{ secrets.GITHUB_TOKEN }}" | docker login ${{ env.REGISTRY }} -u ${{ github.actor }} --password-stdin;
+            scp compose.yml staging:/services/togetherenns/compose.yml
             docker compose pull;
             docker compose up -d --force-recreate --remove-orphans"
