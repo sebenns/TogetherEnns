@@ -1,8 +1,4 @@
 {
-  "SERVER": {
-    "BETA_PORT": 8443,
-    "PROD_PORT": 8442
-  },
   "SESSION": {
     "NAME": "Creative Cookie",
     "SECRET": "C44-4D74-W3gQ38S",

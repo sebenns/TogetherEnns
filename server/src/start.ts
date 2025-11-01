@@ -1,9 +1,7 @@
-import * as CFG from './config.json';
-import {httpsServer} from './app';
+import { httpServer } from './app';
 
-const port: number = process.argv.includes('--prod') ? CFG.SERVER.PROD_PORT : CFG.SERVER.BETA_PORT;
+const port: number = 1337;
 
-httpsServer.listen(port, () =>
-{
-    console.info(`TogetherEnns Server has been started and is running on port ${port}.`);
-})
+httpServer.listen(port, (): void => {
+  console.info(`TogetherEnns Server has been started and is running on port ${port}.`);
+});
