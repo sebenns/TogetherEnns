@@ -1,6 +1,6 @@
 import { httpServer } from './app';
 
-const port: number = 1337;
+const port: number = process.env.PORT ?? 1337;
 
 httpServer.listen(port, (): void => {
   console.info(`TogetherEnns Server has been started and is running on port ${port}.`);

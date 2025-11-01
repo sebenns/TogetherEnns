@@ -1,0 +1,26 @@
+name: TogetherEnns
+
+services:
+  backenns:
+    image: backend
+    container_name: togetherenns
+    restart: unless-stopped
+    networks:
+      - traefik-public
+    env_file: .env
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik-public"
+      - "traefik.http.routers.gameapi.rule=HOST(`togetherenns.de`) || HOST(`www.togetherenns.de`)"
+      - "traefik.http.routers.gameapi.entrypoints=https"
+      - "traefik.http.routers.gameapi.tls=true"
+      - "traefik.http.routers.gameapi.tls.certresolver=le"
+      - "traefik.http.services.gameapi.loadbalancer.server.port=1337"
+      - "traefik.http.routers.gameapi.middlewares=cors, redirect-to-non-www, inferis_auth"
+
+volumes:
+  static-files:
+
+networks:
+  traefik-public:
+    external: true

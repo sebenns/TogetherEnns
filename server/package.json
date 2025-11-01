@@ -4,12 +4,10 @@
   "description": "Does it even make sense?",
   "main": "webStart.js",
   "scripts": {
-    "prestart": "npm run compile",
     "start": "node ./src/start.js",
     "compile": "tsc -p ./",
     "test": "npm run compile && jest --testTimeout=10000 --forceExit",
-    "lint": "eslint ./ --ext .ts",
-    "postinstall": "npm run compile"
+    "lint": "eslint ./ --ext .ts"
   },
   "repository": {
     "type": "git",

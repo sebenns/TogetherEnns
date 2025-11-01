@@ -12,6 +12,10 @@ app.use(express.json());
 export const httpServer: http.Server = http.createServer(app);
 export const io: Server = require('socket.io')(httpServer);
 
+if (!process.env.COOKIE_SECRET) {
+  console.warn("Cookie Secret not set!");
+}
+
 /*              Session Init                */
 export const sessionMiddleware: RequestHandler = session({
   name: 'CreativeCookie',
