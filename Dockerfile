@@ -21,7 +21,7 @@ WORKDIR /app/client
 COPY client .
 
 RUN npm ci --legacy-peer-deps
-RUN npm build
+RUN npm run build
 
 # Prod
 FROM deps-server AS prod-server
